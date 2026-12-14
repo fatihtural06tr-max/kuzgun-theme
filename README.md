@@ -24,3 +24,10 @@ Dağıtım bağlantılarında sabit commit kullanın; eski üç özel alanın ye
 
 ## 5.3 STEEL
 Daha açık çelik/lacivert renk sistemi, kompakt mobil kartlar, aktivite sekmeleri, widget bütünlüğü ve üye kartı kapatma kontrolü. Rank modülü gerçek grup/rütbe isimlerinden en yüksek yönetim ve üyelik rütbelerini seçer. İkili görsellerin yüklenmesi ve canlı test bekleniyor. 
+
+## V6 Classic — RC1 (test candidate)
+- [V6 release notes and blockers](docs/V6-RELEASE-CANDIDATE.md)
+- [V6 custom header](install/v6/custom-header.html)
+- [V6 custom footer](install/v6/custom-footer.html)
+- [Asset manifest](assets/manifest.json)
+- Upload the approved archive `KUZGUN_ASSETS_22.zip` at repository root to trigger validated asset import. Verify import before final release.
