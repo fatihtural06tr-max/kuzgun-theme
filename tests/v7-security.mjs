@@ -145,5 +145,28 @@ check('permission errors clear rows and enforce cooldown',()=>{assert.equal(deni
 clock+=5000;nextFailure=null;await network.loadActivity(network.tab,true);
 check('activity recovers after cooldown without request accumulation',()=>{assert.equal(networkRequests,4);assert.equal(Object.keys(network.inflight()).length,0);});
 check('theme hook exceptions isolated and online listener disposed',()=>{assert(J.includes("safe('theme-hook',callback,this,Array.prototype.slice.call(arguments))"));assert(J.includes("window.removeEventListener('online',this.onNetworkReturn)"));});
+
+const bounds=vm.runInNewContext(section('function cardBounds(rect, viewport, height)','function pruneTimes(map,now,ttl,limit)')+';cardBounds');
+check('member card stays inside phone and shifted visual viewport',()=>{for(const v of [{left:0,top:0,width:320,height:250},{left:110,top:180,width:220,height:160},{left:0,top:0,width:1280,height:720}]){const b=bounds({left:v.left+v.width-5,top:v.top+v.height-30,bottom:v.top+v.height-4},v,400);assert(b.left>=v.left+8&&b.left+b.width<=v.left+v.width-8);assert(b.top>=v.top+8&&b.top+Math.min(400,b.maxHeight)<=v.top+v.height-8);}});
+check('member card prefers above anchor when below would overflow',()=>{const b=bounds({left:40,top:300,bottom:340},{left:0,top:0,width:390,height:400},180);assert.equal(b.top,112);});
+const prune=vm.runInNewContext(section('function pruneTimes(map,now,ttl,limit)','function mutationTouches(record,selector)')+';pruneTimes');
+check('profile cache evicts expired and oldest entries',()=>{const map=Object.create(null);for(let i=0;i<300;i++)map['u'+i]=1000+i;map.old=0;map.invalid=NaN;prune(map,1400,1000,128);assert.equal(Object.keys(map).length,128);assert(!('old'in map)&&!('invalid'in map)&&!('u0'in map)&&'u299'in map);});
+check('profile cache reset on actor change and request limit',()=>{assert(J.includes('card.generation++;card.fetched=Object.create(null);card.requests=Object.create(null);closeCard()'));assert(J.includes('Object.keys(card.requests).length>=6'));assert(J.includes('delete requestMap[userKey]'));assert(J.includes('card.user=null'));});
+const savedSession={user:{id:()=> '1'}};
+const observeSave=vm.runInNewContext(section('function observeNativeSave(original,ctx,args,onSaved)','function cardBounds(rect, viewport, height)')+';observeNativeSave',{app:{session:savedSession}});
+let resolveSaved,saveCalls=0,refreshCalls=0;
+const actualSave=new Promise(resolve=>{resolveSaved=resolve;});
+const ctxPost={id:()=>null};
+const returned=observeSave(function(data){assert.equal(this,ctxPost);assert.equal(data.content,'test');saveCalls++;return actualSave;},ctxPost,[{content:'test'}],()=>{refreshCalls++;});
+check('native save called once with original context and promise identity',()=>{assert.equal(saveCalls,1);assert.equal(returned,actualSave);});
+savedSession.user={id:()=> '2'};resolveSaved({});await actualSave;await Promise.resolve();
+check('late save completion cannot refresh under another actor',()=>assert.equal(refreshCalls,0));
+const valid=Promise.resolve({});const direct=observeSave(()=>valid,{id:()=> '3'},[{isLiked:true}],()=>{refreshCalls++;throw Error('fixture side effect');});await direct;await Promise.resolve();
+check('optional refresh failure cannot reject successful native save',()=>{assert.equal(direct,valid);assert.equal(refreshCalls,1);});
+const rejection=Promise.reject(Error('native failure'));const unchanged=observeSave(()=>rejection,ctxPost,[{}],()=>{refreshCalls++;});
+await assert.rejects(unchanged,/native failure/);
+check('native save failure preserved without refresh',()=>{assert.equal(unchanged,rejection);assert.equal(refreshCalls,1);});
+check('keyboard profile links retain native behavior and search focus returns',()=>{assert(J.includes('e.defaultPrevented||e.detail===0'));assert(J.includes('searchTrigger.isConnected)searchTrigger.focus()'));assert(J.includes("'aria-expanded':label==='Ara'"));});
+check('title advisory preserves existing accessibility descriptions and tag permission',()=>{assert(J.includes("input.getAttribute('aria-describedby')"));assert(J.includes('described.push(hint.id)'));assert(J.includes('tag.canAddToDiscussion()===true'));});
 console.log(passed+' static and isolated regression checks passed. Not a penetration test.');
 for(const p of ['dist/theme-v6.js','dist/theme-v6.css'])console.log(p+' sha384-'+createHash('sha384').update(readFileSync(p)).digest('base64'));
