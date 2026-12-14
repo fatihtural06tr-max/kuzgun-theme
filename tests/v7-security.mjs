@@ -46,5 +46,22 @@ check('Byobu unknown privacy status fails closed',()=>{assert.equal(activity({},
 const links=vm.runInNewContext(section('function messageLinks(user)','function publicActivity')+';messageLinks',{route:n=>({messages:'/messages',byobuPrivate:'/private'})[n]||null});
 check('message links only for signed-in members and verified route names',()=>{assert.equal(links(null).length,0);assert.equal(links({}).map(x=>x.href).join(','),'/messages,/private');});
 check('native sorting and search state preserved',()=>{assert(J.includes('state.changeSort(x[0])'));assert(J.includes('m(Search,{state:app.search.state})'));assert(J.includes("R('common/utils/setRouteWithForcedRefresh')"));});
+
+const pending=[];
+const session={user:{id:()=> '1'}};
+const actorTest=vm.runInNewContext(section('var ACT_TTL =','function makeActivityComponent()')+';({loadActivity,syncActivityActor,actKey,cache:()=>actCache,inflight:()=>actInflight,tab:ACT_TABS[0]})',{app:{session,store:{find:()=>new Promise((resolve,reject)=>pending.push({resolve,reject}))}},KZ:{},H:{publicActivity:()=>true},hasRoute:()=>false,m:{redraw:()=>{}}});
+const oldRequest=actorTest.loadActivity(actorTest.tab,false);
+const duplicate=actorTest.loadActivity(actorTest.tab,false);
+check('activity concurrent requests deduplicated',()=>{assert.equal(oldRequest,duplicate);assert.equal(pending.length,1);});
+session.user={id:()=> '2'};
+const newRequest=actorTest.loadActivity(actorTest.tab,false);
+check('activity cache cleared when observed actor changes',()=>{assert.equal(Object.keys(actorTest.cache()).length,0);assert.equal(pending.length,2);});
+pending[0].resolve([{id:()=> 'old',lastPostedAt:()=>1}]);
+await oldRequest;
+check('stale activity response cannot repopulate theme cache',()=>{assert.equal(Object.keys(actorTest.cache()).length,0);assert.equal(Object.keys(actorTest.inflight()).length,1);});
+pending[1].resolve([{id:()=> 'new',lastPostedAt:()=>2}]);
+await newRequest;
+check('current activity response cached for current actor',()=>{assert.equal(actorTest.cache()[actorTest.actKey(actorTest.tab)].ids.join(','),'new');});
+check('activity buttons expose pressed state and update status',()=>{assert(J.includes("'aria-pressed': on ? 'true' : 'false'"));assert(J.includes("m('div.kz-act-status',{role:'status'}"));});
 console.log(passed+' static and isolated regression checks passed. Not a penetration test.');
 for(const p of ['dist/theme-v6.js','dist/theme-v6.css'])console.log(p+' sha384-'+createHash('sha384').update(readFileSync(p)).digest('base64'));
