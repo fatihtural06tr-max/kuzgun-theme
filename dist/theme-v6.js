@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.12-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.13-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -129,6 +129,22 @@
       }
     }
     return true;
+  }
+  function cardBounds(rect, viewport, height) {
+    var x=Number.isFinite(viewport.left)?viewport.left:0,y=Number.isFinite(viewport.top)?viewport.top:0;
+    var vw=Math.max(0,viewport.width),vh=Math.max(0,viewport.height);
+    var width=Math.min(360,Math.max(0,vw-16)),maxHeight=Math.max(0,vh-16);
+    var h=Math.min(Math.max(0,height),maxHeight);
+    var left=Math.max(x+8,Math.min(rect.left,x+vw-width-8));
+    var top=rect.bottom+8;
+    if(top+h>y+vh-8&&rect.top-h-8>=y+8)top=rect.top-h-8;
+    top=Math.max(y+8,Math.min(top,y+vh-h-8));
+    return {left:Math.round(left),top:Math.round(top),width:Math.round(width),maxHeight:Math.round(maxHeight)};
+  }
+  function pruneTimes(map,now,ttl,limit) {
+    Object.keys(map).forEach(function(k){if(!Number.isFinite(map[k])||now-map[k]>=ttl)delete map[k];});
+    var keys=Object.keys(map).sort(function(a,b){return map[a]-map[b];});
+    while(keys.length>limit)delete map[keys.shift()];
   }
   function mutationTouches(record,selector) {
     function match(node){return !!(node&&node.nodeType===1&&((node.matches&&node.matches(selector))||(node.querySelector&&node.querySelector(selector))));}
@@ -263,6 +279,8 @@
   H.topicPrefix = topicPrefix;
   H.safeAccent = safeAccent;
   H.mutationTouches = mutationTouches;
+  H.cardBounds = cardBounds;
+  H.pruneTimes = pruneTimes;
   H.memberRankLabel = memberRankLabel;
   H.moderationLink = moderationLink;
   H.safeURL = safeURL;
@@ -766,14 +784,18 @@
   }
 
   /* ---------- 7) uye karti (tek kart) ---------- */
-  var card = { host: null, user: null, anchor: null, open: false, hoverT: 0, leaveT: 0, scrollY: 0, fetched: Object.create(null), requests: Object.create(null), pendingAnchor:null, requestToken:0, route:'' };
+  var card = { host: null, user: null, anchor: null, open: false, hoverT: 0, leaveT: 0, scrollY: 0, fetched: Object.create(null), requests: Object.create(null), pendingAnchor:null, requestToken:0, route:'', actor:null, generation:0 };
 
+  function syncCardActor() {
+    var u=app.session&&app.session.user,actor=u?'member:'+String(u.id()):'guest';
+    if(card.actor!==actor){
+      card.actor=actor;card.generation++;card.fetched=Object.create(null);card.requests=Object.create(null);closeCard();
+    }
+    return card.generation;
+  }
   function featMemberCard() {
     var CP = R('forum/components/CommentPost');
-    if (!C.UserCard) return;
-    if (CP && O) {
-      O(CP.prototype, 'listenForCard', function () {});
-    }
+    if (!C.UserCard||!C.LinkButton||!app.store||typeof app.store.find!=='function') return;
     E(C.UserCard.prototype, 'contentItems', function (items) {
       var user = this.attrs.user;
       if (!user || items.has('kzStats')) return;
@@ -826,7 +848,7 @@
     document.addEventListener('click', function (e) {
       var a = anchorOf(e.target);
       if (!a) return;
-      if (!touchMode()) return;
+      if (!touchMode()||e.defaultPrevented||e.detail===0) return;
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
       var slug=slugOf(a);if(!slug)return;
       e.preventDefault();
@@ -871,15 +893,16 @@
       }
     });
     window.addEventListener('scroll', function () {
-      if (card.open && Math.abs(window.pageYOffset - card.scrollY) > 60) closeCard();
+      if ((card.open||card.pendingAnchor) && Math.abs(window.pageYOffset - card.scrollY) > 60) closeCard();
     }, { passive: true });
     window.addEventListener('resize', function () { if (card.open || card.pendingAnchor) closeCard(); });
     window.addEventListener('orientationchange', function () { if (card.open || card.pendingAnchor) closeCard(); });
     window.addEventListener('popstate', function () { if (card.open || card.pendingAnchor) closeCard(); });
-    if (window.visualViewport) visualViewport.addEventListener('resize', function () { if (card.open) closeCard(); });
+    if (window.visualViewport) visualViewport.addEventListener('resize', function () { if (card.open||card.pendingAnchor) closeCard(); });
     document.addEventListener('focusin', function (e) {
-      if (card.open && e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable="true"]') && !e.target.closest('.kz-member-card')) closeCard();
+      if ((card.open||card.pendingAnchor) && e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable="true"]') && !e.target.closest('.kz-member-card')) closeCard();
     });
+    if(CP&&O&&typeof CP.prototype.listenForCard==='function')O(CP.prototype,'listenForCard',function(){});
   }
 
   function findUserBySlug(slug) {
@@ -890,21 +913,24 @@
   }
 
   function openCard(anchor, slug, explicit) {
-    if(!anchor || !slug || !document.contains(anchor))return;
-    card.pendingAnchor = anchor;
+    if(!anchor || typeof slug!=='string'||!slug||slug.length>160||!document.contains(anchor))return;
+    var generation=syncCardActor();
+    card.pendingAnchor = anchor;card.scrollY=window.pageYOffset;
     var token=++card.requestToken, now=String(m.route.get()||'');
     var user = findUserBySlug(slug);
     if (!user) {
       var key='slug:'+slug;
       if(!card.requests[key]){
-        card.requests[key]=app.store.find('users',encodeURIComponent(slug),{bySlug:true},{errorHandler:function(){}}).finally(function(){delete card.requests[key];});
+        if(Object.keys(card.requests).length>=6||(typeof navigator!=='undefined'&&navigator.onLine===false)){closeCard();if(explicit&&H.safeURL(anchor.href))window.location.assign(anchor.href);return;}
+        var requests=card.requests;
+        requests[key]=Promise.resolve().then(function(){return app.store.find('users',encodeURIComponent(slug),{bySlug:true},{errorHandler:function(){}});}).finally(function(){delete requests[key];});
       }
       card.requests[key].then(function(u){
-        if(token!==card.requestToken||card.pendingAnchor!==anchor||!document.contains(anchor)||String(m.route.get()||'')!==now)return;
-        if(u&&typeof u.slug==='function')openCard(anchor,u.slug(),explicit);
+        if(syncCardActor()!==generation||token!==card.requestToken||card.pendingAnchor!==anchor||!document.contains(anchor)||String(m.route.get()||'')!==now)return;
+        if(u&&typeof u.slug==='function'&&findUserBySlug(u.slug()))openCard(anchor,u.slug(),explicit);
         else closeCard();
       }).catch(function(){
-        if(token!==card.requestToken)return;
+        if(syncCardActor()!==generation||token!==card.requestToken||String(m.route.get()||'')!==now)return;
         closeCard();
         if(explicit&&document.contains(anchor)&&anchor.href){var destination=H.safeURL(anchor.href);if(destination)window.location.assign(destination.href);}
       });
@@ -916,7 +942,7 @@
       document.body.appendChild(card.host);
       m.mount(card.host, {
         view: function () {
-          if (!card.open || !card.user) return null;
+          syncCardActor();if (!card.open || !card.user) return null;
           return m('div.kz-member-card', { role: 'dialog', 'aria-label': card.user.displayName() + ' üye kartı' },
             [m('button.Button.Button--icon.Button--flat.kz-card-close', {type:'button', title:'Kapat', 'aria-label':'Üye kartını kapat', onclick:closeCard}, icon('fas fa-times')), m(C.UserCard, { user: card.user, className: 'UserCard--popover kz-card', controlsButtonClassName: 'Button Button--icon Button--flat', kzPopover: true })]);
         },
@@ -934,11 +960,14 @@
     requestAnimationFrame(positionCard);
     var id = user.id();
     var userKey='id:'+id;
-    if ((!card.fetched[id] || Date.now() - card.fetched[id] > 300000) && !card.requests[userKey]) {
-      card.requests[userKey]=app.store.find('users',id,{}, {errorHandler:function(){}}).then(function(){
-        card.fetched[id]=Date.now();
+    H.pruneTimes(card.fetched,Date.now(),300000,127);
+    if (!card.fetched[id] && !card.requests[userKey]&&Object.keys(card.requests).length<6&&(typeof navigator==='undefined'||navigator.onLine!==false)) {
+      var requestMap=card.requests;
+      requestMap[userKey]=Promise.resolve().then(function(){return app.store.find('users',id,{}, {errorHandler:function(){}});}).then(function(){
+        if(syncCardActor()!==generation)return;
+        card.fetched[id]=Date.now();H.pruneTimes(card.fetched,Date.now(),300000,128);
         if(card.open&&card.user===user){m.redraw();requestAnimationFrame(positionCard);}
-      }).catch(function(){}).finally(function(){delete card.requests[userKey];});
+      }).catch(function(){}).finally(function(){delete requestMap[userKey];});
     }
   }
   function positionCard() {
@@ -946,30 +975,20 @@
     var el = card.host.querySelector('.kz-member-card');
     if (!card.anchor || !document.contains(card.anchor) || String(m.route.get()||'')!==card.route){closeCard();return;}
     if(!el)return;
-    var vw = document.documentElement.clientWidth;
-    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
-    var w = Math.max(0,Math.min(360, vw - 24));
-    el.style.maxHeight = Math.max(80,vh-16)+'px';
-    el.style.width = w + 'px';
-    var r = card.anchor.getBoundingClientRect();
-    var h = el.offsetHeight;
-    var left = Math.max(8, Math.min(r.left, vw - w - 8));
-    var top = r.bottom + 8;
-    if (top + h > vh - 8 && r.top - h - 8 > 8) top = r.top - h - 8;
-    if (top + h > vh - 8) top = Math.max(8, vh - h - 8);
-    el.style.left = Math.round(left) + 'px';
-    el.style.top = Math.round(top) + 'px';
-    el.style.maxHeight = Math.max(80,vh-16)+'px';
+    var vv=window.visualViewport;
+    var viewport={left:vv?vv.offsetLeft:0,top:vv?vv.offsetTop:0,width:vv?vv.width:document.documentElement.clientWidth,height:vv?vv.height:window.innerHeight};
+    var rect=card.anchor.getBoundingClientRect(),b=H.cardBounds(rect,viewport,0);
+    el.style.width=b.width+'px';el.style.maxHeight=b.maxHeight+'px';
+    b=H.cardBounds(rect,viewport,el.offsetHeight);
+    el.style.left=b.left+'px';el.style.top=b.top+'px';
   }
   function closeCard() {
     clearTimeout(card.hoverT);
     clearTimeout(card.leaveT);
     card.pendingAnchor = null;
     card.requestToken++;
-    if (!card.open) return;
-    card.open = false;
-    card.anchor = null;
-    m.redraw();
+    var wasOpen=card.open;card.open=false;card.anchor=null;card.user=null;
+    if(wasOpen)m.redraw();
   }
   KZ.closeCard = closeCard;
 
