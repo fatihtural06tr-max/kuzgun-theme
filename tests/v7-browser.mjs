@@ -15,9 +15,11 @@ try {
  markup += '<nav class="kz-quick-filters" aria-label="Konu sıralaması"><button class="kz-quick-filter active" aria-pressed="true">Son mesajlar</button><button class="kz-quick-filter">Yeni konular</button><button class="kz-quick-filter">En çok yanıt</button><button class="kz-quick-filter">En eskiler</button></nav>';
  markup += '<section class="MessagesPage"><div class="DialogSection"><div class="DialogSection-header"><span class="Avatar">K</span><div class="DialogSection-header-info"><h2 class="DialogSection-header-info-title">UzunKullanıcıAdıKuzgunTeknikAraştırmaBirimi</h2></div><div class="DialogSection-header-actions" style="display:flex"><button class="Button">Geri</button><button class="Button">•••</button></div></div><div class="MessageStream"><div class="MessageStream-log"><p>Örnek konuşma</p></div></div></div></section><section class="ChatPage"><div class="ChatMessage-body"><div class="ChatMessage-content"><pre>'+('abcdefghij'.repeat(30))+'</pre></div></div><div class="ChatComposer"><div class="ChatComposer-shell"><textarea class="ChatComposer-input"></textarea><button class="ChatComposer-send" disabled>Gönder</button></div></div></section>';
  markup += '<section class="kz-prefix-panel"><h3 class="kz-prefix-title">Konu türleri</h3><div class="kz-prefix-links"><a class="kz-prefix-link active" href="#all">Tümü</a><a class="kz-prefix-link kz-prefix-guide" href="#guide">Rehber</a><a class="kz-prefix-link kz-prefix-question" href="#q">Soru-Cevap</a><a class="kz-prefix-link kz-prefix-solved" href="#solved">Çözüldü</a><a class="kz-prefix-link kz-prefix-resource" href="#resources">Kaynak Önerisi</a></div></section><article class="CommentPost Post--flagged"><div class="Post-flagged" style="display:flex"><div class="Post-flagged-flags">Onay bekleyen gönderi</div><div class="Post-flagged-actions" style="display:flex"><button class="Button">Onayla</button><button class="Button">İncele</button></div></div></article>';
+ markup += '<div class="kz-rank-animation"><picture class="kz-rank-motion"><img class="kz-rank-image" alt="PARS"></picture><img class="kz-rank-poster" alt="PARS"><span class="kz-rank-static">PARS RED TEAM</span></div><div class="kg-v4"><span class="kg-v4-energy"></span></div>';
+ const assets=JSON.parse(readFileSync('assets/optimized/manifest.json','utf8')).items.map(x=>({width:x.width,height:x.height,path:x.derived,data:readFileSync('assets/optimized/'+x.derived).toString('base64')}));
  const cssLiteral=JSON.stringify(C).replace(/</g,'\\u003c');
  const html='<!doctype html><html class="kz-v5 kz-obsidian"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; frame-src \'self\' about:; img-src data:"></head><body data-result="PENDING"><pre id="result"></pre><script>'+helper+'\n'+
- 'const CSS='+cssLiteral+';const MARKUP='+JSON.stringify(markup)+';\n'+
+ 'const CSS='+cssLiteral+';const MARKUP='+JSON.stringify(markup)+';const ASSETS='+JSON.stringify(assets)+';\n'+
  '('+function(){
    const result=document.getElementById('result');
    let count=0;
@@ -41,6 +43,7 @@ try {
      check('readonly editor unchanged',!wrapSource(ed,'[like]','[/like]')&&edits===n);
      field.readOnly=false;field.remove();
      check('detached editor unchanged',!wrapSource(ed,'[u]','[/u]')&&edits===n);
+     for(const asset of ASSETS){const im=new Image();im.src='data:image/webp;base64,'+asset.data;await im.decode();check('optimized image decoded '+asset.path,im.naturalWidth===asset.width&&im.naturalHeight===asset.height);}
      for(const width of [320,390,768,1280]){
        const iframe=document.createElement('iframe');iframe.style.cssText='width:'+width+'px;height:550px;border:0;display:block';
        const loaded=new Promise(resolve=>iframe.onload=resolve);
@@ -76,6 +79,13 @@ try {
        check(width+'px prefix links stay in panel',prefixLinks.every(a=>a.getBoundingClientRect().right<=prefixes.getBoundingClientRect().right+1&&a.getBoundingClientRect().height>=(width<768?40:34)));
        const flagged=d.querySelector('.Post-flagged'),flagActions=flagged.querySelector('.Post-flagged-actions');
        check(width+'px moderation buttons remain visible and contained',flagActions.getBoundingClientRect().right<=flagged.getBoundingClientRect().right+1&&[...flagActions.querySelectorAll('button')].every(b=>b.getBoundingClientRect().height>=(width<768?40:36)));
+       const rankMotion=d.querySelector('.kz-rank-motion'),poster=d.querySelector('.kz-rank-poster'),fallback=d.querySelector('.kz-rank-static');
+       check(width+'px animated rank defaults to artwork',w.getComputedStyle(rankMotion).display!=='none'&&w.getComputedStyle(poster).display==='none');
+       d.documentElement.classList.add('kz-motion-paused');
+       check(width+'px manual pause displays static poster',w.getComputedStyle(rankMotion).display==='none'&&w.getComputedStyle(poster).display!=='none');
+       check(width+'px banner motion paused',w.getComputedStyle(d.querySelector('.kg-v4-energy')).animationPlayState==='paused');
+       poster.hidden=true;
+       check(width+'px failed poster has readable rank fallback',w.getComputedStyle(fallback).display!=='none');
        iframe.remove();
      }
      result.textContent+=count+' browser fixture checks passed.';
@@ -85,7 +95,7 @@ try {
  }.toString()+')();</script></body></html>';
  const file=join(dir,'test.html');writeFileSync(file,html);
  const chrome=process.env.CHROME_BIN||'google-chrome';
- const run=spawnSync(chrome,['--headless','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check','--user-data-dir='+join(dir,'profile'),'--virtual-time-budget=8000','--dump-dom',pathToFileURL(file).href],{encoding:'utf8',timeout:35000,maxBuffer:8*1024*1024});
+ const run=spawnSync(chrome,['--headless','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check','--user-data-dir='+join(dir,'profile'),'--virtual-time-budget=20000','--dump-dom',pathToFileURL(file).href],{encoding:'utf8',timeout:60000,maxBuffer:12*1024*1024});
  if(run.error)throw run.error;
  if(run.status!==0)throw Error('Browser failed to start or finish: '+String(run.stderr).slice(-1500));
  const report=run.stdout.match(/<pre id="result">([\s\S]*?)<\/pre>/)?.[1]||'No result';
