@@ -1,0 +1,1 @@
+(function(){'use strict';function probe(){var e=document.getElementById('kz-cdn-probe');if(e)e.textContent='KUZGUN CDN: JS OK';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',probe,{once:true});else probe();})();
