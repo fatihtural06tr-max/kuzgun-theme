@@ -123,5 +123,27 @@ const missing=bootFixture();missing.boot.register();await missing.tick();for(let
 check('unavailable forum has bounded retry and no partial theme init',()=>{assert.equal(missing.calls.init,0);assert.equal(missing.boot.attempts(),100);assert.equal(missing.timers.size,0);});
 const fallback=vm.runInNewContext(section('function activityFallback(tab)','function makeActivityComponent()')+';activityFallback',{route:(n,p)=>n==='index'?'/all?sort='+p.sort:null});
 check('empty privacy-safe showcase links only to native forum list',()=>{assert.equal(fallback({key:'posts'}),'/all?sort=latest');assert.equal(fallback({key:'topics'}),'/all?sort=newest');assert.equal(fallback({key:'popular'}),'/all?sort=top');assert.equal(fallback({key:'invalid'}),null);});
+
+let clock=100000,networkRequests=0,nextFailure=null;
+const connection={onLine:false};
+const network=vm.runInNewContext(section('var ACT_TTL =','function makeActivityComponent()')+';({loadActivity,tab:ACT_TABS[0],cache:()=>actCache,inflight:()=>actInflight})',{
+ app:{session:{user:null},store:{find(){networkRequests++;if(nextFailure)throw nextFailure;return Promise.resolve([{id:()=> 'public',lastPostedAt:()=>1}]);}}},
+ navigator:connection,Date:{now:()=>clock},KZ:{},H:{publicActivity:()=>true},hasRoute:()=>false,m:{redraw(){}}
+});
+const offline=await network.loadActivity(network.tab,true);
+check('offline activity does not send a request or reuse stale rows',()=>{assert.equal(offline.error,'offline');assert.equal(offline.ids.length,0);assert.equal(networkRequests,0);});
+connection.onLine=true;
+const restored=await network.loadActivity(network.tab,true);
+check('activity resumes after offline state clears',()=>{assert.equal(restored.ids.join(','),'public');assert.equal(networkRequests,1);});
+nextFailure={status:429};
+const limited=await network.loadActivity(network.tab,true);
+check('synchronous API failure is handled and old rows removed',()=>{assert.equal(limited.error,429);assert.equal(limited.ids.length,0);assert.equal(Object.keys(network.inflight()).length,0);});
+await network.loadActivity(network.tab,true);
+check('rate limit retry blocked for 30 seconds',()=>{assert.equal(networkRequests,2);assert.equal(limited.retryAt,clock+30000);});
+clock+=30000;nextFailure={status:403};const denied=await network.loadActivity(network.tab,true);
+check('permission errors clear rows and enforce cooldown',()=>{assert.equal(denied.error,403);assert.equal(denied.ids.length,0);assert.equal(denied.retryAt,clock+5000);assert.equal(networkRequests,3);});
+clock+=5000;nextFailure=null;await network.loadActivity(network.tab,true);
+check('activity recovers after cooldown without request accumulation',()=>{assert.equal(networkRequests,4);assert.equal(Object.keys(network.inflight()).length,0);});
+check('theme hook exceptions isolated and online listener disposed',()=>{assert(J.includes("safe('theme-hook',callback,this,Array.prototype.slice.call(arguments))"));assert(J.includes("window.removeEventListener('online',this.onNetworkReturn)"));});
 console.log(passed+' static and isolated regression checks passed. Not a penetration test.');
 for(const p of ['dist/theme-v6.js','dist/theme-v6.css'])console.log(p+' sha384-'+createHash('sha384').update(readFileSync(p)).digest('base64'));
