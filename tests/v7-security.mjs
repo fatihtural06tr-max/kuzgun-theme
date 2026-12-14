@@ -63,5 +63,15 @@ pending[1].resolve([{id:()=> 'new',lastPostedAt:()=>2}]);
 await newRequest;
 check('current activity response cached for current actor',()=>{assert.equal(actorTest.cache()[actorTest.actKey(actorTest.tab)].ids.join(','),'new');});
 check('activity buttons expose pressed state and update status',()=>{assert(J.includes("'aria-pressed': on ? 'true' : 'false'"));assert(J.includes("m('div.kz-act-status',{role:'status'}"));});
+
+const prefix=vm.runInNewContext(section('function topicPrefix(tag)','function moderationLink(user)')+';topicPrefix');
+const tag=(name,extra={})=>({name:()=>name,slug:()=> 'test-tag',isPrimary:()=>false,isRestricted:()=>false,isHidden:()=>false,...extra});
+check('prefix shortcuts only use recognised real secondary tags',()=>{assert.equal(prefix(tag('REHBER')).kind,'guide');assert.equal(prefix(tag('ÇÖZÜLDÜ')).kind,'solved');assert.equal(prefix(tag('Wireshark')),null);assert.equal(prefix(tag('Rehber',{isPrimary:()=>true})),null);});
+check('hidden restricted or unknown tag status excluded',()=>{for(const t of [tag('Rehber',{isHidden:()=>true}),tag('Rehber',{isRestricted:()=>true}),tag('Rehber',{isRestricted:()=>undefined}),tag('Rehber',{slug:()=>''}),{}])assert.equal(prefix(t),null);});
+const forum={allowed:false,attribute(){return this.allowed;}};
+const modLink=vm.runInNewContext(section('function moderationLink(user)','function homeHref()')+';moderationLink',{app:{forum},route:n=>n==='flags'?'/flags':null});
+check('moderation shortcut requires signed-in actor and native flag permission',()=>{assert.equal(modLink({}),null);forum.allowed=true;assert.equal(modLink(null),null);assert.equal(modLink({}),'/flags');});
+check('pending or unknown approval excluded from activity',()=>{assert.equal(activity({isApproved:()=>false},false),false);assert.equal(activity({isApproved:()=>undefined},false),false);assert.equal(activity({isApproved:()=>true},false),true);});
+check('prefix navigation does not replace native search and category filtering',()=>{assert(J.includes('if(params.q||Object.keys(params.filter||{}).length)return;'));assert(J.includes("if(current==='tag'&&!active)return;"));});
 console.log(passed+' static and isolated regression checks passed. Not a penetration test.');
 for(const p of ['dist/theme-v6.js','dist/theme-v6.css'])console.log(p+' sha384-'+createHash('sha384').update(readFileSync(p)).digest('base64'));
