@@ -1182,3 +1182,9 @@ html.kz-v5.kz-obsidian .CategoriesPage .TagCategory-name::before{animation-itera
 /* picture selects the static WebP under reduced-motion without loading an animated GIF. */
 html.kz-v5.kz-obsidian .kg-v4::before,html.kz-v5.kz-obsidian .kg-v4::after,html.kz-v5.kz-obsidian .kg-v4-emblem::after{animation:none!important}
 }
+
+/* RC11: permission-safe empty-state navigation. */
+html.kz-v5.kz-obsidian .kz-act-native-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;max-width:100%;margin:8px 0 0;padding:7px 10px;border:1px solid #365e76;border-radius:7px;background:#142b3d;color:#b9e6f8;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .kz-act-state:has(.kz-act-native-link){display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+html.kz-v5.kz-obsidian .kz-act-native-link:focus-visible{outline:2px solid #64d7fb;outline-offset:2px}
+@media(max-width:767px){html.kz-v5.kz-obsidian .kz-act-native-link{min-height:40px}}
