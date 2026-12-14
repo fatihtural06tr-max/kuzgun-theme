@@ -786,7 +786,7 @@ var NL=R('forum/components/NotificationList'), Search=R('forum/components/Global
 var panel='', lastRoute='', previous=null;
 function link(name,href,ic,close){return href?m(C.Link,{href:href,className:'kz-shell-link',onclick:close?function(){set('');}:undefined},[ic?H.icon(ic):null,m('span',name)]):null;}
 function route(n,p){return H.route(n,p);}
-function set(p,restore){panel=panel===p?'':p;if(!panel&&restore&&previous&&document.contains(previous))previous.focus({preventScroll:true});m.redraw();}
+function set(p,restore){panel=panel===p?'':p;if(panel==='alerts'&&app.notifications&&typeof app.notifications.load==='function')H.safe('notifications',function(){var req=app.notifications.load();if(req&&typeof req.catch==='function')req.catch(function(){});});if(!panel&&restore&&previous&&document.contains(previous))previous.focus({preventScroll:true});m.redraw();}
 function btn(p,name,ic,body){return m('button.kz-shell-btn',{type:'button',title:name,'aria-label':name,'aria-expanded':String(panel===p),'aria-controls':'kz-shell-panel',className:panel===p?'is-active':'',onclick:function(e){previous=e.currentTarget;set(p,true);}},body||H.icon(ic));}
 function modal(Cls){set('');if(Cls&&app.modal)app.modal.show(Cls);}
 function num(n){return typeof n==='number'&&isFinite(n)?H.fmt(n):null;}
@@ -809,13 +809,13 @@ btn('nav','Menü','fas fa-bars'),m(C.Link,{href:H.homeHref()||'/',className:'kz-
 m('div.kz-shell-actions',[
 u?btn('account','Hesabınız','fas fa-user',m(C.Avatar,{user:u})):Login?m('button.kz-shell-btn.kz-shell-login',{type:'button',onclick:function(){modal(Login);}},'Giriş'):null,
 msgRoute?m(C.Link,{href:msgRoute,className:'kz-shell-btn',title:'Mesajlar','aria-label':'Mesajlar'},H.icon('far fa-envelope')):null,
-u&&(NL||route('notifications'))?btn('alerts','Bildirimler','far fa-bell',[H.icon('far fa-bell'),n>0?m('span.kz-shell-count',n>99?'99+':n):null]):null,
+u&&((NL&&app.notifications)||route('notifications'))?btn('alerts','Bildirimler','far fa-bell',[H.icon('far fa-bell'),n>0?m('span.kz-shell-count',n>99?'99+':n):null]):null,
 route('index',{sort:'latest'})?m(C.Link,{href:route('index',{sort:'latest'}),className:'kz-shell-btn','aria-label':'Yeni mesajlar',title:'Yeni mesajlar'},H.icon('fas fa-bolt')):null,
 Search?btn('search','Ara','fas fa-search'):null
 ])]),
 panel?m('section.kz-shell-panel',{id:'kz-shell-panel',role:'region','aria-label':{nav:'Menü',account:'Hesabınız',alerts:'Bildirimler',search:'Arama'}[panel]},[
 m('header.kz-shell-panelhead',[m('strong',{},{nav:'Menü',account:'Hesabınız',alerts:'Bildirimler',search:'Arama'}[panel]),m('button.kz-shell-btn',{type:'button','aria-label':'Kapat',onclick:function(){set('',true);}},H.icon('fas fa-times'))]),
-panel==='nav'?nav(u):panel==='account'&&u?account(u):panel==='alerts'&&u?[NL?m(NL):null,link('Tüm bildirimleri gör',route('notifications'),'far fa-bell',true),link('Bildirim tercihleri',route('settings'),'fas fa-cog',true)]:panel==='search'&&Search?m('div.kz-shell-search',m(Search)):null]):null
+panel==='nav'?nav(u):panel==='account'&&u?account(u):panel==='alerts'&&u?[NL&&app.notifications?m(NL,{state:app.notifications}):null,link('Tüm bildirimleri gör',route('notifications'),'far fa-bell',true),link('Bildirim tercihleri',route('settings'),'fas fa-cog',true)]:panel==='search'&&Search?m('div.kz-shell-search',m(Search)):null]):null
 ]);}});
 document.documentElement.classList.add('kz-shell-ready');
 }]);
