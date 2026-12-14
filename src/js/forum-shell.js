@@ -8,7 +8,7 @@ KZ.add([function shell(){
 var H=KZ.h,C=H.C,R=H.R;
 if(!C.Link||!C.Avatar||!C.Component)return;
 var host=document.getElementById('kz-shell-root');
-if(!host){var banner=document.querySelector('.kg-v4');if(!banner)return;host=document.createElement('div');host.id='kz-shell-root';banner.insertAdjacentElement('afterend',host);}
+if(!host)return;
 if(host.dataset.kzMounted)return;
 host.dataset.kzMounted='1';
 var NL=R('forum/components/NotificationList'), Search=R('forum/components/GlobalSearch'), Login=R('forum/components/LogInModal'), Signup=R('forum/components/SignUpModal');
