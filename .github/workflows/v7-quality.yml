@@ -20,6 +20,11 @@ jobs:
           persist-credentials: false
       - name: Static security and regression checks
         run: node tests/v7-security.mjs
+      - name: Chromium browser fixture regressions
+        run: |
+          export CHROME_BIN="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          test -n "$CHROME_BIN"
+          node tests/v7-browser.mjs
       - name: Validate offline SRI release candidate
         run: |
           node scripts/prepare-release.mjs "$(git rev-parse HEAD)"
