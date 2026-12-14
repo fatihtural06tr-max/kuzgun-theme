@@ -16,12 +16,42 @@ if(typeof ed.setSelectionRange==='function')ed.setSelectionRange(s+open.length,e
 else if(typeof ed.moveCursorTo==='function')ed.moveCursorTo(e+open.length);
 if(typeof ed.focus==='function')ed.focus();
 }
-function runRich(te,name,arg){var ed=driver(te),tt=te.tiptapEditor||(ed&&ed.editor);if(!tt||!tt.commands||typeof tt.commands[name]!=='function'||typeof tt.chain!=='function')return;
+function runRichEditor(tt,name,arg){if(!tt||!tt.commands||typeof tt.commands[name]!=='function'||typeof tt.chain!=='function')return;
 var chain=tt.chain().focus();if(typeof chain[name]==='function')chain[name](...(arg===undefined?[]:[arg])).run();
 }
+function runRich(te,name,arg){var ed=driver(te);runRichEditor(te.tiptapEditor||(ed&&ed.editor),name,arg);}
+/* Rich Text publicly documents this extension point. The module may be lazy loaded. */
+var attachedRichMenu=null;
+function attachRichMenu(){
+ var ns=window.fof&&window.fof.richText;
+ var Menu=ns&&ns.components&&ns.components.TiptapMenu;
+ if(!Menu||!Menu.prototype||typeof Menu.prototype.items!=='function')return false;
+ if(attachedRichMenu===Menu)return true;
+ H.E(Menu.prototype,'items',function(items){
+  var tt=this.attrs&&this.attrs.editor;
+  if(!tt||!tt.commands||items.has('kzRichTools'))return;
+  var entries=[];
+  function tool(label,ic,cmd,arg){
+   if(typeof tt.commands[cmd]!=='function')return;
+   entries.push(m(C.Button,{className:'Button Button--link kz-format-action',icon:ic,type:'button',onclick:function(e){e.preventDefault();H.safe('rich editor',function(){runRichEditor(tt,cmd,arg);});}},label));
+  }
+  tool('Geri al','fas fa-undo','undo');
+  tool('Yinele','fas fa-redo','redo');
+  tool('Altı çizili','fas fa-underline','toggleUnderline');
+  palette.forEach(function(x){tool('Renk: '+x[0],'fas fa-palette','setColor',x[1]);});
+  [['Sola','left'],['Ortala','center'],['Sağa','right']].forEach(function(x){tool(x[0],'fas fa-align-'+x[1],'setTextAlign',x[1]);});
+  [12,16,20,24].forEach(function(n){tool('Boyut: '+n,'fas fa-text-height','setFontSize',n+'px');});
+  ['Arial','Georgia','Verdana'].forEach(function(n){tool(n,'fas fa-font','setFontFamily',n);});
+  entries.push(m('span.kz-format-note','Eksik biçimler için kaynak metin modunu kullan.'));
+  items.add('kzRichTools',m(C.Dropdown,{className:'kz-format-dropdown',buttonClassName:'Button Button--icon Button--link',menuClassName:'kz-format-menu',icon:'fas fa-palette',accessibleToggleLabel:'Gelişmiş biçimlendirme'},entries),-20);
+ });
+ attachedRichMenu=Menu;return true;
+}
+attachRichMenu();
 H.E(TE.prototype,'toolbarItems',function(items){
 var te=this,ed=driver(te);if(!ed||items.has('kzEditor6'))return;
 var source=ed instanceof Basic,list=[];
+if(!source&&attachRichMenu())return;
 function b(label,ic,fn){return m(C.Button,{className:'Button Button--link kz-format-action',type:'button',icon:ic,onclick:function(e){e.preventDefault();H.safe('editor6',fn);}},label);}
 if(source){
 list.push(m('span.kz-format-note','BBCode • kaynak metin'));
