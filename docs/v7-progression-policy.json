@@ -1,6 +1,6 @@
 {
   "status": "proposed_not_applied",
-  "notes": "Administrative actions intentionally disabled; never assign staff/unit groups by metrics. Confirm installed metric identifiers and count semantics in admin, avoid spam incentives, review and reverse abusive awards. No private-content or upload counts.",
+  "notes": "Administrative actions intentionally disabled; never assign staff/unit groups by metrics. Confirm installed metric identifiers and count semantics in admin, avoid spam incentives, review and reverse abusive awards. No dedicated private-discussion or upload metrics. Global post/like/solution counts can include non-public activity depending on extension implementation: test privacy and suppress public awards if a count can disclose sensitive activity.",
   "ranks": [
     {
       "name": "Çaylak",
