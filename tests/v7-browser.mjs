@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
+const J=readFileSync('dist/theme-v6.js','utf8'), C=readFileSync('dist/theme-v6.css','utf8');
+const a=J.indexOf('function wrapSource(ed,open,close)'),b=J.indexOf('  function route(name, params)',a);
+assert(a>=0&&b>a);
+const helper=J.slice(a,b);
+const dir=mkdtempSync(join(tmpdir(),'kuzgun-browser-'));
+try {
+ const markup='<div id="app" class="App"><section class="CommentPost"><div class="Post-main"><div class="Post-body"><pre><code>'+('0123456789'.repeat(30))+'</code></pre><p>Technical notes</p></div></div></section><div class="TagSelectionModal"><div class="Modal-body"><div class="TagsInput FormControl"><span class="TagsInput-selected"><span class="TagsInput-tag"><span class="TagLabel">Ağ güvenliği</span></span></span><input class="FormControl"></div></div></div><div class="TextEditor kz-v7-editor-layout"><div class="TextEditor-editorContainer"><textarea class="TextEditor-editor Composer-flexible"></textarea></div><ul class="TextEditor-controls"><li>Toolbar</li></ul></div></div>';
+ const cssLiteral=JSON.stringify(C).replace(/</g,'\\u003c');
+ const html='<!doctype html><html class="kz-v5 kz-obsidian"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; frame-src \'self\' about:; img-src data:"></head><body data-result="PENDING"><pre id="result"></pre><script>'+helper+'\n'+
+ 'const CSS='+cssLiteral+';const MARKUP='+JSON.stringify(markup)+';\n'+
+ '('+function(){
+   const result=document.getElementById('result');
+   let count=0;
+   const check=(name,ok)=>{if(!ok)throw Error(name);count++;result.textContent+='PASS '+name+'\n';};
+   async function run(){
+     const field=document.createElement('textarea');document.body.append(field);
+     let edits=0;
+     // Real browser textarea; adapter matches the documented Flarum 2 API (no getValue method).
+     const ed={el:field,getSelectionRange:()=>[field.selectionStart,field.selectionEnd],insertBetween:(s,e,v)=>{edits++;field.setRangeText(v,s,e,'end');},setSelectionRange:(s,e)=>field.setSelectionRange(s,e)};
+     field.value='abc DEF xyz';field.setSelectionRange(4,7);
+     check('reply wrap returns success',wrapSource(ed,'[reply]','[/reply]')===true);
+     check('reply preserves selected text',field.value==='abc [reply]DEF[/reply] xyz');
+     check('selection restored',field.value.slice(field.selectionStart,field.selectionEnd)==='DEF');
+     field.value='abc';field.setSelectionRange(1,1);
+     check('collapsed like insertion',wrapSource(ed,'[like]','[/like]')&&field.value==='a[like][/like]bc'&&field.selectionStart===7&&field.selectionEnd===7);
+     field.value='Türkçe 🚀';field.setSelectionRange(7,9);
+     check('Unicode selection',wrapSource(ed,'[u]','[/u]')&&field.value==='Türkçe [u]🚀[/u]');
+     field.disabled=true;const previous=field.value,n=edits;
+     check('disabled editor unchanged',!wrapSource(ed,'[reply]','[/reply]')&&edits===n&&field.value===previous);
+     field.disabled=false;field.readOnly=true;
+     check('readonly editor unchanged',!wrapSource(ed,'[like]','[/like]')&&edits===n);
+     field.readOnly=false;field.remove();
+     check('detached editor unchanged',!wrapSource(ed,'[u]','[/u]')&&edits===n);
+     for(const width of [320,390,768,1280]){
+       const iframe=document.createElement('iframe');iframe.style.cssText='width:'+width+'px;height:550px;border:0;display:block';
+       const loaded=new Promise(resolve=>iframe.onload=resolve);
+       iframe.srcdoc='<!doctype html><html class="kz-v5 kz-obsidian"><head><meta charset="utf-8"><style>html,body{margin:0}*{box-sizing:border-box}#app{width:100%;padding:8px}.Post-main,.Post-body{width:100%} .TextEditor-controls{margin:0;padding:0;list-style:none}'+CSS+'</style></head><body>'+MARKUP+'</body></html>';
+       document.body.append(iframe);await loaded;
+       const d=iframe.contentDocument, w=iframe.contentWindow;
+       const pre=d.querySelector('pre'), post=d.querySelector('.Post-body'), toolbar=d.querySelector('.TextEditor-controls'), editor=d.querySelector('.TextEditor-editorContainer');
+       check(width+'px code block bounded',pre.getBoundingClientRect().right<=post.getBoundingClientRect().right+1);
+       check(width+'px long code horizontally scrollable',pre.scrollWidth>pre.clientWidth&&['auto','scroll'].includes(w.getComputedStyle(pre).overflowX));
+       check(width+'px toolbar is before text area',toolbar.getBoundingClientRect().bottom<=editor.getBoundingClientRect().top+1);
+       const tags=d.querySelector('.TagsInput'),input=tags.querySelector('input');
+       check(width+'px tag input stays inside picker',input.getBoundingClientRect().right<=tags.getBoundingClientRect().right+1);
+       iframe.remove();
+     }
+     result.textContent+=count+' browser fixture checks passed.';
+     document.body.dataset.result='PASS';
+   }
+   run().catch(e=>{result.textContent+='FAIL '+e.message;document.body.dataset.result='FAIL';});
+ }.toString()+')();</script></body></html>';
+ const file=join(dir,'test.html');writeFileSync(file,html);
+ const chrome=process.env.CHROME_BIN||'google-chrome';
+ const run=spawnSync(chrome,['--headless','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check','--user-data-dir='+join(dir,'profile'),'--virtual-time-budget=8000','--dump-dom',pathToFileURL(file).href],{encoding:'utf8',timeout:35000,maxBuffer:8*1024*1024});
+ if(run.error)throw run.error;
+ if(run.status!==0)throw Error('Browser failed to start or finish: '+String(run.stderr).slice(-1500));
+ const report=run.stdout.match(/<pre id="result">([\s\S]*?)<\/pre>/)?.[1]||'No result';
+ console.log(report);
+ assert(run.stdout.includes('data-result="PASS"'),'Browser fixture failed or timed out');
+}finally{rmSync(dir,{recursive:true,force:true});}
