@@ -18,7 +18,17 @@ function create(template, asset, tag){
   const url=base+sha+'/'+asset;
   const common=' integrity="'+digest(asset)+'" crossorigin="anonymous" referrerpolicy="no-referrer"';
   const replacement=tag==='link'?'<link rel="stylesheet" href="'+url+'"'+common+'>':'<script defer src="'+url+'"'+common+'>';
-  return html.replace(re,replacement).replace(/<img\b(?![^>]*\breferrerpolicy=)/g,'<img referrerpolicy="no-referrer"');
+  let out=html.replace(re,replacement);
+  // Use exact candidate commit bytes for the two approved logo derivatives only.
+  for(const [original,optimized] of [['emblem.webp','emblem.webp'],['banner.png','banner.webp']]){
+    const old=base+'55c030005a1d5ef385f17dfb1675202e44793403/assets/logos/'+original;
+    if(out.includes(old)){
+      const p='assets/optimized/logos/'+optimized;
+      const bytes=read(p);assert(bytes.subarray(0,4).toString()==='RIFF'&&bytes.subarray(8,12).toString()==='WEBP');
+      out=out.replaceAll(old,base+sha+'/'+p);
+    }
+  }
+  return out.replace(/<img\b(?![^>]*\breferrerpolicy=)/g,'<img referrerpolicy="no-referrer"');
 }
 const output='release-candidate-'+sha.slice(0,12);
 mkdirSync(output,{recursive:false});
