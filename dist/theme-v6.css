@@ -989,3 +989,64 @@ html.kz-v5.kz-obsidian .kz-v7-title-hint{font-variant-numeric:tabular-nums}
  html.kz-v5.kz-obsidian :is(.kz-shell-link,.kz-rc2-navitem,.kz-act-tab,.SelectTagListItem,.PollBar){border:1px solid ButtonText!important;forced-color-adjust:auto}
  html.kz-v5.kz-obsidian :is(.kz-shell-btn,.kz-rc2-navitem,.kz-act-tab):focus-visible{outline:2px solid Highlight!important}
 }
+
+
+/* RC5: actual Flarum 2 UserCard.UserHero root, native FoF Badges surfaces. */
+html.kz-v5.kz-obsidian .UserCard.UserHero{box-sizing:border-box;background:radial-gradient(ellipse at 6% 0%,#1d4058 0%,transparent 65%),#101a27!important;border:1px solid #34536a!important;border-radius:12px!important;box-shadow:0 8px 25px #0005!important;margin:12px auto;min-width:0;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .UserCard.UserHero .darkenBackground{border-radius:inherit}
+html.kz-v5.kz-obsidian .UserCard.UserHero .container{width:100%!important;box-sizing:border-box;display:grid!important;grid-template-columns:minmax(0,1fr);padding:18px!important;gap:8px}
+html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-profile{display:grid!important;grid-template-columns:92px minmax(0,1fr)!important;gap:12px 18px!important;max-width:100%;padding:0!important}
+html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-profile>a:has(.UserCard-avatar),html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-profile>.UserCard-avatar{grid-column:1!important;grid-row:1!important;width:92px!important}
+html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-avatar .Avatar{width:84px!important;height:84px!important;line-height:80px!important;border:2px solid #4a718a!important;font-size:36px!important}
+html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-content{grid-column:2!important;min-width:0;max-width:100%;width:100%!important}
+html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-identity{font-size:23px!important;line-height:1.3}
+html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-controls{display:flex!important;flex-wrap:wrap;gap:6px;justify-content:flex-end;position:static!important;max-width:100%;margin:0!important}
+html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-controls .App-primaryControl{position:static!important;inset:auto!important;transform:none!important}
+html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-controls .Button{min-height:36px;white-space:normal}
+html.kz-v5.kz-obsidian .kz-profile-insignia{padding:10px 12px;margin:9px 0;border:1px solid #2c4b62;border-radius:9px;background:#0c1723}
+html.kz-v5.kz-obsidian .kz-profile-insignia h3{font-size:12px;line-height:1.4;color:#9ccbe1;margin:0 0 8px;text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+html.kz-v5.kz-obsidian .kz-profile-insignia .kz-rank-images{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+html.kz-v5.kz-obsidian .kz-profile-insignia .kz-rank-image{width:150px;max-width:100%;height:auto;object-fit:contain;object-position:left center}
+html.kz-v5.kz-obsidian .kz-rank-stage{border-top:1px solid #294458;padding-top:8px;margin-top:8px}
+html.kz-v5.kz-obsidian .kz-rank-stage-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#9fb7c9}
+html.kz-v5.kz-obsidian .kz-rank-stage-head strong{color:#d8f1ff}
+html.kz-v5.kz-obsidian .kz-rank-stage-steps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:7px 0}
+html.kz-v5.kz-obsidian .kz-rank-stage-steps>span{height:5px;border-radius:2px;background:#293e51}
+html.kz-v5.kz-obsidian .kz-rank-stage-steps>span.current{background:#00c8ff;box-shadow:0 0 6px #00c8ff66}
+html.kz-v5.kz-obsidian .kz-rank-stage small{display:block;font-size:10px;color:#a1b5c5;line-height:1.45}
+html.kz-v5.kz-obsidian .kz-achievement-summary{display:flex;align-items:center;gap:10px;min-width:0;margin:8px 0;padding:9px 11px;border:1px solid #3e5365;border-radius:9px;background:linear-gradient(130deg,#192d40,#101b28);color:#dceaf4!important;text-decoration:none}
+html.kz-v5.kz-obsidian .kz-achievement-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border:1px solid #76633a;border-radius:8px;color:#e8c77a;background:#302a20}
+html.kz-v5.kz-obsidian .kz-achievement-text{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .kz-achievement-text>strong{font-size:13px}
+html.kz-v5.kz-obsidian .kz-achievement-text>span{font-size:11px;color:#adc1d1}
+html.kz-v5.kz-obsidian .kz-achievement-summary:hover{border-color:#6391ab;background:#20394d}
+html.kz-v5.kz-obsidian .kz-achievement-summary:focus-visible{outline:2px solid #64d7fb;outline-offset:2px}
+html.kz-v5.kz-obsidian :is(.BadgesList-grid,.UserBadgesPage-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,248px),1fr));gap:10px}
+html.kz-v5.kz-obsidian :is(.BadgesPage,.UserBadgesPage) .BadgeCard{min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #304c62;border-radius:10px;background:linear-gradient(145deg,#192d40,#0d1825);padding:15px 12px;color:#e1eef7;gap:10px;box-shadow:0 4px 14px #0003}
+html.kz-v5.kz-obsidian .BadgeCard-icon{margin-right:0;flex-shrink:0;border:1px solid #77889a66}
+html.kz-v5.kz-obsidian .BadgeCard-name{color:#edf7ff;overflow-wrap:anywhere;line-height:1.4}
+html.kz-v5.kz-obsidian .BadgeCard-description,html.kz-v5.kz-obsidian .BadgeCard-stats,html.kz-v5.kz-obsidian .BadgeModal-description{color:#a9c0d2;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .BadgeCard-stats>span{white-space:normal}
+html.kz-v5.kz-obsidian .BadgeCard-content,html.kz-v5.kz-obsidian .UserBadgesPage-item{min-width:0;max-width:100%}
+html.kz-v5.kz-obsidian .UserBadgesPage-item:focus-within .UserBadgesPage-actions{opacity:1}
+html.kz-v5.kz-obsidian .BadgeCard:focus-visible{outline:2px solid #64d7fb;outline-offset:2px}
+html.kz-v5.kz-obsidian .UserCardBadge{max-width:100%;min-width:0;border:1px solid #3a566b;background:#142b3d;color:#d5ebf8}
+html.kz-v5.kz-obsidian .UserCardBadge-name{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .UserCardBadge-more{flex-shrink:0;background:#21465f}
+html.kz-v5.kz-obsidian .BadgeModal-info{min-width:0;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .BadgesList-categoryTitle{color:#dcebf5;border-bottom:1px solid #2e4659;padding-bottom:8px}
+@media(max-width:767px){
+ html.kz-v5.kz-obsidian .UserCard.UserHero{margin:10px 8px!important}
+ html.kz-v5.kz-obsidian .UserCard.UserHero .container{padding:12px!important}
+ html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-profile{grid-template-columns:56px minmax(0,1fr)!important;gap:8px 10px!important}
+ html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-profile>a:has(.UserCard-avatar),html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-profile>.UserCard-avatar{width:56px!important}
+ html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-avatar .Avatar{width:52px!important;height:52px!important;line-height:48px!important;font-size:23px!important}
+ html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-identity{font-size:18px!important}
+ html.kz-v5.kz-obsidian .UserCard.UserHero .UserCard-controls{justify-content:flex-start}
+ html.kz-v5.kz-obsidian .kz-profile-insignia{padding:8px}
+ html.kz-v5.kz-obsidian .kz-profile-insignia .kz-rank-image{width:140px}
+ html.kz-v5.kz-obsidian .kz-achievement-summary{gap:7px;padding:8px}
+ html.kz-v5.kz-obsidian .BadgeCard-name{font-size:14px}
+ html.kz-v5.kz-obsidian .UserBadgesPage-actions{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){html.kz-v5.kz-obsidian .BadgeCard{transition:none!important;transform:none!important}}
