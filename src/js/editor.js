@@ -4,17 +4,17 @@
 var KZ=window.KUZGUN_V5;if(!KZ||!KZ.add||KZ.mod_editor6)return;KZ.mod_editor6=true;
 KZ.add([function editor(){
 var H=KZ.h,C=H.C,TE=H.R('common/components/TextEditor'),Basic=H.R('common/utils/BasicEditorDriver');
-if(!TE||!C.Dropdown||!Basic)return;
+if(!TE||!C.Dropdown||typeof Basic!=='function')return;
 var palette=[['Beyaz','#E6EDF4'],['Mavi','#64C7EF'],['Kırmızı','#FF7777'],['Yeşil','#73D6A0'],['Sarı','#F2D47A'],['Mor','#C8A8FF']];
 function driver(te){return te.attrs&&te.attrs.composer&&te.attrs.composer.editor;}
 function runSource(te,open,close){
 var ed=driver(te);if(!(ed instanceof Basic)||!ed.getSelectionRange||!ed.insertAt)return;
 var r=ed.getSelectionRange();if(!r||r.length!==2||!r.every(Number.isFinite))return;
 var s=Math.min(r[0],r[1]),e=Math.max(r[0],r[1]);
-ed.insertAt(e,close,false);ed.insertAt(s,open,false);
+if(typeof ed.insertBetween==='function'&&typeof ed.getValue==='function'){var value=ed.getValue();if(typeof value!=='string')return;ed.insertBetween(s,e,open+value.slice(s,e)+close,false);}else{ed.insertAt(e,close,false);ed.insertAt(s,open,false);}
 if(typeof ed.setSelectionRange==='function')ed.setSelectionRange(s+open.length,e+open.length);
-else ed.moveCursorTo(e+open.length);
-ed.focus();
+else if(typeof ed.moveCursorTo==='function')ed.moveCursorTo(e+open.length);
+if(typeof ed.focus==='function')ed.focus();
 }
 function runRich(te,name,arg){var ed=driver(te),tt=te.tiptapEditor||(ed&&ed.editor);if(!tt||!tt.commands||typeof tt.commands[name]!=='function'||typeof tt.chain!=='function')return;
 var chain=tt.chain().focus();if(typeof chain[name]==='function')chain[name](...(arg===undefined?[]:[arg])).run();
