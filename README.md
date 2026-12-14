@@ -2,7 +2,11 @@
 
 KUZGUN V7 OBSIDIAN, Flarum 2.x / FreeFlarum için geliştirme dalı. V5.3 STEEL ve V6 kayıtları arşiv niteliğindedir. XenForo esintili, özgün KUZGUN kimliği.
 
-## Kurulum
+## V7 OBSIDIAN 7.0.0 — sabit final kod paketi
+
+**Kod geliştirme kapatıldı; canlı dağıtım kabulü henüz tamamlanmadı.** Güncel paket: [install/v7-final](install/v7-final/README.md). Doğrulanmış kaynak commit: `e84578071ccfc25618e45f6a6976a38ecb37338d`. [Final CI](https://github.com/fatihtural06tr-max/kuzgun-theme/actions/runs/49416008707): 81 statik/izole + 122 Chromium kontrolü başarılı. Üretim kurulumu, sunucu güvenliği ve gerçek kullanıcı izinleri doğrulanmadı. Eski kurulum dosyaları aşağıda arşiv olarak kalmaktadır; yeni dağıtım için kullanılmamalıdır.
+
+## Eski kurulum (arşiv)
 - [Kurulum](docs/INSTALL.md)
 - [Özel üstbilgi](install/custom-header.html)
 - [Özel altbilgi](install/custom-footer.html)
