@@ -34,3 +34,8 @@ Daha açık çelik/lacivert renk sistemi, kompakt mobil kartlar, aktivite sekmel
 
 ### V6 RC1 asset integration
 All 22 approved images imported and individually verified. V6 installer now points to distribution e17ae1f5a6fb300f2d57bc33a9c4818adc74b83c and immutable asset revision 55c030005a1d5ef385f17dfb1675202e44793403. Live forum testing and group assignments are still required.
+
+## V7 OBSIDIAN — development / final release gate
+- [SEO, topic tags and release acceptance](docs/V7-SEO-AND-TAGS.md)
+- [44 proposed controlled topic tags](docs/v7-topic-tags.json)
+- No interim deployment instructions until final acceptance. Server extension activation and browser validation remain outstanding.
