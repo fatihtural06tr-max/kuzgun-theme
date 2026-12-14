@@ -631,7 +631,7 @@
       if (!a) return;
       if (!touchMode()) return;
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (card.open && card.anchor === a) return;
+      if (card.open && card.anchor === a) { e.preventDefault(); e.stopPropagation(); closeCard(); return; }
       e.preventDefault();
       e.stopPropagation();
       openCard(a, slugOf(a));
@@ -708,7 +708,7 @@
         view: function () {
           if (!card.open || !card.user) return null;
           return m('div.kz-member-card', { role: 'dialog', 'aria-label': card.user.displayName() + ' üye kartı' },
-            m(C.UserCard, { user: card.user, className: 'UserCard--popover kz-card', controlsButtonClassName: 'Button Button--icon Button--flat', kzPopover: true }));
+            [m('button.Button.Button--icon.Button--flat.kz-card-close', {type:'button', title:'Kapat', 'aria-label':'Üye kartını kapat', onclick:closeCard}, icon('fas fa-times')), m(C.UserCard, { user: card.user, className: 'UserCard--popover kz-card', controlsButtonClassName: 'Button Button--icon Button--flat', kzPopover: true })]);
         },
         onupdate: positionCard,
         oncreate: positionCard,
@@ -734,7 +734,7 @@
     if (!el || !card.anchor || !document.contains(card.anchor)) return;
     var vw = document.documentElement.clientWidth;
     var vh = window.innerHeight;
-    var w = Math.min(360, vw - 16);
+    var w = Math.min(360, vw - 24);
     el.style.width = w + 'px';
     var r = card.anchor.getBoundingClientRect();
     var h = el.offsetHeight;
