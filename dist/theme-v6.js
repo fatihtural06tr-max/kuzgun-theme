@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.10-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.11-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -25,24 +25,40 @@
       warn(where, e);
     }
   }
+  var bootTimer=null,bootAttempts=0,bootQueued=false;
   function canRegister() {
-    return !!(window.app && window.flarum && flarum.reg && typeof flarum.reg.get === 'function' && app.initializers && typeof app.initializers.add === 'function');
+    return !!(window.app && window.flarum && flarum.reg && typeof flarum.reg.get === 'function' && app.initializers && typeof app.initializers.add === 'function' && app.search && app.discussions && app.composer);
   }
-  function run() {
-    if (KZ.booted) return;
-    KZ.booted = true;
-    safe('init', init);
+  function canRun() {
+    return canRegister() && !!(app.forum && app.session && app.store && app.routes && window.m && typeof m.redraw==='function' && document.body && R('common/extend') && typeof R('common/extend').extend==='function');
+  }
+  function scheduleBoot() {
+    if(KZ.booted||bootQueued)return;
+    bootQueued=true;
+    Promise.resolve().then(function(){
+      bootQueued=false;
+      if(KZ.booted)return;
+      if(canRun()){
+        if(bootTimer!==null){clearTimeout(bootTimer);bootTimer=null;}
+        KZ.booted=true;
+        safe('init',init);
+        if(KZ.inited)safe('redraw',function(){m.redraw();});
+        return;
+      }
+      if(bootAttempts<100&&bootTimer===null){
+        bootAttempts++;
+        bootTimer=setTimeout(function(){bootTimer=null;register();scheduleBoot();},100);
+      }
+    });
   }
   function register() {
-    if (KZ.registered) return true;
-    if (!canRegister()) return false;
-    KZ.registered = true;
-    if (app.forum) {
-      run();
-      safe('redraw', function () { m.redraw(); });
-    } else {
-      app.initializers.add('kuzgun-theme', run, -100);
+    if(!canRegister())return false;
+    if(!KZ.registered){
+      KZ.registered=true;
+      // Flarum initializers precede forum/session hydration. Defer until synchronous boot finishes.
+      if(!app.forum)app.initializers.add('kuzgun-theme',scheduleBoot,-100);
     }
+    scheduleBoot();
     return true;
   }
   /* ---------- ortak yardimcilar ---------- */
@@ -257,19 +273,8 @@
   H.parentTag = parentTag;
   H.icon = icon;
 
-  if (!register()) {
-    var bootWatch = new MutationObserver(function () {
-      if (register()) bootWatch.disconnect();
-    });
-    bootWatch.observe(document.documentElement, { childList: true, subtree: true });
-    document.addEventListener('DOMContentLoaded', function () {
-      if (register()) bootWatch.disconnect();
-    });
-    window.addEventListener('load', function () {
-      bootWatch.disconnect();
-      register();
-    });
-  }
+  register();
+  scheduleBoot();
 
 })();
 
@@ -418,6 +423,10 @@
     return actInflight[key];
   }
 
+  function activityFallback(tab) {
+    var sort={posts:'latest',topics:'newest',popular:'top',unanswered:'latest'}[tab.key];
+    return sort?route('index',{sort:sort}):null;
+  }
   function makeActivityComponent() {
     if (!C.Component) return null;
     var Comp = C.Component;
@@ -458,7 +467,10 @@
             .filter(function(d){return H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'));});
           body = rows.length
             ? m('ol.kz-act-list', rows.map(function (d) { return self.row(d, tab); }))
-            : m('div.kz-act-state', tab.key === 'unanswered' ? 'Gösterilebilecek yanıt bekleyen konu yok.' : 'Gösterilebilecek genel etkinlik yok.');
+            : m('div.kz-act-state', [
+              m('span',tab.key === 'unanswered' ? 'Gösterilebilecek yanıt bekleyen konu yok.' : 'Gösterilebilecek genel etkinlik yok.'),
+              activityFallback(tab)&&C.Link?m(C.Link,{href:activityFallback(tab),className:'kz-act-native-link'},'İzinli konuları forum listesinde aç'):null
+            ]);
         } else body = m('div.kz-act-state', '');
 
         return m('section.kz-activity', { 'aria-label': 'Son Aktiviteler' }, [
