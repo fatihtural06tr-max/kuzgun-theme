@@ -39,5 +39,12 @@ check('profile stage uses actual highest assigned member rank',()=>{const nodes=
 check('automatic rank cannot imitate administrative insignia or unit',()=>{const nodes=descendants(renderRank({ranks:[rank('Kurucu'),rank('PARS RED TEAM'),rank('Çaylak')]},true));assert.deepEqual(nodes.filter(v=>v.tag==='img.kz-rank-image').map(v=>v.attrs['data-kz-path']),['ranks/member/caylak.webp']);});
 check('no rank stage or artwork invented for unknown rank',()=>assert.equal(renderRank({ranks:[rank('Bilinmeyen')]},true),null));
 check('profile achievement summary is gated by native visibility and route',()=>{assert(J.includes("app.forum.attribute('canViewUserBadges')!==true"));assert(J.includes("app.forum.attribute('showBadgesOnUserCard')===false"));assert(J.includes("Number.isSafeInteger(count)||count<0"));assert(J.includes("H.route('user.badges',{username:u.slug()})"));});
+
+const activity=vm.runInNewContext(section('function publicActivity(d,byobuEnabled)','function homeHref()')+';publicActivity');
+check('private and hidden discussions excluded from activity',()=>{for(const d of [{isHidden:()=>true},{isPrivate:()=>true},{isPrivateDiscussion:()=>true}])assert.equal(activity(d,false),false);});
+check('Byobu unknown privacy status fails closed',()=>{assert.equal(activity({},true),false);assert.equal(activity({isPrivateDiscussion:()=>undefined},true),false);assert.equal(activity({isPrivateDiscussion:()=>false},true),true);});
+const links=vm.runInNewContext(section('function messageLinks(user)','function publicActivity')+';messageLinks',{route:n=>({messages:'/messages',byobuPrivate:'/private'})[n]||null});
+check('message links only for signed-in members and verified route names',()=>{assert.equal(links(null).length,0);assert.equal(links({}).map(x=>x.href).join(','),'/messages,/private');});
+check('native sorting and search state preserved',()=>{assert(J.includes('state.changeSort(x[0])'));assert(J.includes('m(Search,{state:app.search.state})'));assert(J.includes("R('common/utils/setRouteWithForcedRefresh')"));});
 console.log(passed+' static and isolated regression checks passed. Not a penetration test.');
 for(const p of ['dist/theme-v6.js','dist/theme-v6.css'])console.log(p+' sha384-'+createHash('sha384').update(readFileSync(p)).digest('base64'));
