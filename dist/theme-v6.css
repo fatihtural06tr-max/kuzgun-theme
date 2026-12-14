@@ -1113,3 +1113,36 @@ html.kz-v5.kz-obsidian .MessagesPage .MessageStream{padding:6px;--avatar-column-
 html.kz-v5.kz-obsidian .ChatComposer-input{font-size:16px!important}
 html.kz-v5.kz-obsidian .ChatComposer :is(.ChatComposer-tool,.ChatComposer-send){min-width:40px;min-height:40px}
 }
+
+
+/* RC8: native tag shortcuts and existing approval/flag UI only. */
+html.kz-v5.kz-obsidian .kz-prefix-panel{min-width:0;margin:6px 0 12px;padding:9px 10px;background:#0d1926;border:1px solid #2a4559;border-radius:9px}
+html.kz-v5.kz-obsidian .kz-prefix-title{margin:0 0 8px;color:#a9c7da;font-size:12px;font-weight:700;letter-spacing:.2px}
+html.kz-v5.kz-obsidian .kz-prefix-links{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+html.kz-v5.kz-obsidian .kz-prefix-link{display:inline-flex;align-items:center;min-height:34px;max-width:100%;padding:6px 10px;box-sizing:border-box;border:1px solid #344b60;border-radius:6px;background:#152638;color:#ccdfec;text-decoration:none;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .kz-prefix-guide{border-color:#376983;color:#a5def8;background:#142d3e}
+html.kz-v5.kz-obsidian .kz-prefix-question{border-color:#78663e;color:#f0d18b;background:#302b20}
+html.kz-v5.kz-obsidian .kz-prefix-solved{border-color:#357864;color:#a6ecd3;background:#13382d}
+html.kz-v5.kz-obsidian .kz-prefix-resource{border-color:#62578a;color:#d8caf8;background:#29243c}
+html.kz-v5.kz-obsidian .kz-prefix-lab,html.kz-v5.kz-obsidian .kz-prefix-ctf{border-color:#416b7a;color:#b4e4e8;background:#163038}
+html.kz-v5.kz-obsidian .kz-prefix-link.active{outline:2px solid #55c8ec;outline-offset:-2px;font-weight:700}
+html.kz-v5.kz-obsidian .kz-prefix-link:focus-visible{outline:2px solid #64d7fb;outline-offset:2px}
+html.kz-v5.kz-obsidian .kz-moderation-link{color:#f1c77c!important}
+html.kz-v5.kz-obsidian .FlagList .HeaderListItem.Flag{min-width:0;border-bottom:1px solid #2c4154;background:#111f2d;color:#dceaf3}
+html.kz-v5.kz-obsidian .FlagList .HeaderListItem-title{min-width:0;white-space:normal;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .FlagList .HeaderListItem-excerpt{overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .DiscussionListItem--unapproved{border-inline-start:3px solid #c6a05b}
+html.kz-v5.kz-obsidian .Badge--awaitingApproval{background:#806028!important;color:#fff!important}
+html.kz-v5.kz-obsidian .CommentPost.Post--flagged{border-color:#927341}
+html.kz-v5.kz-obsidian .CommentPost .Post-flagged{box-sizing:border-box;background:#332b20!important;border:1px solid #8b7044;border-radius:7px;color:#f2d7a1!important;margin:0 0 8px!important;gap:6px;flex-wrap:wrap;overflow:visible}
+html.kz-v5.kz-obsidian .Post-flagged a{color:#f5d8a2!important}
+html.kz-v5.kz-obsidian .Post-flagged-flags,html.kz-v5.kz-obsidian .Post-flagged-detail{min-width:0;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .Post-flagged-actions{max-width:100%;flex-wrap:wrap}
+html.kz-v5.kz-obsidian .Post-flagged-actions .Button{min-height:36px}
+html.kz-v5.kz-obsidian .Post-header .item-unapproved{color:#e8c78c;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:767px){
+html.kz-v5.kz-obsidian .kz-prefix-panel{padding:8px}
+html.kz-v5.kz-obsidian .kz-prefix-link{min-height:40px;padding:7px 9px}
+html.kz-v5.kz-obsidian .kz-shell-bar .kz-moderation-link{display:none!important}
+html.kz-v5.kz-obsidian .Post-flagged-actions .Button{min-height:40px}
+}
