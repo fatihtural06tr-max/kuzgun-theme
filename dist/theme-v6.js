@@ -710,7 +710,7 @@
       }).catch(function(){
         if(token!==card.requestToken)return;
         closeCard();
-        if(explicit&&document.contains(anchor))m.route.set('/u/'+encodeURIComponent(slug));
+        if(explicit&&document.contains(anchor)&&anchor.href){try{var destination=new URL(anchor.href,document.baseURI);if(destination.origin===window.location.origin)window.location.assign(destination.href);}catch(e){}}
       });
       return;
     }
