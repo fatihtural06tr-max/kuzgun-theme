@@ -24,7 +24,7 @@ var seen=new Set(),out=[];
 function add(name){var path=map[norm(name)];if(!path||seen.has(path))return;seen.add(path);
 out.push(m('img.kz-rank-image',{key:path,src:new URL(path,root).href,alt:name,title:name,loading:'lazy',decoding:'async',onerror:function(e){e.currentTarget.hidden=true;}}));}
 var labels=[];
-(H.userGroups(user)||[]).forEach(function(g){if(g&&typeof g.nameSingular==='function')labels.push(g.nameSingular());});
+(H.userGroups(user)||[]).forEach(function(g){if(g&&typeof g.nameSingular==='function'){labels.push(g.nameSingular());if(typeof g.id==='function'&&String(g.id())==='1')labels.push('Baş Yönetici');}});
 (H.userRanks(user)||[]).forEach(function(r){if(r&&typeof r.name==='function')labels.push(r.name());});
 var candidates=labels.map(function(n){return {name:n,path:map[norm(n)]};}).filter(function(x){return !!x.path;});
 var priority=names.map(function(x){return x[1];});
