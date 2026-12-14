@@ -2,7 +2,7 @@
 // Does not deploy, commit, modify the existing installer, or contact the CDN.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 const revision = process.argv[2] || '';
 assert(/^[a-f0-9]{40}$/.test(revision),'Supply an exact full commit SHA');
@@ -35,4 +35,16 @@ mkdirSync(output,{recursive:false});
 writeFileSync(output+'/custom-header.html',create('install/v6/custom-header.html','dist/theme-v6.css','link'),{flag:'wx'});
 writeFileSync(output+'/custom-footer.html',create('install/v6/custom-footer.html','dist/theme-v6.js','script'),{flag:'wx'});
 writeFileSync(output+'/custom-css.txt',read('install/v6/custom-css.txt'),{flag:'wx'});
+const inventory=['custom-header.html','custom-footer.html','custom-css.txt'].map(name=>{
+  const bytes=readFileSync(output+'/'+name);
+  return {name,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};
+});
+const sourceAssets=['dist/theme-v6.css','dist/theme-v6.js','assets/optimized/logos/banner.webp','assets/optimized/logos/emblem.webp'].map(path=>{
+  const bytes=read(path);
+  return {path,bytes:bytes.length,sha384:digest(path)};
+});
+writeFileSync(output+'/candidate-manifest.json',JSON.stringify({
+  status:'development_hold',revision:sha,inventory,sourceAssets,
+  rollback:{required:true,fields:inventory.map(x=>x.name),note:'Restore the owner-verified previous three custom fields together. No backup captured by this generator.'}
+},null,2)+'\n',{flag:'wx'});
 console.log('Offline candidate generated in '+output+'. Check CDN bytes and CORS, browser and acceptance tests before deploying.');
