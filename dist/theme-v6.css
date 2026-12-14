@@ -1146,3 +1146,35 @@ html.kz-v5.kz-obsidian .kz-prefix-link{min-height:40px;padding:7px 9px}
 html.kz-v5.kz-obsidian .kz-shell-bar .kz-moderation-link{display:none!important}
 html.kz-v5.kz-obsidian .Post-flagged-actions .Button{min-height:40px}
 }
+
+
+/* RC9 — motion controls, visual fallbacks and lower decorative paint cost. */
+html.kz-v5.kz-obsidian .kz-motion-toggle{position:absolute;inset-inline-end:9px;bottom:6px;z-index:5;padding:4px 7px;border:1px solid #34556b;border-radius:5px;background:#0b1723;color:#c3dce9;font:inherit;font-size:10px;cursor:pointer}
+html.kz-v5.kz-obsidian .kz-motion-toggle:focus-visible{outline:2px solid #64d7fb;outline-offset:2px}
+html.kz-v5.kz-obsidian .kz-shell-link[aria-pressed="true"]{border-color:#419db9;color:#9edff6;background:#17354a}
+html.kz-v5.kz-obsidian .kz-rank-animation{display:inline-flex;max-width:100%;min-width:0;align-items:center}
+html.kz-v5.kz-obsidian .kz-rank-static{display:none;max-width:100%;min-width:0;padding:5px 8px;border:1px solid #405e72;background:#132536;border-radius:5px;color:#cbe5f4;font-size:10px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .kz-rank-animation:has(img[hidden]) .kz-rank-static{display:inline-flex}
+html.kz-v5.kz-obsidian.kz-motion-paused .kz-rank-animation img{display:none!important}
+html.kz-v5.kz-obsidian.kz-motion-paused .kz-rank-static{display:inline-flex}
+html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .kg-v4::before,
+html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .kg-v4::after,
+html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .kg-v4-emblem::after,
+html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) :is(.kg-v4-particles,.kg-v4-energy,.kg-v4-emblem img,.kg-v4-quotes span),
+html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignStart,
+html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .CategoriesPage .TagCategory-alignStart::before,
+html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .CategoriesPage .TagCategory-alignStart::after,
+html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .CategoriesPage .TagCategory-name::before{animation-play-state:paused!important}
+html.kz-v5.kz-obsidian.kz-motion-paused .kg-v4-quotes span{animation:none!important}
+html.kz-v5.kz-obsidian.kz-motion-paused .kg-v4-quotes span:not(:first-child){display:none!important}
+html.kz-v5.kz-obsidian.kz-motion-paused .kg-v4-quotes span:first-child{opacity:1!important;transform:none!important}
+html.kz-v5.kz-obsidian .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignStart,
+html.kz-v5.kz-obsidian .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignStart::before,
+html.kz-v5.kz-obsidian .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignStart::after,
+html.kz-v5.kz-obsidian .CategoriesPage .TagCategory-name::before{animation-iteration-count:2!important}
+@media(max-width:767px){html.kz-v5.kz-obsidian .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignStart::before,html.kz-v5.kz-obsidian .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignStart::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){
+html.kz-v5.kz-obsidian .kz-rank-animation img{display:none!important}
+html.kz-v5.kz-obsidian .kz-rank-static{display:inline-flex}
+html.kz-v5.kz-obsidian .kg-v4::before,html.kz-v5.kz-obsidian .kg-v4::after,html.kz-v5.kz-obsidian .kg-v4-emblem::after{animation:none!important}
+}
