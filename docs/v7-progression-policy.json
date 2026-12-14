@@ -21,12 +21,12 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 30
+          "value": 50
         },
         {
           "metric": "likes_received",
           "operator": ">=",
-          "value": 1
+          "value": 10
         }
       ],
       "logic": "AND",
@@ -44,12 +44,12 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 150
+          "value": 250
         },
         {
           "metric": "likes_received",
           "operator": ">=",
-          "value": 5
+          "value": 50
         },
         {
           "metric": "best_answers_received",
@@ -72,12 +72,12 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 350
+          "value": 600
         },
         {
           "metric": "likes_received",
           "operator": ">=",
-          "value": 15
+          "value": 120
         },
         {
           "metric": "best_answers_received",
@@ -100,12 +100,12 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 750
+          "value": 1250
         },
         {
           "metric": "likes_received",
           "operator": ">=",
-          "value": 30
+          "value": 250
         },
         {
           "metric": "best_answers_received",
@@ -128,12 +128,12 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 1500
+          "value": 2500
         },
         {
           "metric": "likes_received",
           "operator": ">=",
-          "value": 60
+          "value": 500
         },
         {
           "metric": "best_answers_received",
@@ -156,12 +156,12 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 3000
+          "value": 5000
         },
         {
           "metric": "likes_received",
           "operator": ">=",
-          "value": 120
+          "value": 1000
         },
         {
           "metric": "best_answers_received",
