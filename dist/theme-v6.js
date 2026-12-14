@@ -1266,12 +1266,12 @@ if(document.getElementById('kz-rc2-bottom'))return;
 var root=document.createElement('nav');
 root.id='kz-rc2-bottom';root.setAttribute('aria-label','KUZGUN mobil menü');
 document.body.appendChild(root);
-var searchOpen=false,query='',lastRoute='';
+var searchOpen=false,query='',lastRoute='',searchTrigger=null;
 function href(n,p){return H.route(n,p);}
 function nav(label,url,ic,active){
  return url?m(C.Link,{href:url,className:'kz-rc2-navitem'+(active?' active':''),title:label,'aria-current':active?'page':undefined,onclick:function(){searchOpen=false;}},[H.icon(ic),m('span',label)]):null;
 }
-function btn(label,ic,fn,active){return m('button.kz-rc2-navitem',{type:'button',title:label,onclick:fn,className:active?'active':''},[H.icon(ic),m('span',label)]);}
+function btn(label,ic,fn,active){return m('button.kz-rc2-navitem',{type:'button',title:label,onclick:fn,className:active?'active':'','aria-expanded':label==='Ara'?String(!!active):undefined,'aria-controls':label==='Ara'&&active?'kz-rc2-search-panel':undefined},[H.icon(ic),m('span',label)]);}
 function submit(e){
  e.preventDefault();var q=query.trim();if(!q)return;
  if(q.length>200)q=q.slice(0,200);
@@ -1282,12 +1282,13 @@ function showLogin(){
  if(L&&app.modal)app.modal.show(L);
  else {var b=document.querySelector('.Header-secondary .item-logIn button, .Header-secondary .item-logIn .Button');if(b)b.click();}
 }
-function showSearch(){searchOpen=!searchOpen;if(searchOpen){var q=m.route.param('q');query=typeof q==='string'?q.slice(0,200):'';}}
-document.addEventListener('pointerdown',function(e){if(searchOpen&&!root.contains(e.target)){searchOpen=false;m.redraw();}},true);
-document.addEventListener('keydown',function(e){if(searchOpen&&e.key==='Escape'){searchOpen=false;m.redraw();}},true);
+function closeSearch(restore){searchOpen=false;schedule();if(restore&&searchTrigger&&searchTrigger.isConnected)searchTrigger.focus();searchTrigger=null;}
+function showSearch(e){if(searchOpen){closeSearch(true);return;}searchTrigger=e&&e.currentTarget;searchOpen=true;var q=m.route.param('q');query=typeof q==='string'?q.slice(0,200):'';schedule();}
+document.addEventListener('pointerdown',function(e){if(searchOpen&&!root.contains(e.target)){closeSearch(false);m.redraw();}},true);
+document.addEventListener('keydown',function(e){if(searchOpen&&e.key==='Escape'){e.preventDefault();closeSearch(true);m.redraw();}},true);
 m.mount(root,{view:function(){
  var current=String(m.route.get()||''),u=app.session.user;
- if(current!==lastRoute){searchOpen=false;lastRoute=current;}
+ if(current!==lastRoute){closeSearch(false);lastRoute=current;}
  var home=H.homeHref(),latest=href('index',{sort:'latest'}),tags=href('tags'),alerts=href('notifications');
  var messageItems=H.messageLinks(u),messages=messageItems.length?messageItems[0].href:null;
  var homeActive=!searchOpen&&(current===home||current==='/');
@@ -1298,10 +1299,10 @@ m.mount(root,{view:function(){
  btn('Ara','fas fa-search',showSearch,active==='search'),
  u&&alerts?nav('Bildirimler',alerts,'far fa-bell',active==='alerts'):nav('Kategoriler',tags,'fas fa-th-list',active==='tags'),
  messages?nav(messageItems[0].label,messages,messageItems[0].icon,active==='messages'):u?nav('Profil',app.route.user(u),'far fa-user',active==='profile'):btn('Giriş','fas fa-sign-in-alt',showLogin,false),
- searchOpen?m('form.kz-rc2-searchbox',{onsubmit:submit},[
+ searchOpen?m('form.kz-rc2-searchbox',{id:'kz-rc2-search-panel',onsubmit:submit},[
  m('label.kz-rc2-searchlabel',{for:'kz-rc2-search'},'Forumda ara'),
  m('div',[m('input.FormControl',{id:'kz-rc2-search',type:'search',placeholder:'Konu veya mesaj ara',maxlength:200,value:query,oninput:function(e){query=e.target.value;},oncreate:function(v){v.dom.focus();}}),m('button.Button.Button--primary',{type:'submit'},'Ara')]),
- m('button.Button.Button--link',{type:'button',onclick:function(){searchOpen=false;}},'Kapat')
+ m('button.Button.Button--link',{type:'button',onclick:function(){closeSearch(true);}},'Kapat')
  ]):null
  ];
 }});
@@ -1316,8 +1317,9 @@ function sync(){
  scheduled=false;
  var body=document.body;
  var vv=window.visualViewport;
- var inset=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
- var keyboard=inset>150;
+ var inset=vv&&Math.abs((vv.scale||1)-1)<0.05?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+ var focused=document.activeElement,editing=focused&&focused.matches&&focused.matches('input:not([type=checkbox]):not([type=radio]),textarea,[contenteditable=true]');
+ var keyboard=inset>150&&editing;
  var viewport=Math.round(vv?vv.height:window.innerHeight)+'px';
  if(root.style.getPropertyValue('--kz-rc2-keyboard-inset')!==Math.round(inset)+'px')root.style.setProperty('--kz-rc2-keyboard-inset',Math.round(inset)+'px');
  if(document.documentElement.style.getPropertyValue('--kz-rc2-viewport')!==viewport)document.documentElement.style.setProperty('--kz-rc2-viewport',viewport);
@@ -1329,11 +1331,12 @@ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(sync);}}
 var ob=new MutationObserver(function(records){
  for(var i=0;i<records.length;i++){var x=records[i],t=x.target;
   if(root.contains(t))continue;
-  if(x.type==='childList'||t===document.body||(t.matches&&t.matches('.Composer,.Modal,.App-drawer,#app'))){schedule();break;}
+  if(t===document.body||H.mutationTouches(x,'.Composer,.Modal,.App-drawer')){schedule();break;}
  }
 });
 ob.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
-window.addEventListener('resize',schedule,{passive:true});
+window.addEventListener('resize',schedule,{passive:true});window.addEventListener('orientationchange',schedule,{passive:true});
+document.addEventListener('focusin',schedule,true);document.addEventListener('focusout',schedule,true);
 if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule,{passive:true});window.visualViewport.addEventListener('scroll',schedule,{passive:true});}
 schedule();
 }]);
@@ -1579,10 +1582,11 @@ function syncTitle(){
  currentTitle=input.value||'';
  var host=input.closest('.item-discussionTitle');if(!host)return;
  var hint=host.querySelector('.kz-v7-title-hint');
- if(!hint){hint=document.createElement('div');hint.className='kz-v7-title-hint';var label=document.createElement('span');label.className='kz-v7-title-message';var count=document.createElement('span');count.className='kz-v7-title-count';hint.append(label,count);host.appendChild(hint);}
+ if(!hint){hint=document.createElement('div');hint.className='kz-v7-title-hint';hint.id='kz-v7-title-hint';var label=document.createElement('span');label.className='kz-v7-title-message';var count=document.createElement('span');count.className='kz-v7-title-count';hint.append(label,count);host.appendChild(hint);}
+ var described=(input.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);if(!described.includes(hint.id)){described.push(hint.id);input.setAttribute('aria-describedby',described.join(' '));}
  var state=titleState(currentTitle);
  // Advisory values reflect the owner's confirmed 15/120 configuration. Server remains authoritative.
- hint.dataset.state=state.state;
+ if(hint.dataset.state!==state.state)hint.dataset.state=state.state;
  setText(hint.firstChild,state.state==='short'?'En az 15 karakter önerilir.':state.state==='long'?'120 karakteri aşmayın.':'Açıklayıcı konu başlığı');
  setText(hint.lastChild,state.count+' / 120');
 }
@@ -1595,7 +1599,7 @@ function syncSuggestions(){
   var name=row.querySelector('.SelectTagListItem-name');
   // Only native, visible secondary tags currently allowed by the modal are eligible.
   var tag=app.store&&app.store.getById('tags',row.getAttribute('data-index'));
-  var suggested=!!(name&&currentTitle&&tag&&typeof tag.parent==='function'&&tag.parent()===false&&typeof tag.position==='function'&&tag.position()===null&&!row.classList.contains('selected')&&matches(currentTitle,name.textContent));
+  var suggested=!!(name&&currentTitle&&tag&&typeof tag.isPrimary==='function'&&tag.isPrimary()===false&&typeof tag.isChild==='function'&&tag.isChild()===false&&typeof tag.canAddToDiscussion==='function'&&tag.canAddToDiscussion()===true&&!row.classList.contains('selected')&&matches(currentTitle,name.textContent));
   row.classList.toggle('kz-v7-suggested-tag',suggested);
   if(suggested)count++;
  });
