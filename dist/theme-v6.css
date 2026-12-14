@@ -945,3 +945,47 @@ html.kz-v5.kz-obsidian .kz-member-card .UserCard-profile>.UserCard-content{min-w
 html.kz-v5.kz-obsidian .NotificationList .HeaderListItem.Notification{white-space:normal;overflow-wrap:anywhere}
 }
 @media(max-width:345px){html.kz-v5.kz-obsidian .kz-account-links{grid-template-columns:1fr}}
+
+
+/* RC3 technical reading and accessibility: original KUZGUN design, native content retained. */
+html.kz-v5.kz-obsidian .CommentPost .Post-main,html.kz-v5.kz-obsidian .CommentPost .Post-body{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .CommentPost .Post-body{line-height:1.68}
+html.kz-v5.kz-obsidian .CommentPost .Post-body pre{box-sizing:border-box;max-inline-size:100%;overflow:auto;overscroll-behavior-x:contain;tab-size:4;line-height:1.55;white-space:pre;overflow-wrap:normal;color:#d7e8f4}
+html.kz-v5.kz-obsidian .CommentPost .Post-body pre code{white-space:pre;overflow-wrap:normal;background:transparent;color:inherit;tab-size:inherit}
+html.kz-v5.kz-obsidian .CommentPost .Post-body :not(pre)>code{background:#0b1724;color:#a9def8;border:1px solid #2c4558;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .CommentPost .Post-body table{max-width:100%;table-layout:auto;border-color:#324b60;border-collapse:collapse}
+html.kz-v5.kz-obsidian .CommentPost .Post-body :is(td,th){border-color:#324b60;overflow-wrap:anywhere;padding:6px 8px}
+html.kz-v5.kz-obsidian .CommentPost .Post-body th{background:#172d40;color:#eef7fc}
+html.kz-v5.kz-obsidian .CommentPost .Post-body blockquote{margin-inline:0;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .CommentPost .Post-body blockquote blockquote{background:#0b1927;margin:8px 0}
+html.kz-v5.kz-obsidian .CommentPost .Post-body a:not(.Button){text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .CommentPost .Post-body :is(img,video){max-inline-size:100%;height:auto}
+html.kz-v5.kz-obsidian .CommentPost .Post-body iframe{max-inline-size:100%}
+html.kz-v5.kz-obsidian .CommentPost .Post-body :is(h2,h3,h4){line-height:1.35;color:#e6f3fc}
+html.kz-v5.kz-obsidian .CommentPost .Post-body hr{border-color:#2e4659}
+html.kz-v5.kz-obsidian .CommentPost .Post-body :is(ul,ol){padding-inline-start:1.5em}
+html.kz-v5.kz-obsidian .PostStream-item{scroll-margin-block-start:75px}
+html.kz-v5.kz-obsidian :is(.Post-actions,.DiscussionHero,.Composer,.TagSelectionModal,.kz-shell-panel) :is(button,a,input,textarea):focus-visible{outline:2px solid #64d7fb!important;outline-offset:2px}
+html.kz-v5.kz-obsidian :is(.Post-actions,.DiscussionHero,.Composer,.TagSelectionModal,.kz-shell-panel) .Button:disabled{opacity:.55;cursor:not-allowed}
+html.kz-v5.kz-obsidian .Badge--bestAnswer{color:#fff!important}
+html.kz-v5.kz-obsidian .DiscussionListItem:has(.Badge--bestAnswer) .DiscussionListItem-title{color:#b6e9d8}
+html.kz-v5.kz-obsidian .DiscussionListItem:has(.Badge--bestAnswer){border-inline-start:2px solid #369976}
+html.kz-v5.kz-obsidian .kz-v7-title-hint{font-variant-numeric:tabular-nums}
+@media(max-width:767px){
+ html.kz-v5.kz-obsidian .CommentPost .Post-body{font-size:14px;line-height:1.65}
+ html.kz-v5.kz-obsidian .CommentPost .Post-body pre{font-size:12px;padding:10px!important}
+ html.kz-v5.kz-obsidian .CommentPost .Post-body table{font-size:12px}
+ html.kz-v5.kz-obsidian .CommentPost .Post-body :is(td,th){padding:5px 6px}
+ html.kz-v5.kz-obsidian .kz-card-close{min-width:40px;min-height:40px}
+ html.kz-v5.kz-obsidian .kz-shell-panelhead .kz-shell-btn{min-height:44px;min-width:44px}
+ html.kz-v5.kz-obsidian .kz-act-tab{min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+ html.kz-v5.kz-obsidian :is(.kg-v4-particles,.kg-v4-light,.kg-v4-energy,.kg-v4-emblem img,.kg-v4-quotes span){animation:none!important;transition:none!important}
+ html.kz-v5.kz-obsidian .kg-v4-quotes span:not(:first-child){display:none!important}
+ html.kz-v5.kz-obsidian .kg-v4-quotes span:first-child{opacity:1!important;transform:none!important}
+}
+@media(forced-colors:active){
+ html.kz-v5.kz-obsidian :is(.kz-shell-link,.kz-rc2-navitem,.kz-act-tab,.SelectTagListItem,.PollBar){border:1px solid ButtonText!important;forced-color-adjust:auto}
+ html.kz-v5.kz-obsidian :is(.kz-shell-btn,.kz-rc2-navitem,.kz-act-tab):focus-visible{outline:2px solid Highlight!important}
+}
