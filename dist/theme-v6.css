@@ -902,3 +902,8 @@ html.kz-v5.kz-obsidian .kz-v7-title-hint[data-state="ok"] .kz-v7-title-count{col
  html.kz-v5.kz-obsidian .PollBar{gap:7px;padding:9px}
 }
 @media(prefers-reduced-motion:reduce){html.kz-obsidian .PollBar::after{animation:none!important;transition:none!important}}
+
+
+html.kz-v5.kz-obsidian .kz-v7-tag-note{padding:9px 10px;margin:0 0 8px;border:1px solid #284b62;border-radius:8px;background:#102637;color:#a7d4e9;font-size:12px;line-height:1.5}
+html.kz-v5.kz-obsidian .TagSelectionModal .SelectTagListItem.kz-v7-suggested-tag:not(.selected){border-color:#4091b5;background:#153449}
+html.kz-v5.kz-obsidian .TagSelectionModal .SelectTagListItem.kz-v7-suggested-tag .SelectTagListItem-name::after{content:"ÖNERİ";display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 5px;border-radius:4px;background:#16485e;color:#a7e8ff;font-size:9px;font-weight:700;letter-spacing:.2px}
