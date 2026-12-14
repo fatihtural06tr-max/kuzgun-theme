@@ -47,3 +47,28 @@ html.kz-v5 .kz-footer-col a{display:block;padding:5px 0;color:#b6c4d1!important;
  html.kz-v5 .Composer .TextEditor-toolbar .Dropdown-menu{max-height:40vh;overflow-y:auto}
 }
 @media(max-width:340px){.kz-shell-brand img{display:none}.kz-shell-brandtext{display:block;font-size:12px}.kz-shell-btn{min-width:30px;padding:0 5px}}
+
+/* Native category last activity stays visible on mobile when provided by the extension. */
+html.kz-v5 .CategoriesPage .LastDiscussion-topRow a{color:#84d3f4!important;font-weight:600}
+html.kz-v5 .CategoriesPage .LastDiscussion-bottomRow,html.kz-v5 .CategoriesPage .LastDiscussion-usernameLink{color:#b6c4d1!important}
+html.kz-v5 .CategoriesPage .TagCategory-lastDiscussion{min-width:0!important}
+html.kz-v5 .kz-footer-col a:hover{text-decoration:underline}
+html.kz-v5 .kz-footer-grid .kz-footer-col:last-child{min-width:0}
+html.kz-v5 .kz-shell-panel .NotificationList-header{border-bottom:1px solid #526476}
+html.kz-v5 .kz-shell-panel .NotificationList-content{max-width:100%;min-width:0}
+html.kz-v5 .kz-shell-panel .Notification{white-space:normal;overflow-wrap:anywhere}
+html.kz-v5 .kz-shell-panel .Notification.unread{background:#33495c}
+html.kz-v5 .kz-shell-btn:focus-visible,html.kz-v5 .kz-shell-link:focus-visible{outline:2px solid #84d3f4;outline-offset:-2px}
+@media(max-width:767.98px){
+ html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content{min-height:0!important;padding:10px 11px!important;gap:4px!important}
+ html.kz-v5 .CategoriesPage .SubCategory .TagCategory-alignEnd{display:flex!important;flex-wrap:wrap!important;align-items:flex-start!important;gap:4px!important;padding-left:34px!important}
+ html.kz-v5 .CategoriesPage .SubCategory .TagCategory-lastDiscussion{display:block!important;flex:1 1 100%!important;width:100%!important;max-width:100%!important;padding:0!important;margin:2px 0 0!important}
+ html.kz-v5 .CategoriesPage .LastDiscussion-content{width:auto!important;max-width:100%!important;min-width:0!important}
+ html.kz-v5 .CategoriesPage .LastDiscussion-topRow,html.kz-v5 .CategoriesPage .LastDiscussion-bottomRow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ html.kz-v5 .CategoriesPage .LastDiscussion .Avatar{--size:24px;width:24px;height:24px;line-height:24px;font-size:10px}
+ html.kz-v5 .CategoriesPage .TagCategory-stats,html.kz-v5 .CategoriesPage .StatWidgetList{font-size:10px;gap:7px!important}
+ html.kz-v5 .CategoriesPage .TagCategory-description{font-size:11px!important}
+ html.kz-v5 .Composer .TextEditor-controls .item-toolbar .TextEditor-toolbar{width:100%;justify-content:flex-start!important}
+ html.kz-v5 .Composer .TextEditor-controls .item-toolbar .TextEditor-toolbar>li{flex:0 0 auto!important;min-width:0!important;margin:0!important}
+ html.kz-v5 .Composer .TextEditor-controls .ProseMirrorMenu .ButtonGroup{flex:0 1 auto!important;width:auto!important}
+}
