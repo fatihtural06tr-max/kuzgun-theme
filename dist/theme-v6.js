@@ -980,7 +980,7 @@ KZ.add([function featRankGraphics(){
 
 var H=KZ.h,E=H.E,R=H.R;
 if(!E||!R)return;
-function render(user){
+function render(user,profile){
 if(!ready||!user)return null;
 var seen=new Set(),out=[];
 function add(name){var path=map[norm(name)];if(!path||seen.has(path))return;seen.add(path);
@@ -991,19 +991,25 @@ function addCandidate(name,rankOnly){var path=map[norm(name)];if(!path||(rankOnl
 (H.userGroups(user)||[]).forEach(function(g){if(g&&typeof g.nameSingular==='function'){addCandidate(g.nameSingular(),false);if(typeof g.id==='function'&&String(g.id())==='1')addCandidate('Baş Yönetici',false);}});
 (H.userRanks(user)||[]).forEach(function(r){if(r&&typeof r.name==='function')addCandidate(r.name(),true);});
 var priority=names.map(function(x){return x[1];});
+var member=null;
 ['ranks/admin/','ranks/member/'].forEach(function(prefix){
 var best=candidates.filter(function(x){return x.path.indexOf(prefix)===0;}).sort(function(a,b){return priority.indexOf(b.path)-priority.indexOf(a.path);})[0];
-if(best)add(best.name);
+if(best){add(best.name);if(prefix==='ranks/member/')member=best;}
 });
 candidates.filter(function(x){return x.path.indexOf('units/')===0;}).forEach(function(x){add(x.name);});
-return out.length?m('div.kz-rank-images',out):null;
+if(!out.length)return null;
+var graphics=m('div.kz-rank-images',out);
+if(!profile)return graphics;
+var levels=names.filter(function(x){return x[1].indexOf('ranks/member/')===0;});
+var stage=member?levels.findIndex(function(x){return x[1]===member.path;}):-1;
+return m('section.kz-profile-insignia',[m('h3','Rütbeler ve birimler'),graphics,stage>=0?m('div.kz-rank-stage',[m('div.kz-rank-stage-head',[m('strong',levels[stage][0]),m('span','Üyelik rütbesi '+(stage+1)+' / '+levels.length)]),m('div.kz-rank-stage-steps',{'aria-label':'Mevcut üyelik rütbesi: '+levels[stage][0]},levels.map(function(x,i){return m('span',{key:x[1],className:i===stage?'current':'',title:x[0],'aria-hidden':'true'});})),m('small','Mevcut rütbe sırası; deneyim puanı veya terfi garantisi değildir.')]):null]);
 }
 var CP=R('forum/components/CommentPost'), UC=H.C.UserCard;
 if(CP){
 E(CP.prototype,'headerItems',function(items){if(!H.isPhone())return;var p=this.attrs.post, v=render(p&&p.user());if(v)items.add('kzRankGraphics',v,85);});
 E(CP.prototype,'sideItems',function(items){if(H.isPhone())return;var p=this.attrs.post,v=render(p&&p.user());if(v)items.add('kzRankGraphics',v,40);});
 }
-if(UC)E(UC.prototype,'contentItems',function(items){var v=render(this.attrs.user);if(v)items.add('kzRankGraphics',v,95);});
+if(UC)E(UC.prototype,'contentItems',function(items){var v=render(this.attrs.user,/(?:^|\s)UserHero(?:\s|$)/.test(this.attrs.className||''));if(v)items.add('kzRankGraphics',v,95);});
 }]);
 })();
 
