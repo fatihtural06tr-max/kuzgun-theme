@@ -277,3 +277,11 @@ html.kz-v5 #kuzgun-footer-final a{color:#84d3f4!important}
  html.kz-v5 .Composer .TextEditor-controls .TextEditor-toolbar>li,html.kz-v5 .Composer .TextEditor-controls .ProseMirrorMenu>li{width:auto!important;flex:0 0 auto!important}
  html.kz-v5 .Composer .TextEditor-editor{min-height:100px!important}
 }
+
+/* Member popover close and optional rank presentation */
+html.kz-v5 .kz-member-card .kz-card-close{position:absolute;right:7px;top:7px;z-index:2;color:#e6edf4!important;background:#34495d!important;min-width:32px;min-height:32px}
+html.kz-v5 .kz-member-card .UserCard .container{padding-top:40px!important}
+html.kz-v5 .kz-rank-images{display:flex;flex-direction:column;align-items:flex-start;gap:4px;max-width:100%;margin:4px 0}
+html.kz-v5 .kz-rank-image{display:block;width:150px;max-width:100%;height:auto;object-fit:contain}
+html.kz-v5 .kz-rank-image[hidden]{display:none!important}
+@media(max-width:767.98px){html.kz-v5 .CommentPost .item-kzRankGraphics{grid-column:1/-1;grid-row:auto;min-width:0}html.kz-v5 .kz-rank-images{flex-direction:row;flex-wrap:wrap;align-items:center}html.kz-v5 .kz-rank-image{width:128px;max-width:44vw}}
