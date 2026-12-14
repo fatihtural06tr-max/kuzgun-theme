@@ -20,3 +20,6 @@ Distribution commit: ee310fcdc1222ed783c1352e4ab3d12a4f58147f
 320/360/390/412/768/1366 px; guest and member; link-only category and topic navigation; activity tabs; native fallback menu; account and alerts; search; topic/reply/edit with Markdown and rich mode; actual posted formatting and round trip; avatar/rank layout; logout; notifications; reduced motion; no console errors.
 ## Rollback
 Keep the three current custom field backups. Restore V5.3 pinned installer if anything breaks.
+
+## Additional local checks
+PASS: JavaScript compilation; CSS brace balance; simulated rank precedence and unit retention; simulated source editor underline selection replacement; simulated rich command capability filtering. These are isolated mocks, not real Flarum/browser tests. Archive 22/22 image signatures and sizes verified, all eight GIFs retain 16 frames.
