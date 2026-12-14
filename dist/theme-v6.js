@@ -660,8 +660,8 @@
       if (card.open) card.leaveT = setTimeout(closeCard, 300);
     });
     document.addEventListener('pointerdown', function (e) {
-      if (!card.open) return;
-      if (e.target.closest && (e.target.closest('.kz-member-card') || anchorOf(e.target) === card.anchor)) return;
+      if (!card.open && !card.pendingAnchor) return;
+      if (e.target.closest && (e.target.closest('.kz-member-card') || anchorOf(e.target) === card.anchor || anchorOf(e.target) === card.pendingAnchor)) return;
       if (e.target.closest && e.target.closest('.Modal, .modal')) return;
       closeCard();
     }, true);
@@ -692,6 +692,7 @@
   }
 
   function openCard(anchor, slug) {
+    card.pendingAnchor = anchor;
     var user = findUserBySlug(slug);
     if (!user) {
       if (!slug) return;
@@ -1046,9 +1047,14 @@ function visibleOverlay(el){
 function sync(){
  scheduled=false;
  var body=document.body;
- var keyboard=window.visualViewport&&window.innerHeight-window.visualViewport.height>150;
+ var vv=window.visualViewport;
+ var inset=vv?Math.max(0,window.innerHeight-vv.height-vv.offsetTop):0;
+ var keyboard=inset>150;
+ var viewport=Math.round(vv?vv.height:window.innerHeight)+'px';
+ if(root.style.getPropertyValue('--kz-rc2-keyboard-inset')!==Math.round(inset)+'px')root.style.setProperty('--kz-rc2-keyboard-inset',Math.round(inset)+'px');
+ if(document.documentElement.style.getPropertyValue('--kz-rc2-viewport')!==viewport)document.documentElement.style.setProperty('--kz-rc2-viewport',viewport);
  var isSearch=!!root.querySelector('.kz-rc2-searchbox');
- var overlay=visibleOverlay(document.querySelector('.Composer:not(.hidden)'))||visibleOverlay(document.querySelector('.Modal:not(.hidden)'))||/drawerOpen|drawer-open|drawer--open/i.test(body.className)||(keyboard&&!isSearch);
+ var overlay=visibleOverlay(document.querySelector('.Composer.visible'))||visibleOverlay(document.querySelector('.Modal:not(.hidden)'))||/drawerOpen|drawer-open|drawer--open/i.test(body.className)||(keyboard&&!isSearch);
  body.classList.toggle('kz-rc2-overlay',!!overlay);
 }
 function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(sync);}}
@@ -1060,7 +1066,7 @@ var ob=new MutationObserver(function(records){
 });
 ob.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
 window.addEventListener('resize',schedule,{passive:true});
-if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});
+if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule,{passive:true});window.visualViewport.addEventListener('scroll',schedule,{passive:true});}
 schedule();
 }]);
 })();
