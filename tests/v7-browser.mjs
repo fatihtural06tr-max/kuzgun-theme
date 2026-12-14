@@ -10,7 +10,8 @@ assert(a>=0&&b>a);
 const helper=J.slice(a,b);
 const dir=mkdtempSync(join(tmpdir(),'kuzgun-browser-'));
 try {
- const markup='<div id="app" class="App"><section class="CommentPost"><div class="Post-main"><div class="Post-body"><pre><code>'+('0123456789'.repeat(30))+'</code></pre><p>Technical notes</p></div></div></section><div class="TagSelectionModal"><div class="Modal-body"><div class="TagsInput FormControl"><span class="TagsInput-selected"><span class="TagsInput-tag"><span class="TagLabel">Ağ güvenliği</span></span></span><input class="FormControl"></div></div></div><div class="TextEditor kz-v7-editor-layout"><div class="TextEditor-editorContainer"><textarea class="TextEditor-editor Composer-flexible"></textarea></div><ul class="TextEditor-controls"><li>Toolbar</li></ul></div></div>';
+ let markup='<div id="app" class="App"><section class="CommentPost"><div class="Post-main"><div class="Post-body"><pre><code>'+('0123456789'.repeat(30))+'</code></pre><p>Technical notes</p></div></div></section><div class="TagSelectionModal"><div class="Modal-body"><div class="TagsInput FormControl"><span class="TagsInput-selected"><span class="TagsInput-tag"><span class="TagLabel">Ağ güvenliği</span></span></span><input class="FormControl"></div></div></div><div class="TextEditor kz-v7-editor-layout"><div class="TextEditor-editorContainer"><textarea class="TextEditor-editor Composer-flexible"></textarea></div><ul class="TextEditor-controls"><li>Toolbar</li></ul></div></div>';
+ markup += '<div id="fixture-profile" class="UserCard Hero UserHero"><div class="darkenBackground"><div class="container"><div class="UserCard-profile"><a href="#profile"><div class="UserCard-avatar"><span class="Avatar">K</span></div></a><div class="UserCard-content"><h1 class="UserCard-identity">UzunKullanıcıAdıKuzgunTeknikAraştırma</h1><section class="kz-profile-insignia"><h3>Rütbeler ve birimler</h3><div class="kz-rank-stage"><div class="kz-rank-stage-head"><strong>Akıncı</strong><span>Üyelik rütbesi 3 / 7</span></div><div class="kz-rank-stage-steps">'+('<span></span>'.repeat(7))+'</div></div></section><a class="kz-achievement-summary" href="#badges"><span class="kz-achievement-icon">M</span><span class="kz-achievement-text"><strong>Madalya ve başarımlar</strong><span>5 kazanılmış madalya</span></span></a></div></div><div class="UserCard-controls"><button class="Button">Ayarlar</button></div></div></div></div><div class="UserBadgesPage"><div class="UserBadgesPage-grid"><article class="BadgeCard" tabindex="0"><span class="BadgeCard-icon">M</span><div class="BadgeCard-content"><div class="BadgeCard-name">Teknik araştırma başarımı</div><div class="BadgeCard-description">Açıklama</div></div></article></div></div>';
  const cssLiteral=JSON.stringify(C).replace(/</g,'\\u003c');
  const html='<!doctype html><html class="kz-v5 kz-obsidian"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; frame-src \'self\' about:; img-src data:"></head><body data-result="PENDING"><pre id="result"></pre><script>'+helper+'\n'+
  'const CSS='+cssLiteral+';const MARKUP='+JSON.stringify(markup)+';\n'+
@@ -49,6 +50,14 @@ try {
        check(width+'px toolbar is before text area',toolbar.getBoundingClientRect().bottom<=editor.getBoundingClientRect().top+1);
        const tags=d.querySelector('.TagsInput'),input=tags.querySelector('input');
        check(width+'px tag input stays inside picker',input.getBoundingClientRect().right<=tags.getBoundingClientRect().right+1);
+       const profile=d.querySelector('#fixture-profile'),content=d.querySelector('.UserCard-content'),avatar=d.querySelector('.UserCard-profile>a'),summary=d.querySelector('.kz-achievement-summary');
+       check(width+'px native profile root styled',w.getComputedStyle(profile).borderTopStyle==='solid'&&parseFloat(w.getComputedStyle(profile).borderTopWidth)>=1);
+       check(width+'px native avatar and content separate',avatar.getBoundingClientRect().right<=content.getBoundingClientRect().left+1);
+       check(width+'px achievement summary inside profile',summary.getBoundingClientRect().right<=profile.getBoundingClientRect().right+1);
+       const stage=d.querySelector('.kz-rank-stage-steps');
+       check(width+'px rank stages fit',stage.children.length===7&&stage.lastElementChild.getBoundingClientRect().right<=stage.getBoundingClientRect().right+1);
+       const badge=d.querySelector('.BadgeCard'),grid=d.querySelector('.UserBadgesPage-grid');
+       check(width+'px badge card fits collection',badge.getBoundingClientRect().right<=grid.getBoundingClientRect().right+1);
        iframe.remove();
      }
      result.textContent+=count+' browser fixture checks passed.';
