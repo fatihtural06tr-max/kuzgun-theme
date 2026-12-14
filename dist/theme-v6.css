@@ -1188,3 +1188,14 @@ html.kz-v5.kz-obsidian .kz-act-native-link{display:inline-flex;align-items:cente
 html.kz-v5.kz-obsidian .kz-act-state:has(.kz-act-native-link){display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
 html.kz-v5.kz-obsidian .kz-act-native-link:focus-visible{outline:2px solid #64d7fb;outline-offset:2px}
 @media(max-width:767px){html.kz-v5.kz-obsidian .kz-act-native-link{min-height:40px}}
+
+/* RC13 — visual viewport and accessible mobile search. */
+html.kz-v5.kz-obsidian .kz-member-card{overscroll-behavior:contain;scrollbar-width:thin;min-height:0}
+html.kz-v5.kz-obsidian .kz-member-card :is(a,button):focus-visible{outline:2px solid #64d7fb;outline-offset:-2px}
+html.kz-v5.kz-obsidian .kz-v7-title-hint{min-width:0;flex-wrap:wrap;gap:4px 8px;line-height:1.5;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .kz-v7-title-count{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:767px){
+html.kz-v5.kz-obsidian #kz-rc2-bottom .kz-rc2-searchbox{max-height:max(0px,calc(var(--kz-rc2-viewport,100dvh) - 74px));overflow-y:auto;overscroll-behavior:contain}
+html.kz-v5.kz-obsidian #kz-rc2-bottom .kz-rc2-searchbox .FormControl{min-width:0;max-width:100%;font-size:16px!important}
+html.kz-v5.kz-obsidian #kz-rc2-bottom .kz-rc2-searchbox button{min-height:40px}
+}
