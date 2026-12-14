@@ -90,11 +90,11 @@ try {
        check(width+'px banner motion paused',w.getComputedStyle(d.querySelector('.kg-v4-energy')).animationPlayState==='paused');
        poster.hidden=true;
        check(width+'px failed poster has readable rank fallback',w.getComputedStyle(fallback).display!=='none');
-       const pop=d.querySelector('#fixture-member-card'),vp={left:0,top:0,width:width,height:260};
-       const b=cardBounds({left:width-20,top:225,bottom:245},vp,360);
-       Object.assign(pop.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',maxHeight:b.maxHeight+'px'});
+       const pop=d.querySelector('#fixture-member-card'),vp={left:0,top:0,width:d.documentElement.clientWidth,height:260};
+       const b=cardBounds({left:vp.width-20,top:225,bottom:245},vp,360);
+       Object.assign(pop.style,{left:b.left+'px',top:b.top+'px',width:b.width+'px',maxHeight:b.maxHeight+'px',animation:'none'});
        const br=pop.getBoundingClientRect();
-       check(width+'px member card fits reduced visual viewport',br.left>=7&&br.right<=width-7&&br.top>=7&&br.bottom<=253);
+       check(width+'px member card fits reduced visual viewport ('+[br.left,br.top,br.right,br.bottom,vp.width].join(',')+')',br.left>=7&&br.right<=vp.width-7&&br.top>=7&&br.bottom<=253);
        check(width+'px member card scrolls with long content',pop.scrollHeight>pop.clientHeight&&w.getComputedStyle(pop).overflowY==='auto');
        iframe.remove();
      }
