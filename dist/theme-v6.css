@@ -1068,3 +1068,48 @@ html.kz-v5.kz-obsidian .MessagesPage .DialogListItem.active{background:#17384d;b
 html.kz-v5.kz-obsidian .MessagesPage .DialogListItem:focus-within{outline:2px solid #64d7fb;outline-offset:-2px}
 html.kz-v5.kz-obsidian .MessagesPage .DialogListItem :is(.username,.DialogListItem-title){overflow-wrap:anywhere;min-width:0}
 @media(max-width:767px){html.kz-v5.kz-obsidian .kz-quick-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}html.kz-v5.kz-obsidian .kz-quick-filter{min-width:0;min-height:40px;padding:6px;font-size:11px}html.kz-v5.kz-obsidian .kz-shell-search input{font-size:16px!important}}
+
+
+/* RC7 native chat and message surfaces. Do not change hidden/visible permission states. */
+html.kz-v5.kz-obsidian .kz-act-status{min-height:1.5em;padding:5px 12px;color:#91adc1;font-size:11px;line-height:1.45;text-align:end}
+html.kz-v5.kz-obsidian .kz-act-tab:focus-visible{outline:2px solid #64d7fb;outline-offset:2px}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem-button{min-width:0;max-width:100%;box-sizing:border-box;border:1px solid #294357;border-radius:8px;background:#101e2c;padding:10px}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem-button.active{background:#17384d;border-color:#408aab;box-shadow:inset 3px 0 #51c8f2}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem--unread .DialogListItem-button{border-inline-start:3px solid #50c4ec}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem-content{min-width:0}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem-title{gap:6px;min-width:0}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem-lastMessage{color:#a6bdce}
+html.kz-v5.kz-obsidian .MessagesPage .DialogSection{min-width:0;max-width:100%;box-sizing:border-box;padding-inline-start:0}
+html.kz-v5.kz-obsidian .MessagesPage .DialogSection-header{padding:12px;margin-bottom:8px;border:1px solid #314c61;border-radius:10px;background:linear-gradient(130deg,#192e42,#101c29);gap:10px;min-width:0}
+html.kz-v5.kz-obsidian .DialogSection-header-info{min-width:0;flex:1 1 auto}
+html.kz-v5.kz-obsidian .DialogSection-header-info-title{min-width:0;overflow-wrap:anywhere;font-size:16px;line-height:1.35;margin:0}
+html.kz-v5.kz-obsidian .DialogSection-header-actions{flex-shrink:0;gap:4px}
+html.kz-v5.kz-obsidian .DialogSection-header-actions .Button{min-height:36px;min-width:36px;border-radius:7px}
+html.kz-v5.kz-obsidian .MessagesPage .MessageStream{box-sizing:border-box;max-width:100%;margin-inline-start:0;padding:8px 10px;mask-image:none;background:#0b1520;border:1px solid #263e51;border-radius:10px;overscroll-behavior-y:contain}
+html.kz-v5.kz-obsidian .MessageStream-log,.kz-obsidian .MessageStream-item{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .MessageStream .Message .Post-body{min-width:0;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .MessageStream .Message .Post-body pre{max-width:100%;overflow-x:auto;white-space:pre}
+html.kz-v5.kz-obsidian .ChatMessage-body,html.kz-v5.kz-obsidian .ChatMessage-content{min-width:0;max-width:100%;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .ChatMessage-content{line-height:1.6}
+html.kz-v5.kz-obsidian .ChatMessage-content pre{max-width:100%;overflow-x:auto;white-space:pre}
+html.kz-v5.kz-obsidian .ChatMessage-content :is(img,video){max-width:100%;height:auto}
+html.kz-v5.kz-obsidian .ChatMessage-meta{flex-wrap:wrap;gap:4px 8px;min-width:0}
+html.kz-v5.kz-obsidian .ChatMessage-replyTo{max-width:100%;min-width:0;border-inline-start:2px solid #3f8ba9;padding-inline-start:7px;color:#adccdd}
+html.kz-v5.kz-obsidian .ChatMessage-replyTo-content,html.kz-v5.kz-obsidian .ChatThreadIndicator-preview,html.kz-v5.kz-obsidian .ChatUploads-file-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html.kz-v5.kz-obsidian .ChatReactions-chip{border-radius:6px}
+html.kz-v5.kz-obsidian .ChatComposer-shell,html.kz-v5.kz-obsidian .ChatComposer-bar,html.kz-v5.kz-obsidian .ChatComposer-input{box-sizing:border-box;min-width:0;max-width:100%}
+html.kz-v5.kz-obsidian .ChatComposer-shell{border-color:#36566e;border-radius:9px;background:#0d1926}
+html.kz-v5.kz-obsidian .ChatComposer-input{overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .ChatComposer-context{min-width:0;max-width:100%;border-inline-start:3px solid #43a7c8;background:#142b3d}
+html.kz-v5.kz-obsidian .ChatComposer-context-preview{min-width:0;overflow:hidden;text-overflow:ellipsis}
+html.kz-v5.kz-obsidian .ChatComposer-counter{font-variant-numeric:tabular-nums}
+html.kz-v5.kz-obsidian .ChatComposer :is(.ChatComposer-send,.ChatComposer-tool):focus-visible,html.kz-v5.kz-obsidian .ChatMessage-action:focus-visible{outline:2px solid #64d7fb;outline-offset:2px}
+html.kz-v5.kz-obsidian .ChatComposer-send:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:767px){
+html.kz-v5.kz-obsidian .MessagesPage .DialogSection-header{padding:8px;gap:6px}
+html.kz-v5.kz-obsidian .DialogSection-header-info-title{font-size:14px}
+html.kz-v5.kz-obsidian .DialogSection-header-actions .Button{min-height:40px;min-width:36px}
+html.kz-v5.kz-obsidian .MessagesPage .MessageStream{padding:6px;--avatar-column-width:44px}
+html.kz-v5.kz-obsidian .ChatComposer-input{font-size:16px!important}
+html.kz-v5.kz-obsidian .ChatComposer :is(.ChatComposer-tool,.ChatComposer-send){min-width:40px;min-height:40px}
+}
