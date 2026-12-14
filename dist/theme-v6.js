@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.4-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.5-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -525,7 +525,7 @@
     if (!user) return [];
     var out = [];
     var joined = user.joinTime && user.joinTime();
-    if (joined) out.push(['Katılım', joined.toLocaleDateString('tr-TR', { month: 'short', year: 'numeric' })]);
+    if (joined instanceof Date && Number.isFinite(joined.getTime())) out.push(['Katılım', joined.toLocaleDateString('tr-TR', { month: 'short', year: 'numeric' })]);
     var cc = num(user.commentCount && user.commentCount());
     if (cc !== null) out.push(['Mesaj', fmt(cc)]);
     if (app.forum.attribute('gamificationExtensionEnabled')) {
@@ -631,7 +631,8 @@
     var SEL = '[data-kz-card], .CommentPost .PostUser-name a, .CommentPost .Post-side a[href*="/u/"]';
     function anchorOf(t) {
       var a = t && t.closest ? t.closest(SEL) : null;
-      if (!a || a.closest('.kz-member-card, .UserHero, .UserDirectoryPage')) return null;
+      if (!a || a.closest('.kz-member-card, .UserHero, .UserDirectoryPage, .Post-body, .item-bestAnswerPost')) return null;
+      if(a.tagName!=='A'||!H.safeURL(a.href))return null;
       return a;
     }
     function slugOf(a) {
@@ -658,9 +659,9 @@
       if (!touchMode()) return;
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
       var slug=slugOf(a);if(!slug)return;
-      if (card.open && card.anchor === a) { closeCard(); return; }
       e.preventDefault();
       e.stopPropagation();
+      if ((card.open && card.anchor === a)||card.pendingAnchor===a) { closeCard(); return; }
       openCard(a, slug, true);
     }, true);
 
@@ -693,8 +694,8 @@
       closeCard();
     }, true);
     document.addEventListener('keydown', function (e) {
-      if (card.open && (e.key === 'Escape' || e.key === 'Esc')) {
-        var a = card.anchor;
+      if ((card.open||card.pendingAnchor) && (e.key === 'Escape' || e.key === 'Esc')) {
+        var a = card.anchor||card.pendingAnchor;
         closeCard();
         if (a && a.focus) a.focus();
       }
@@ -702,8 +703,8 @@
     window.addEventListener('scroll', function () {
       if (card.open && Math.abs(window.pageYOffset - card.scrollY) > 60) closeCard();
     }, { passive: true });
-    window.addEventListener('resize', function () { if (card.open) closeCard(); });
-    window.addEventListener('orientationchange', function () { if (card.open) closeCard(); });
+    window.addEventListener('resize', function () { if (card.open || card.pendingAnchor) closeCard(); });
+    window.addEventListener('orientationchange', function () { if (card.open || card.pendingAnchor) closeCard(); });
     window.addEventListener('popstate', function () { if (card.open || card.pendingAnchor) closeCard(); });
     if (window.visualViewport) visualViewport.addEventListener('resize', function () { if (card.open) closeCard(); });
     document.addEventListener('focusin', function (e) {
@@ -788,7 +789,7 @@
     if (top + h > vh - 8) top = Math.max(8, vh - h - 8);
     el.style.left = Math.round(left) + 'px';
     el.style.top = Math.round(top) + 'px';
-    el.style.maxHeight = vh - 16 + 'px';
+    el.style.maxHeight = Math.max(80,vh-16)+'px';
   }
   function closeCard() {
     clearTimeout(card.hoverT);
@@ -806,8 +807,20 @@
   function featProfile() {
     var UP = R('forum/components/UserPage');
     if (!UP) return;
-    E(UP.prototype, 'show', function () {
-      closeCard();
+    E(UP.prototype, 'show', function () { closeCard(); });
+    if(C.UserCard&&C.Link)E(C.UserCard.prototype,'contentItems',function(items){
+      var attrs=this.attrs||{},u=attrs.user;
+      if(!u||!/(?:^|\s)UserHero(?:\s|$)/.test(attrs.className||'')||items.has('kzAchievementSummary'))return;
+      // FoF Badges 2.x publishes badgeCount and canViewUserBadges. No extra API request.
+      if(app.forum.attribute('canViewUserBadges')!==true||app.forum.attribute('showBadgesOnUserCard')===false)return;
+      var count=u.attribute('badgeCount');
+      if(!Number.isSafeInteger(count)||count<0)return;
+      var href=H.route('user.badges',{username:u.slug()});if(!href)return;
+      items.add('kzAchievementSummary',m(C.Link,{href:href,className:'kz-achievement-summary'},[
+        m('span.kz-achievement-icon',{'aria-hidden':'true'},icon('fas fa-award')),
+        m('span.kz-achievement-text',[m('strong','Madalya ve başarımlar'),m('span',fmt(count)+' kazanılmış madalya')]),
+        icon('fas fa-chevron-right')
+      ]),55);
     });
   }
 
