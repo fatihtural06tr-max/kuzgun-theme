@@ -63,6 +63,27 @@ jobs:
           }finally{writeFileSync(name,original);}
           JS
           node scripts/verify-release.mjs "$sha"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {execFileSync,spawnSync} from 'node:child_process';
+          const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          const dir='release-candidate-'+sha.slice(0,12)+'/';
+          const name=dir+'custom-header.html', mp=dir+'candidate-manifest.json';
+          const original=readFileSync(name), originalManifest=readFileSync(mp);
+          try{
+            const changed=Buffer.concat([original,Buffer.from('\n<!-- unexpected synthetic markup -->')]);
+            const manifest=JSON.parse(originalManifest);
+            const row=manifest.inventory.find(x=>x.name==='custom-header.html');
+            row.bytes=changed.length;row.sha256=createHash('sha256').update(changed).digest('hex');
+            writeFileSync(name,changed);writeFileSync(mp,JSON.stringify(manifest));
+            const result=spawnSync(process.execPath,['scripts/verify-release.mjs',sha],{encoding:'utf8'});
+            assert(!result.error&&result.status!==null&&result.status!==0&&result.stderr.includes('Candidate field differs from trusted revision'));
+            console.log('Coordinated field and manifest modification rejected.');
+          }finally{writeFileSync(name,original);writeFileSync(mp,originalManifest);}
+          JS
+          node scripts/verify-release.mjs "$sha"
       - name: Validate approved graphic inventory
         run: |
           python3 - <<'PY'
