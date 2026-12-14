@@ -40,7 +40,7 @@ check('automatic rank cannot imitate administrative insignia or unit',()=>{const
 check('no rank stage or artwork invented for unknown rank',()=>assert.equal(renderRank({ranks:[rank('Bilinmeyen')]},true),null));
 check('profile achievement summary is gated by native visibility and route',()=>{assert(J.includes("app.forum.attribute('canViewUserBadges')!==true"));assert(J.includes("app.forum.attribute('showBadgesOnUserCard')===false"));assert(J.includes("Number.isSafeInteger(count)||count<0"));assert(J.includes("H.route('user.badges',{username:u.slug()})"));});
 
-const activity=vm.runInNewContext(section('function publicActivity(d,byobuEnabled)','function homeHref()')+';publicActivity');
+const activity=vm.runInNewContext(section('function publicActivity(d,byobuEnabled,tagsEnabled)','function mutationTouches(record,selector)')+';publicActivity');
 check('private and hidden discussions excluded from activity',()=>{for(const d of [{isHidden:()=>true},{isPrivate:()=>true},{isPrivateDiscussion:()=>true}])assert.equal(activity(d,false),false);});
 check('Byobu unknown privacy status fails closed',()=>{assert.equal(activity({},true),false);assert.equal(activity({isPrivateDiscussion:()=>undefined},true),false);assert.equal(activity({isPrivateDiscussion:()=>false},true),true);});
 const links=vm.runInNewContext(section('function messageLinks(user)','function publicActivity')+';messageLinks',{route:n=>({messages:'/messages',byobuPrivate:'/private'})[n]||null});
