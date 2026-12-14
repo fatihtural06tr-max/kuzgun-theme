@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.11-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.12-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -212,7 +212,12 @@
   function init() {
     var ext = R('common/extend');
     if (!ext || !ext.extend) return warn('init', 'extend bulunamadi');
-    E = ext.extend;
+    // Isolate theme-only callback failures without replacing native return values.
+    E = function(target,methods,callback){
+      return ext.extend(target,methods,function(){
+        return safe('theme-hook',callback,this,Array.prototype.slice.call(arguments));
+      });
+    };
     O = ext.override;
     H.E = E;
     H.O = O;
@@ -389,14 +394,25 @@
     syncActivityActor();
     return actActor + ':' + tab.key;
   }
+  function activityError(error) {
+    var status=error&&Number.isInteger(error.status)&&error.status>=400&&error.status<=599?error.status:'network';
+    return {at:Date.now(),ids:[],error:status,retryAt:Date.now()+(status===429?30000:5000)};
+  }
   function loadActivity(tab, force) {
     var key = actKey(tab),generation=actGeneration;
     var c = actCache[key];
     if (!force && c && !c.error && Date.now() - c.at < ACT_TTL) return Promise.resolve(c);
     if (actInflight[key]) return actInflight[key];
+    if(typeof navigator!=='undefined'&&navigator.onLine===false){
+      actCache[key]={at:Date.now(),ids:[],error:'offline',retryAt:0};
+      return Promise.resolve(actCache[key]);
+    }
+    if(c&&c.error&&c.retryAt>Date.now())return Promise.resolve(c);
     var params = { sort: tab.sort, page: { limit: tab.limit }, include: hasRoute('tag')?'user,lastPostedUser,tags,tags.parent':'user,lastPostedUser' };
-    actInflight[key] = app.store
-      .find('discussions', params, undefined, { errorHandler: function () {} })
+    var request;
+    try{request=app.store.find('discussions',params,undefined,{errorHandler:function(){}});}
+    catch(e){request=Promise.reject(e);}
+    actInflight[key] = Promise.resolve(request)
       .then(function (list) {
         if(syncActivityActor()!==generation)return null;
         var arr = Array.prototype.slice.call(list || []).filter(function(d){return H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'));});
@@ -412,7 +428,7 @@
       })
       .catch(function (e) {
         if(syncActivityActor()!==generation)return null;
-        actCache[key] = { at: Date.now(), ids: [], error: (e && Number.isInteger(e.status) && e.status>=400 && e.status<=599) ? e.status : 'network' };
+        actCache[key] = activityError(e);
         return actCache[key];
       })
       .then(function (res) {
@@ -428,7 +444,7 @@
     return sort?route('index',{sort:sort}):null;
   }
   function makeActivityComponent() {
-    if (!C.Component) return null;
+    if (!C.Component||!C.Link||!C.Avatar||!C.username||!C.humanTime||!app.store||typeof app.store.find!=='function') return null;
     var Comp = C.Component;
     class KzActivity extends Comp {
       oninit(vnode) {
@@ -436,6 +452,19 @@
         this.tab = ACT_TABS.filter(function (t) { return t.key === KZ.activityTab; })[0] || ACT_TABS[0];
         this.activityGeneration=syncActivityActor();
         loadActivity(this.tab, false);
+      }
+      oncreate(vnode){
+        super.oncreate(vnode);
+        var self=this;
+        this.onNetworkReturn=function(){
+          var state=actCache[actKey(self.tab)];
+          if(state&&state.error==='offline')loadActivity(self.tab,true);
+        };
+        window.addEventListener('online',this.onNetworkReturn);
+      }
+      onremove(vnode){
+        if(this.onNetworkReturn)window.removeEventListener('online',this.onNetworkReturn);
+        super.onremove(vnode);
       }
       onupdate(vnode){
         super.onupdate(vnode);
@@ -458,7 +487,7 @@
         else if (state && state.error) {
           body = m('div.kz-act-state.kz-act-error', [
             icon('fas fa-exclamation-triangle'),
-            m('span', state.error === 'network' ? ' Bağlantı kurulamadı.' : ' Etkinlikler yüklenemedi (' + state.error + ').'),
+            m('span', state.error === 'offline' ? ' İnternet bağlantısı yok.' : state.error === 'network' ? ' Bağlantı kurulamadı. 5 saniye sonra yeniden deneyin.' : state.error === 429 ? ' Çok sık istek gönderildi. 30 saniye sonra yeniden deneyin.' : ' Etkinlikler yüklenemedi (' + state.error + ').'),
             m('button.Button.Button--link.kz-act-retry', { type: 'button', onclick: function () { loadActivity(tab, true); } }, 'Tekrar dene'),
           ]);
         } else if (state) {
