@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.9-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.10-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -94,13 +94,24 @@
     if(privateDiscussions&&privateDiscussions!==direct)links.push({label:'Özel tartışmalar',href:privateDiscussions,icon:'fas fa-lock'});
     return links;
   }
-  function publicActivity(d,byobuEnabled) {
+  function publicActivity(d,byobuEnabled,tagsEnabled) {
     if(!d||typeof d.isHidden==='function'&&d.isHidden()||typeof d.isApproved==='function'&&d.isApproved()!==true)return false;
     // If Byobu is registered, require an explicit public status. Missing data fails closed.
     if(byobuEnabled||typeof d.isPrivateDiscussion==='function'){
       if(typeof d.isPrivateDiscussion!=='function'||d.isPrivateDiscussion()!==false)return false;
     }
     if(typeof d.isPrivate==='function'&&d.isPrivate())return false;
+    if(tagsEnabled||typeof d.tags==='function'){
+      if(typeof d.tags!=='function')return false;
+      var tags=d.tags();if(!Array.isArray(tags))return false;
+      // A missing, restricted or hidden tag (including its parent) is not suitable for the public showcase.
+      var safeTag=function(t){return !!t&&typeof t.isRestricted==='function'&&t.isRestricted()===false&&typeof t.isHidden==='function'&&t.isHidden()===false;};
+      for(var i=0;i<tags.length;i++){
+        var tag=tags[i];if(!safeTag(tag)||typeof tag.parent!=='function')return false;
+        var parent=tag.parent();if(parent!==false&&parent!==null&&!safeTag(parent))return false;
+        if(typeof tag.isChild==='function'&&tag.isChild()===true&&!safeTag(parent))return false;
+      }
+    }
     return true;
   }
   function mutationTouches(record,selector) {
@@ -378,12 +389,12 @@
     var c = actCache[key];
     if (!force && c && !c.error && Date.now() - c.at < ACT_TTL) return Promise.resolve(c);
     if (actInflight[key]) return actInflight[key];
-    var params = { sort: tab.sort, page: { limit: tab.limit }, include: 'user,lastPostedUser,tags' };
+    var params = { sort: tab.sort, page: { limit: tab.limit }, include: hasRoute('tag')?'user,lastPostedUser,tags,tags.parent':'user,lastPostedUser' };
     actInflight[key] = app.store
       .find('discussions', params, undefined, { errorHandler: function () {} })
       .then(function (list) {
         if(syncActivityActor()!==generation)return null;
-        var arr = Array.prototype.slice.call(list || []).filter(function(d){return H.publicActivity(d,hasRoute('byobuPrivate'));});
+        var arr = Array.prototype.slice.call(list || []).filter(function(d){return H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'));});
         if (tab.filter) arr = arr.filter(tab.filter);
         if (tab.by) {
           arr.sort(function (a, b) {
@@ -444,7 +455,7 @@
         } else if (state) {
           var rows = state.ids
             .map(function (id) { return app.store.getById('discussions', id); })
-            .filter(function(d){return H.publicActivity(d,hasRoute('byobuPrivate'));});
+            .filter(function(d){return H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'));});
           body = rows.length
             ? m('ol.kz-act-list', rows.map(function (d) { return self.row(d, tab); }))
             : m('div.kz-act-state', tab.key === 'unanswered' ? 'Yanıt bekleyen konu yok.' : 'Henüz gösterilecek etkinlik yok.');
@@ -507,6 +518,7 @@
       var params=state.params(),sortMap=app.discussions.sortMap(),selected=params.sort||state.defaultSort();
       var choices=[['latest','Son mesajlar','far fa-comments'],['newest','Yeni konular','far fa-file-alt'],['top','En çok yanıt','fas fa-fire'],['oldest','En eskiler','far fa-clock']];
       if(params.q)choices.unshift(['relevance','İlgililik','fas fa-search']);
+      choices.push(['az','A–Z','fas fa-sort-alpha-down'],['za','Z–A','fas fa-sort-alpha-up']);
       choices=choices.filter(function(x){return Object.prototype.hasOwnProperty.call(sortMap,x[0]);});
       if(!choices.length)return;
       items.add('kzQuickFilters',m('nav.kz-quick-filters',{'aria-label':'Konu sıralaması'},choices.map(function(x){return m('button.kz-quick-filter',{type:'button',key:x[0],className:selected===x[0]?'active':'','aria-pressed':String(selected===x[0]),onclick:function(){if(selected!==x[0])state.changeSort(x[0]);}},[icon(x[2]),m('span',x[1])]);})),95);
@@ -518,7 +530,8 @@
     E(Index.prototype,'contentItems',function(items){
       var current=app.current&&app.current.get('routeName');
       if(['index','tag'].indexOf(current)<0||items.has('kzPrefixFilters')||!app.store||!app.search||!app.search.state)return;
-      var params=app.search.state.params();
+      if(typeof app.search.state.params!=='function')return;
+      var params=app.search.state.params();if(!params)return;
       // Global tag shortcuts are not category intersections; avoid silently dropping a search or category.
       if(params.q||Object.keys(params.filter||{}).length)return;
       var activeTag=typeof app.currentTag==='function'?app.currentTag():null;
@@ -684,12 +697,12 @@
       if (user) items.add('kzUserMeta', m('div.kz-pu-inline', groupBadges(user).concat(rankBadges(user))), 90);
       var d = post.discussion();
       var destination=H.safeURL(app.route.post(post));
-      var shareable=H.publicActivity(d,hasRoute('byobuPrivate'))&&!(post.isHidden&&post.isHidden())&&!(post.isApproved&&post.isApproved()!==true);
+      var shareable=H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'))&&!(post.isHidden&&post.isHidden())&&!(post.isApproved&&post.isApproved()!==true);
       var url=destination?destination.href:null;
       items.add('kzPostNumber', m('div.kz-postref', [
         shareable&&url?m('button.Button.Button--icon.Button--link.kz-share', {
           type: 'button', 'aria-label': 'Paylaş', title: 'Paylaş',
-          onclick: function (e) { e.preventDefault(); if(H.publicActivity(d,hasRoute('byobuPrivate'))&&!(post.isHidden&&post.isHidden())&&!(post.isApproved&&post.isApproved()!==true))shareLink(url, d ? d.title() : document.title); },
+          onclick: function (e) { e.preventDefault(); if(H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'))&&!(post.isHidden&&post.isHidden())&&!(post.isApproved&&post.isApproved()!==true))shareLink(url, d ? d.title() : document.title); },
         }, icon('fas fa-share-alt')):null,
         m('a.kz-postnum', { href: app.route.post(post), title: 'Gönderi bağlantısı', onclick: function (e) {
           if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
