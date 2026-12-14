@@ -458,7 +458,7 @@
             .filter(function(d){return H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'));});
           body = rows.length
             ? m('ol.kz-act-list', rows.map(function (d) { return self.row(d, tab); }))
-            : m('div.kz-act-state', tab.key === 'unanswered' ? 'Yanıt bekleyen konu yok.' : 'Henüz gösterilecek etkinlik yok.');
+            : m('div.kz-act-state', tab.key === 'unanswered' ? 'Gösterilebilecek yanıt bekleyen konu yok.' : 'Gösterilebilecek genel etkinlik yok.');
         } else body = m('div.kz-act-state', '');
 
         return m('section.kz-activity', { 'aria-label': 'Son Aktiviteler' }, [
