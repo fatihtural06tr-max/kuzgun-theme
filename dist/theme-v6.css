@@ -462,7 +462,7 @@ html.kz-v5 .LastDiscussion a:active{
 html.kz-v5{--kz-rc2-bg:#111820;--kz-rc2-panel:#19242e;--kz-rc2-head:#223343;--kz-rc2-line:#33485a;--kz-rc2-accent:#64c7ef;--kz-rc2-text:#e2ebf2}
 html.kz-v5 .UserCard-profile{min-width:0;align-items:start}
 html.kz-v5 .UserCard-profile>.UserCard-content{grid-column:2/-1;grid-row:1;min-width:0!important;width:100%!important;max-width:100%;padding:0!important;margin:0!important;float:none!important;overflow-wrap:anywhere;text-align:left}
-html.kz-v5 .UserCard-profile>:is(a,.UserCard-avatar){grid-column:1;grid-row:1;min-width:0;align-self:start}
+html.kz-v5 .UserCard-profile>:is(a:has(.UserCard-avatar),.UserCard-avatar){grid-column:1;grid-row:1;min-width:0;align-self:start}
 html.kz-v5 .UserCard-content>.UserCard-info{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px;white-space:normal}
 html.kz-v5 .UserCard-content .UserCard-info>li{display:inline-block;max-width:100%;margin:0!important;white-space:normal;overflow-wrap:break-word}
 html.kz-v5 .UserCard-content .kz-stats{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));width:100%!important;max-width:100%;box-sizing:border-box}
@@ -571,4 +571,17 @@ html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul:not(:has(.item-kzRankGr
 html.kz-v5 .Composer .TextEditor-controls .TextEditor-toolbar .Button,html.kz-v5 .Composer .TextEditor-controls .ProseMirrorMenu .Button{min-width:29px!important;padding-inline:5px!important}
 html.kz-v5 .Composer .TextEditor-controls .Dropdown-menu{max-width:calc(100vw - 24px);max-height:36dvh;overflow:auto;overscroll-behavior:contain}
 html.kz-v5 .App-drawer .Header-title img,html.kz-v5 .App-drawer #home-link img{object-fit:contain;border-radius:50%}
+}
+
+/* RC2: align to actual visual viewport on Android; retain native composer sizing order. */
+@media(max-width:767px){
+html.kz-v5 .Composer.visible:not(.minimized){height:var(--kz-rc2-viewport,100dvh)!important;max-height:var(--kz-rc2-viewport,100dvh)!important;box-sizing:border-box}
+html.kz-v5 .Composer.visible:not(.minimized) .ComposerBody-editor{padding:10px!important}
+html.kz-v5 .Composer.visible:not(.minimized) .TextEditor-editor{max-height:max(74px,calc(var(--kz-rc2-viewport,100dvh) - 200px))}
+html.kz-v5 #kz-rc2-bottom:has(.kz-rc2-searchbox){bottom:var(--kz-rc2-keyboard-inset,0px)}
+html.kz-v5 body.ChatFullPage .ChatPage{height:calc(var(--kz-rc2-viewport,100dvh) - var(--header-height-phone,46px))!important}
+}
+@media(max-width:767px) and (max-height:440px){
+html.kz-v5 .Composer.visible:not(.minimized) .Composer-content{max-height:calc(var(--kz-rc2-viewport,100dvh) - var(--header-height-phone,46px));overflow-y:auto;overscroll-behavior:contain}
+html.kz-v5 .Composer.visible:not(.minimized) .TextEditor-editor{min-height:65px!important}
 }
