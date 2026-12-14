@@ -455,3 +455,105 @@ html.kz-v5 .LastDiscussion a:active{
   }
 }
 
+
+
+/* KUZGUN V6 RC2 — native-layout repair + classic forum presentation. */
+/* Preserve native extension controls; no global overflow clipping. */
+html.kz-v5{--kz-rc2-bg:#111820;--kz-rc2-panel:#19242e;--kz-rc2-head:#223343;--kz-rc2-line:#33485a;--kz-rc2-accent:#64c7ef;--kz-rc2-text:#e2ebf2}
+html.kz-v5 .UserCard-profile{min-width:0;align-items:start}
+html.kz-v5 .UserCard-profile>.UserCard-content{grid-column:2/-1;grid-row:1;min-width:0!important;width:100%!important;max-width:100%;padding:0!important;margin:0!important;float:none!important;overflow-wrap:anywhere;text-align:left}
+html.kz-v5 .UserCard-profile>:is(a,.UserCard-avatar){grid-column:1;grid-row:1;min-width:0;align-self:start}
+html.kz-v5 .UserCard-content>.UserCard-info{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 10px;white-space:normal}
+html.kz-v5 .UserCard-content .UserCard-info>li{display:inline-block;max-width:100%;margin:0!important;white-space:normal;overflow-wrap:break-word}
+html.kz-v5 .UserCard-content .kz-stats{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));width:100%!important;max-width:100%;box-sizing:border-box}
+html.kz-v5 .UserCard-content .kz-stats li{min-width:0!important;padding:7px 3px!important}
+html.kz-v5 .UserCard-content .kz-stats span{display:block;white-space:normal;overflow-wrap:normal;line-height:1.3}
+html.kz-v5 .UserCard-content .kz-rank-images{flex-direction:row;flex-wrap:wrap;gap:4px}
+html.kz-v5 .UserCard-content .kz-rank-image{width:156px;max-width:100%;height:auto;max-height:56px;object-fit:contain;object-position:left center}
+html.kz-v5 .kz-member-card .UserCard{max-width:100%;background:var(--kz-rc2-bg)!important}
+html.kz-v5 .kz-member-card{border:1px solid var(--kz-rc2-line);border-radius:5px;box-shadow:0 12px 30px #0008;overscroll-behavior:contain}
+html.kz-v5 .kz-member-card .UserCard-profile{display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;gap:10px!important}
+html.kz-v5 .kz-member-card .UserCard-avatar .Avatar{width:60px!important;height:60px!important;line-height:56px!important;font-size:24px!important}
+html.kz-v5 .kz-member-card .UserCard-content .UserCard-identity{display:block;font-size:19px!important;margin:0 0 4px}
+html.kz-v5 .kz-member-card .UserCard-controls{position:static!important;margin-top:8px}
+html.kz-v5 .DiscussionHero{background:var(--kz-rc2-head)!important;border-color:var(--kz-rc2-line)!important}
+html.kz-v5 .DiscussionHero-title{font-weight:700;overflow-wrap:anywhere}
+html.kz-v5 .DiscussionPage-stream,.PostStream,.PostStream-item{min-width:0}
+html.kz-v5 .PostStream-item>.CommentPost{background:var(--kz-rc2-bg)!important;border:1px solid var(--kz-rc2-line)!important;border-radius:5px!important;box-shadow:none!important}
+html.kz-v5 .PostStream-item>.CommentPost .Post-main{min-width:0}
+html.kz-v5 .CommentPost .Post-body{color:var(--kz-rc2-text)!important;line-height:1.65;overflow-wrap:anywhere;min-width:0}
+html.kz-v5 .CommentPost .Post-body :is(img,video,iframe){max-width:100%}
+html.kz-v5 .CommentPost .Post-body pre{max-width:100%;overflow-x:auto;white-space:pre}
+html.kz-v5 .CommentPost .Post-body blockquote{border-left:3px solid #4784a8;background:#1b2a36;padding:8px 12px;margin:8px 0}
+html.kz-v5 .CommentPost .Post-actions{border-top:1px solid var(--kz-rc2-line);padding-top:6px;margin-top:12px}
+html.kz-v5 .CommentPost .kz-rank-images{gap:4px;margin:0;min-width:0;max-width:100%}
+html.kz-v5 .CommentPost .kz-rank-image{width:142px;height:auto;max-height:48px;max-width:100%;object-fit:contain;object-position:left center}
+html.kz-v5 .CommentPost .kz-postref{display:flex;align-items:center;gap:3px;white-space:nowrap}
+html.kz-v5 .kz-rc2-thread-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0;padding:8px;background:var(--kz-rc2-panel);border:1px solid var(--kz-rc2-line);border-radius:4px}
+html.kz-v5 .kz-rc2-thread-actions .Button{min-height:38px}
+html.kz-v5 .kz-rc2-new-topic{display:none}
+#kz-rc2-bottom{display:none}
+@media(min-width:768px){
+html.kz-v5 .PostStream-item>.CommentPost .Post-side{background:var(--kz-rc2-panel)!important;border-color:var(--kz-rc2-line)!important;min-width:0}
+html.kz-v5 .CommentPost .Post-side .kz-rank-images{align-items:center}
+html.kz-v5 .CommentPost .Post-side .kz-rank-image{object-position:center}
+html.kz-v5 .CommentPost .Post-side .kz-pu-stats{font-size:12px}
+}
+@media(max-width:767px){
+/* Explicit grid placement avoids narrow profile column when cover/bio add siblings. */
+html.kz-v5 :is(.UserHero,.UserDirectoryList,.UserDirectoryPage,.kz-member-card) .UserCard-profile{grid-template-columns:56px minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:8px 12px!important;width:100%!important;max-width:100%!important;min-width:0!important}
+html.kz-v5 :is(.UserHero,.UserDirectoryList,.UserDirectoryPage,.kz-member-card) .UserCard-profile>*{grid-column:1/-1;min-width:0!important;max-width:100%}
+html.kz-v5 :is(.UserHero,.UserDirectoryList,.UserDirectoryPage,.kz-member-card) .UserCard-profile>:is(a,.UserCard-avatar):has(.Avatar),html.kz-v5 :is(.UserHero,.UserDirectoryList,.UserDirectoryPage,.kz-member-card) .UserCard-profile>.UserCard-avatar{grid-column:1!important;grid-row:1!important;width:56px!important;margin:0!important}
+html.kz-v5 :is(.UserHero,.UserDirectoryList,.UserDirectoryPage,.kz-member-card) .UserCard-profile>.UserCard-content{grid-column:2/-1!important;grid-row:1!important;width:100%!important;min-width:0!important;max-width:100%!important;float:none!important}
+html.kz-v5 .UserHero .UserCard .container{width:100%!important;padding:14px 12px!important}
+html.kz-v5 .UserCard-content .UserCard-identity{display:block!important;word-break:normal!important;overflow-wrap:anywhere!important;white-space:normal!important;font-size:17px!important;line-height:1.3}
+html.kz-v5 .UserCard-content .UserCard-badges{margin:4px 0!important}
+html.kz-v5 .UserCard-content .UserCard-info{font-size:12px!important;line-height:1.5}
+html.kz-v5 .UserCard-content .kz-stats{grid-template-columns:repeat(auto-fit,minmax(55px,1fr))}
+html.kz-v5 .UserHero .UserCard-controls{position:static!important;display:flex!important;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:10px 0 0!important;max-width:100%}
+html.kz-v5 .UserHero .UserCard-controls .Button{max-width:100%;white-space:normal}
+html.kz-v5 .kz-member-card .UserCard-profile{grid-template-columns:56px minmax(0,1fr)!important}
+html.kz-v5 .kz-member-card .UserCard-avatar .Avatar{width:50px!important;height:50px!important;line-height:46px!important}
+html.kz-v5 .PostStream-item>.CommentPost .Post-main{padding:0!important}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header{margin:0!important;padding:10px!important;background:var(--kz-rc2-panel);border-bottom:1px solid var(--kz-rc2-line)!important}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul{grid-template-columns:minmax(0,1fr) auto!important;grid-auto-flow:row!important;gap:4px 6px!important;margin:0!important;padding:0!important;list-style:none}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul>li{grid-column:1/-1;min-width:0!important;margin:0!important;float:none!important}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul>.item-user{grid-column:1!important;grid-row:1!important;display:block!important}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul>.item-kzPostNumber{grid-column:2!important;grid-row:1!important;align-self:start}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul>.item-kzRankGraphics{grid-column:1/-1!important;grid-row:2!important;padding-left:46px!important;box-sizing:border-box;display:block!important}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul>.item-kzUserMeta{grid-column:1/-1!important;grid-row:3!important;padding-left:46px!important;min-width:0}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul>.item-meta{grid-column:1/-1!important;grid-row:4!important;padding-left:46px!important;font-size:11px!important}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul>.item-edited{grid-column:1/-1!important;grid-row:auto!important;padding-left:46px!important}
+html.kz-v5 .CommentPost .Post-header .kz-rank-images{display:flex!important;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start}
+html.kz-v5 .CommentPost .Post-header .kz-rank-image{width:126px;max-width:min(126px,100%);height:auto;max-height:42px;object-fit:contain}
+html.kz-v5 .CommentPost .Post-header .kz-pu-inline{display:flex;flex-wrap:wrap;gap:3px}
+html.kz-v5 .CommentPost .Post-header:has(.item-kzRankGraphics) .item-kzUserMeta .kz-ut--group{font-size:10px}
+html.kz-v5 .CommentPost .Post-body{padding:12px!important;margin:0!important;min-height:54px;font-size:14px}
+html.kz-v5 .CommentPost :is(.Post-footer,.Post-actions){margin:0!important;padding:7px 10px!important}
+html.kz-v5 .CommentPost .Post-footer:empty{display:none}
+html.kz-v5 .CommentPost .Post-actions .Button{min-height:36px}
+html.kz-v5 .DiscussionHero .container{padding-inline:12px!important}
+html.kz-v5 .DiscussionHero-title{font-size:20px!important}
+html.kz-v5 .kz-rc2-new-topic{display:flex;justify-content:flex-end;margin:8px 8px 12px}
+html.kz-v5 .kz-rc2-new-topic .Button{min-height:42px;padding:8px 15px}
+html.kz-v5 .IndexPage:has(.kz-rc2-new-topic) .IndexPage-newDiscussion{display:none!important}
+html.kz-v5 .Composer .TextEditor-controls{gap:2px!important;padding:3px!important;max-height:26dvh;overflow-y:auto;overscroll-behavior:contain}
+html.kz-v5 .Composer .TextEditor-controls .Button{min-height:36px!important;min-width:32px!important}
+html.kz-v5 .Composer .TextEditor-controls .Dropdown-menu{max-height:36dvh;overflow-y:auto}
+html.kz-v5 .Composer .TextEditor-editor{min-height:90px!important}
+html.kz-v5 .Composer .TextEditor-editorContainer{min-height:0;max-width:100%}
+html.kz-v5 body:not(.ChatFullPage) #kz-rc2-bottom{position:fixed;display:flex;align-items:stretch;left:0;right:0;bottom:0;z-index:1000;background:#111820;border-top:1px solid var(--kz-rc2-line);padding:2px 3px calc(2px + env(safe-area-inset-bottom,0px));box-sizing:border-box;box-shadow:0 -4px 14px #0004}
+html.kz-v5 #kz-rc2-bottom .kz-rc2-navitem{display:flex;flex:1 1 0;min-width:0;align-items:center;justify-content:center;flex-direction:column;gap:3px;min-height:47px;padding:3px 1px;border:0;background:none;color:#b9cad7!important;text-decoration:none!important;font-size:10px;line-height:1.2;cursor:pointer;text-align:center}
+html.kz-v5 #kz-rc2-bottom .kz-rc2-navitem .icon{font-size:17px}
+html.kz-v5 #kz-rc2-bottom .kz-rc2-navitem.active{color:#64c7ef!important;background:#1d3445}
+html.kz-v5 #kz-rc2-bottom .kz-rc2-navitem:focus-visible{outline:2px solid #64c7ef;outline-offset:-2px}
+html.kz-v5 body.kz-rc2-nav-ready:not(.ChatFullPage):not(.kz-rc2-overlay){padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
+html.kz-v5 body.kz-rc2-overlay #kz-rc2-bottom,html.kz-v5 body.ChatFullPage #kz-rc2-bottom{display:none!important}
+html.kz-v5 body.ChatFullPage :is(.kg-v4,#kz-shell-root,#kuzgun-footer-final){display:none!important}
+html.kz-v5 body.ChatFullPage .ChatPage{height:calc(100vh - var(--header-height-phone,46px))!important;height:calc(100dvh - var(--header-height-phone,46px))!important;min-height:0!important}
+html.kz-v5 body.ChatFullPage :is(.ChatPage-main,.ChatChannel){min-height:0!important;min-width:0}
+html.kz-v5 body.ChatFullPage .ChatComposer{flex-shrink:0!important;max-width:100%;padding-bottom:env(safe-area-inset-bottom,0px)}
+html.kz-v5 .App-drawer .Header-controls>li{border-bottom-color:#33485a!important}
+html.kz-v5 .App-drawer .Header-controls>li .Button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#kz-rc2-bottom *{transition:none!important}}
