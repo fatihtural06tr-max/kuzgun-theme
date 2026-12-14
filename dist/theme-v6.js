@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.3-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.4-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -64,6 +64,19 @@
     try{var u=new URL(value,base);return /^https?:$/.test(u.protocol)&&u.origin===origin&&!u.username&&!u.password?u:null;}catch(e){return null;}
   }
   function safeURL(value){return sameOriginURL(value,document.baseURI,window.location.origin);}
+  // Flarum 2 BasicEditorDriver exposes its textarea as el; it has no getValue().
+  function wrapSource(ed,open,close) {
+    if(!ed||typeof open!=='string'||typeof close!=='string'||typeof ed.getSelectionRange!=='function'||typeof ed.insertBetween!=='function')return false;
+    var field=ed.el;
+    if(!field||field.tagName!=='TEXTAREA'||field.disabled||field.readOnly||!field.isConnected||typeof field.value!=='string')return false;
+    var r=ed.getSelectionRange(),v=field.value;
+    if(!Array.isArray(r)||r.length!==2||!r.every(Number.isFinite))return false;
+    var s=Math.max(0,Math.min(v.length,Math.trunc(Math.min(r[0],r[1])))),e=Math.max(s,Math.min(v.length,Math.trunc(Math.max(r[0],r[1]))));
+    ed.insertBetween(s,e,open+v.slice(s,e)+close);
+    if(typeof ed.setSelectionRange==='function')ed.setSelectionRange(s+open.length,e+open.length);
+    else field.setSelectionRange(s+open.length,e+open.length);
+    return true;
+  }
   function route(name, params) {
     if (!hasRoute(name)) return null;
     try {
@@ -170,6 +183,7 @@
   H.hasRoute = hasRoute;
   H.route = route;
   H.safeURL = safeURL;
+  H.wrapSource = wrapSource;
   H.homeHref = homeHref;
   H.num = num;
   H.fmt = fmt;
@@ -861,16 +875,13 @@ var KZ=window.KUZGUN_V5;if(!KZ||!KZ.add||KZ.mod_editor6)return;KZ.mod_editor6=tr
 KZ.add([function editor(){
 var H=KZ.h,C=H.C,TE=H.R('common/components/TextEditor'),Basic=H.R('common/utils/BasicEditorDriver');
 if(!TE||!C.Dropdown||typeof Basic!=='function')return;
+// Core renders toolbar before onbuild assigns the driver; refresh once per mounted editor.
+if(typeof TE.prototype.onbuild==='function')H.E(TE.prototype,'onbuild',function(){if(!this.kzV7DriverRedraw){this.kzV7DriverRedraw=true;m.redraw();}});
 var palette=[['Beyaz','#E6EDF4'],['Mavi','#64C7EF'],['Kırmızı','#FF7777'],['Yeşil','#73D6A0'],['Sarı','#F2D47A'],['Mor','#C8A8FF']];
 function driver(te){return te.attrs&&te.attrs.composer&&te.attrs.composer.editor;}
 function runSource(te,open,close){
-var ed=driver(te);if(!(ed instanceof Basic)||!ed.getSelectionRange||!ed.insertAt)return;
-var r=ed.getSelectionRange();if(!r||r.length!==2||!r.every(Number.isFinite))return;
-var s=Math.min(r[0],r[1]),e=Math.max(r[0],r[1]);
-if(typeof ed.insertBetween==='function'&&typeof ed.getValue==='function'){var value=ed.getValue();if(typeof value!=='string')return;ed.insertBetween(s,e,open+value.slice(s,e)+close,false);}else{ed.insertAt(e,close,false);ed.insertAt(s,open,false);}
-if(typeof ed.setSelectionRange==='function')ed.setSelectionRange(s+open.length,e+open.length);
-else if(typeof ed.moveCursorTo==='function')ed.moveCursorTo(e+open.length);
-if(typeof ed.focus==='function')ed.focus();
+ var ed=driver(te);if(!(ed instanceof Basic)||te.attrs.disabled||te.disabled)return;
+ H.wrapSource(ed,open,close);
 }
 function runRichEditor(tt,name,arg){if(!tt||!tt.commands||typeof tt.commands[name]!=='function'||typeof tt.chain!=='function')return;
 var chain=tt.chain().focus();if(typeof chain[name]==='function')chain[name](...(arg===undefined?[]:[arg])).run();
@@ -905,7 +916,7 @@ function attachRichMenu(){
 }
 attachRichMenu();
 H.E(TE.prototype,'toolbarItems',function(items){
-var te=this,ed=driver(te);if(!ed||items.has('kzEditor6'))return;
+var te=this,ed=driver(te);if(!ed||te.attrs.disabled||te.disabled||items.has('kzEditor6'))return;
 var source=ed instanceof Basic,list=[];
 if(!source&&attachRichMenu())return;
 function b(label,ic,fn){return m(C.Button,{className:'Button Button--link kz-format-action',type:'button',icon:ic,onclick:function(e){e.preventDefault();H.safe('editor6',fn);}},label);}
@@ -1207,19 +1218,13 @@ if(A&&typeof A.show==='function'&&typeof A.getActiveAlerts==='function'){
 var TE=R('common/components/TextEditor'),Basic=R('common/utils/BasicEditorDriver');
 function wrap(te,tag){
  var ed=te.attrs&&te.attrs.composer&&te.attrs.composer.editor;
- if(!Basic||!(ed instanceof Basic)||typeof ed.getSelectionRange!=='function'||typeof ed.getValue!=='function'||typeof ed.insertBetween!=='function')return;
- var range=ed.getSelectionRange(),value=ed.getValue();
- if(!Array.isArray(range)||range.length!==2||!range.every(Number.isFinite)||typeof value!=='string')return;
- var start=Math.max(0,Math.min(value.length,Math.trunc(Math.min(range[0],range[1])))),end=Math.max(start,Math.min(value.length,Math.trunc(Math.max(range[0],range[1]))));
- var a='['+tag+']',b='[/'+tag+']';
- ed.insertBetween(start,end,a+value.slice(start,end)+b,false);
- if(typeof ed.setSelectionRange==='function')ed.setSelectionRange(start+a.length,end+a.length);
- if(typeof ed.focus==='function')ed.focus();
+ if(!Basic||!(ed instanceof Basic)||te.attrs.disabled||te.disabled||['reply','like'].indexOf(tag)<0)return;
+ H.wrapSource(ed,'['+tag+']','[/'+tag+']');
 }
 if(TE&&Basic&&C.Button&&typeof TE.prototype.toolbarItems==='function'){
  E(TE.prototype,'toolbarItems',function(items){
   var te=this,ed=te.attrs&&te.attrs.composer&&te.attrs.composer.editor;
-  if(!(ed instanceof Basic))return;
+  if(!(ed instanceof Basic)||te.attrs.disabled||te.disabled)return;
   [['bb_hide_reply','reply','Yanıtla aç','fas fa-lock'],['bb_hide_like','like','Teşekkürle aç','fas fa-heart']].forEach(function(x){
    if(app.forum.attribute(x[0])!==true||items.has('kzV7Hide'+x[1]))return;
    items.add('kzV7Hide'+x[1],m(C.Button,{className:'Button kz-v7-hide-tool',type:'button',icon:x[3],title:x[2],onclick:function(e){e.preventDefault();if(app.forum.attribute(x[0])===true)wrap(te,x[1]);}},x[2]),-35);
@@ -1330,7 +1335,7 @@ function matches(title,name){
 function titleState(value){var n=Array.from(String(value||'')).length;return {count:n,state:n<15?'short':n>120?'long':'ok'};}
 function setText(el,s){if(el.textContent!==s)el.textContent=s;}
 function syncTitle(){
- var input=document.querySelector('.Composer .ComposerBody--discussion input.DiscussionComposer-title');
+ var input=document.querySelector('.Composer.visible:not(.minimized) .ComposerBody--discussion input.DiscussionComposer-title');
  if(!input){currentTitle='';return;}
  currentTitle=input.value||'';
  var host=input.closest('.item-discussionTitle');if(!host)return;
