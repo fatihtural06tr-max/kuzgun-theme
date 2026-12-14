@@ -20,6 +20,25 @@ jobs:
           persist-credentials: false
       - name: Static security and regression checks
         run: node tests/v7-security.mjs
+      - name: Validate offline SRI release candidate
+        run: |
+          node scripts/prepare-release.mjs "$(git rev-parse HEAD)"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          import {execFileSync} from 'node:child_process';
+          const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          for(const [name,path] of [['custom-header.html','dist/theme-v6.css'],['custom-footer.html','dist/theme-v6.js']]){
+            const html=readFileSync('release-candidate-'+sha.slice(0,12)+'/'+name,'utf8');
+            const digest='sha384-'+createHash('sha384').update(readFileSync(path)).digest('base64');
+            assert(html.includes('@'+sha+'/'+path));
+            assert(html.includes('integrity="'+digest+'"'));
+            assert(html.includes('crossorigin="anonymous"'));
+            assert(html.includes('referrerpolicy="no-referrer"'));
+          }
+          console.log('Offline SRI candidate verified. Not deployed.');
+          JS
       - name: Validate approved graphic inventory
         run: |
           python3 - <<'PY'
