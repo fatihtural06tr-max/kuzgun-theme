@@ -1,0 +1,52 @@
+{
+  "status": "development_hold",
+  "revision": "e84578071ccfc25618e45f6a6976a38ecb37338d",
+  "inventory": [
+    {
+      "name": "custom-header.html",
+      "bytes": 1419,
+      "sha256": "e85f4edc064fa36c8607bc6b0eb7b0c765821e2c5e239d9cf61d46dfa6682207"
+    },
+    {
+      "name": "custom-footer.html",
+      "bytes": 1405,
+      "sha256": "f5942535b9eee0d3967003034bbd7b70b3602aab0ab014a62fe5c5bde9df0287"
+    },
+    {
+      "name": "custom-css.txt",
+      "bytes": 79,
+      "sha256": "48615ce7f0d97c852b2ee54d689467b09da96b5285920dab65cad0df2cf64543"
+    }
+  ],
+  "sourceAssets": [
+    {
+      "path": "dist/theme-v6.css",
+      "bytes": 175905,
+      "sha384": "sha384-s3kQshyyNK2N5z2kF6mtP4doJpU8OS+tgxQpri+PtGJ+Rheir2xLoJ/eF7R6dyoO"
+    },
+    {
+      "path": "dist/theme-v6.js",
+      "bytes": 97476,
+      "sha384": "sha384-1TsHNaN+aDvQXzZ7fdQ71nKTQfsf/h1b8K8tabVlFUvy1wdk3PEUT6/WESJ3aqQL"
+    },
+    {
+      "path": "assets/optimized/logos/banner.webp",
+      "bytes": 54480,
+      "sha384": "sha384-PEgLZ/m5k6aEL66dhC2Zk6TG6HBGltFn/NoVzwLLWlofOjLlAvjEP1VXxPgmpbcX"
+    },
+    {
+      "path": "assets/optimized/logos/emblem.webp",
+      "bytes": 18390,
+      "sha384": "sha384-zdE1B+vFjYVSaU4nw61AoCEkRqxbrvCmTfHeASTqjkJ13yj1HxIpSU6ajTBMucjW"
+    }
+  ],
+  "rollback": {
+    "required": true,
+    "fields": [
+      "custom-header.html",
+      "custom-footer.html",
+      "custom-css.txt"
+    ],
+    "note": "Restore the owner-verified previous three custom fields together. No backup captured by this generator."
+  }
+}
