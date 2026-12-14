@@ -1240,7 +1240,7 @@ var observer=new MutationObserver(function(records){
  for(var i=0;i<records.length;i++){var t=records[i].target;if(t===document.body||records[i].type==='childList'){schedule();break;}}
 });
 observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
-window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('scroll',function(){top.hidden=window.scrollY<650||document.body.classList.contains('ChatFullPage');},{passive:true});
 window.addEventListener('resize',schedule,{passive:true});
 window.addEventListener('popstate',schedule,{passive:true});
 if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});
@@ -1259,7 +1259,7 @@ if(Post&&O&&typeof Post.prototype.save==='function'&&app.store){
    if(!pd||String(pd.id())!==String(d.id()))return;
    if(likedId&&String(p.id())!==String(likedId))return;
    var html=p.contentHtml();
-   if(typeof html==='string'&&/class=["'][^"']*\bbb-hide\b/i.test(html))ids.push(p.id());
+   if(likedId||typeof html==='string'&&/class=["'][^"']*\bbb-hide\b/i.test(html))ids.push(p.id());
   });
   if(!ids.length)return;
   ids.forEach(function(id){app.store.find('posts',id,{}, {errorHandler:function(){}}).then(function(){m.redraw();}).catch(function(){});});
