@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.6-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.7-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -316,8 +316,9 @@
 
   /* ---------- 3) Son Aktiviteler ---------- */
   var ACT_TTL = 60000;
-  var actCache = {};
-  var actInflight = {};
+  var actCache = Object.create(null);
+  var actInflight = Object.create(null);
+  var actActor = null, actGeneration = 0;
   var ACT_TABS = [
     { key: 'posts', label: 'Yeni Mesajlar', icon: 'far fa-comments', sort: '-lastPostedAt', limit: 10, by: 'lastPostedAt' },
     { key: 'topics', label: 'Yeni Konular', icon: 'far fa-file-alt', sort: '-createdAt', limit: 10, by: 'createdAt' },
@@ -329,11 +330,20 @@
   ];
   KZ.activityTab = 'posts';
 
+  function activityActor() {
+    return app.session.user ? 'member:'+String(app.session.user.id()) : 'guest';
+  }
+  function syncActivityActor() {
+    var next=activityActor();
+    if(next!==actActor){actActor=next;actGeneration++;actCache=Object.create(null);actInflight=Object.create(null);}
+    return actGeneration;
+  }
   function actKey(tab) {
-    return (app.session.user ? app.session.user.id() : 'guest') + ':' + tab.key;
+    syncActivityActor();
+    return actActor + ':' + tab.key;
   }
   function loadActivity(tab, force) {
-    var key = actKey(tab);
+    var key = actKey(tab),generation=actGeneration;
     var c = actCache[key];
     if (!force && c && !c.error && Date.now() - c.at < ACT_TTL) return Promise.resolve(c);
     if (actInflight[key]) return actInflight[key];
@@ -341,6 +351,7 @@
     actInflight[key] = app.store
       .find('discussions', params, undefined, { errorHandler: function () {} })
       .then(function (list) {
+        if(syncActivityActor()!==generation)return null;
         var arr = Array.prototype.slice.call(list || []).filter(function(d){return H.publicActivity(d,hasRoute('byobuPrivate'));});
         if (tab.filter) arr = arr.filter(tab.filter);
         if (tab.by) {
@@ -353,11 +364,12 @@
         return actCache[key];
       })
       .catch(function (e) {
+        if(syncActivityActor()!==generation)return null;
         actCache[key] = { at: Date.now(), ids: [], error: (e && Number.isInteger(e.status) && e.status>=400 && e.status<=599) ? e.status : 'network' };
         return actCache[key];
       })
       .then(function (res) {
-        delete actInflight[key];
+        if(syncActivityActor()===generation)delete actInflight[key];
         m.redraw();
         return res;
       });
@@ -371,7 +383,13 @@
       oninit(vnode) {
         super.oninit(vnode);
         this.tab = ACT_TABS.filter(function (t) { return t.key === KZ.activityTab; })[0] || ACT_TABS[0];
+        this.activityGeneration=syncActivityActor();
         loadActivity(this.tab, false);
+      }
+      onupdate(vnode){
+        super.onupdate(vnode);
+        var generation=syncActivityActor();
+        if(this.activityGeneration!==generation){this.activityGeneration=generation;loadActivity(this.tab,false);}
       }
       select(tab) {
         this.tab = tab;
@@ -385,7 +403,7 @@
         var state = actCache[key];
         var loading = !!actInflight[key];
         var body;
-        if (!state && loading) body = m('div.kz-act-state', C.LoadingIndicator ? m(C.LoadingIndicator, { size: 'small', display: 'inline' }) : 'Yükleniyor…');
+        if (loading && (!state || state.error)) body = m('div.kz-act-state', C.LoadingIndicator ? m(C.LoadingIndicator, { size: 'small', display: 'inline' }) : 'Yükleniyor…');
         else if (state && state.error) {
           body = m('div.kz-act-state.kz-act-error', [
             icon('fas fa-exclamation-triangle'),
@@ -409,14 +427,15 @@
               onclick: function () { loadActivity(tab, true); },
             }, icon(loading ? 'fas fa-circle-notch fa-spin' : 'fas fa-sync-alt')),
           ]),
-          m('div.kz-act-tabs', { role: 'tablist' }, ACT_TABS.map(function (t) {
+          m('div.kz-act-tabs', { role: 'group', 'aria-label':'Aktivite türü' }, ACT_TABS.map(function (t) {
             var on = t.key === tab.key;
             return m('button.kz-act-tab', {
-              type: 'button', role: 'tab', 'aria-selected': on ? 'true' : 'false', className: on ? 'is-active' : '',
+              type: 'button', 'aria-pressed': on ? 'true' : 'false', className: on ? 'is-active' : '',
               onclick: function () { self.select(t); },
             }, [icon(t.icon), m('span', t.label)]);
           })),
-          m('div.kz-act-body', { role: 'tabpanel', 'aria-busy': loading ? 'true' : 'false' }, body),
+          m('div.kz-act-body', { 'aria-busy': loading ? 'true' : 'false' }, body),
+          m('div.kz-act-status',{role:'status'},loading?'Aktiviteler güncelleniyor…':state&&!state.error?'Son güncelleme: '+new Date(state.at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}):''),
         ]);
       }
       row(d, tab) {
@@ -436,7 +455,7 @@
             m('div.kz-act-meta', [
               tag ? m(C.Link, { href: route('tag', { tags: tag.slug() }), className: 'kz-act-cat' }, tag.name()) : null,
               m('span.kz-act-user', C.username(user)),
-              m('span.kz-act-time', C.humanTime(time)),
+              time ? m('span.kz-act-time', C.humanTime(time)) : null,
             ]),
           ]),
           m('div.kz-act-count', { title: isPosts || tab.key !== 'popular' ? 'Yanıt sayısı' : 'Yanıt sayısı (en çok)' }, [m('b', fmt(replies)), m('span', 'yanıt')]),
