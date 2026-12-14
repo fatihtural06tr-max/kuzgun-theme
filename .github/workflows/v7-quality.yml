@@ -44,6 +44,25 @@ jobs:
           }
           console.log('Offline SRI candidate verified. Not deployed.');
           JS
+      - name: Verify offline release inventory and reject modified fields
+        run: |
+          sha="$(git rev-parse HEAD)"
+          node scripts/verify-release.mjs "$sha"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {execFileSync,spawnSync} from 'node:child_process';
+          const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          const name='release-candidate-'+sha.slice(0,12)+'/custom-header.html';
+          const original=readFileSync(name);
+          try{
+            writeFileSync(name,Buffer.concat([original,Buffer.from('\n<!-- synthetic tamper test -->')]));
+            const result=spawnSync(process.execPath,['scripts/verify-release.mjs',sha],{encoding:'utf8'});
+            assert(!result.error&&result.status!==null&&result.status!==0);
+            console.log('Modified release field rejected.');
+          }finally{writeFileSync(name,original);}
+          JS
+          node scripts/verify-release.mjs "$sha"
       - name: Validate approved graphic inventory
         run: |
           python3 - <<'PY'
