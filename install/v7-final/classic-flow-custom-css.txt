@@ -1,0 +1,69 @@
+/* KUZGUN — CLASSIC FLOW | replaces recovery Custom CSS only */
+html.kz-v5.kz-obsidian {
+ --obs-base:#0b1119;--obs-panel:#111b27;--obs-raised:#172638;--obs-edge:#293b4c;
+ --obs-shadow:none;--obs-radius:3px;--obs-muted:#aabcca;
+}
+html body #kuzgun-banner{display:flex!important;visibility:visible!important;opacity:1!important}
+#kuzgun-banner::before,#kuzgun-banner::after,#kuzgun-banner .kg-v4-light,#kuzgun-banner .kg-v4-particles,#kuzgun-banner .kg-v4-energy,#kuzgun-banner .kg-v4-emblem::after{pointer-events:none!important}
+html.kz-v5.kz-obsidian .CategoriesPage .SubCategory>.TagCategory-content{pointer-events:auto!important;cursor:pointer!important}
+html.kz-v5.kz-obsidian .CategoriesPage .TagCategory-content:focus-visible{outline:2px solid #64c7ef!important;outline-offset:-2px}
+
+/* Continuous forum sections, restrained separation */
+html.kz-v5.kz-obsidian .CategoriesPage .TagCategoryList>.TagCategory{border-radius:3px!important;box-shadow:none!important;margin-bottom:8px!important}
+html.kz-v5.kz-obsidian .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignStart{background:linear-gradient(110deg,#1b354b,#142538)!important;border-radius:2px 2px 0 0!important;animation:none!important}
+html.kz-v5.kz-obsidian .CategoriesPage .SubCategory>.TagCategory-content{background:#111b27!important;border-bottom:1px solid #293b4c!important;border-radius:0!important}
+html.kz-v5.kz-obsidian .CategoriesPage .SubCategory:last-child>.TagCategory-content{border-bottom:0!important;border-radius:0!important}
+html.kz-v5.kz-obsidian .CategoriesPage .TagCategory-icon{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html.kz-v5.kz-obsidian .CategoriesPage .StatWidgetList>.StatWidget{background:transparent!important;border:0!important;border-radius:0!important;padding:0 7px 0 0!important;margin:0!important}
+html.kz-v5.kz-obsidian .FofWidgets-Widget,html.kz-v5.kz-obsidian .kz-activity{border-radius:3px!important;box-shadow:none!important;margin-bottom:8px!important}
+html.kz-v5.kz-obsidian .FofWidgets-Widget-title,html.kz-v5.kz-obsidian .kz-act-head{background:#1a3044!important;border-radius:2px 2px 0 0!important}
+html.kz-v5.kz-obsidian .FofWidgets-Widget-content{border-radius:0!important;background:#111b27!important}
+html.kz-v5.kz-obsidian .DiscussionList-discussions{background:#111b27!important;border:1px solid #293b4c;border-radius:3px;padding:0!important}
+html.kz-v5.kz-obsidian .DiscussionListItem{background:transparent!important;border:0!important;border-bottom:1px solid #293b4c!important;border-radius:0!important;box-shadow:none!important;margin:0!important}
+html.kz-v5.kz-obsidian .DiscussionHero,html.kz-v5.kz-obsidian .IndexPage .Hero{background:#172638!important;border-bottom:1px solid #293b4c!important}
+html.kz-v5.kz-obsidian .DiscussionHero .TagLabel{background:#1c3a50!important;color:#c4e6f5!important;border-radius:2px!important}
+html.kz-v5.kz-obsidian .Button--primary{border-radius:3px!important;box-shadow:none!important}
+html.kz-v5.kz-obsidian .Dropdown-menu,html.kz-v5.kz-obsidian .Modal-content{border-radius:4px!important}
+
+/* One post surface */
+html.kz-v5.kz-obsidian .PostStream-item>.CommentPost,html.kz-v5.kz-obsidian .UserPage .CommentPost{background:#111b27!important;border:1px solid #293b4c!important;border-radius:3px!important;box-shadow:none!important;margin:0 0 8px!important}
+html.kz-v5.kz-obsidian .CommentPost .Post-header{background:#172638!important;border-radius:0!important;padding:9px 11px!important}
+html.kz-v5.kz-obsidian .CommentPost .Post-body{padding:12px!important}
+html.kz-v5.kz-obsidian .CommentPost .Post-actions{background:transparent!important;border-radius:0!important;padding:4px 8px!important}
+html.kz-v5.kz-obsidian .PostStream-item .ReplyPlaceholder{background:#111b27!important;border:1px solid #34495a!important;border-radius:3px!important}
+
+/* Profile: remove nested decorative panels, keep native inputs */
+html.kz-v5.kz-obsidian :is(.UserCard.UserHero,.UserHero .UserCard){border-radius:3px!important;box-shadow:none!important;background:#172638!important}
+html.kz-v5.kz-obsidian .UserCard-content .UserCard-info{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:6px 0!important}
+html.kz-v5.kz-obsidian .UserCard-content :is(.UserBio,.UserBio-content,.UserBio-placeholder){background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;max-width:100%!important}
+html.kz-v5.kz-obsidian .UserCard-content .UserBio{position:relative!important;inset:auto!important;width:100%!important;min-width:0!important;margin:6px 0!important}
+html.kz-v5.kz-obsidian .UserCard-content .UserBio textarea{width:100%!important;box-sizing:border-box}
+html.kz-v5.kz-obsidian .UserCard-content .kz-stats li{background:transparent!important;border:0!important;border-radius:0!important}
+html.kz-v5.kz-obsidian :is(.UserCard.UserHero,.UserHero .UserCard) .UserCard-controls{justify-content:flex-end!important;gap:4px!important}
+html.kz-v5.kz-obsidian .NotificationGrid{background:#111b27!important}
+html.kz-v5.kz-obsidian .NotificationGrid :is(th,td){background:transparent!important;border-radius:0!important;border-bottom:1px solid #293b4c!important;padding:8px 6px!important}
+
+/* Preserve chat and footer */
+html.kz-v5.kz-obsidian .ChatComposer{background:#111b27!important;border-radius:0!important}
+html.kz-v5.kz-obsidian .ChatComposer-shell{border-radius:4px!important}
+html.kz-obsidian body:has(.CategoriesPage):not(.ChatFullPage) #kuzgun-footer-final{display:block!important;background:#111b27!important;border-top:1px solid #293b4c!important;border-radius:0!important;padding:20px 14px;margin-top:12px;text-align:center;color:#aabcca!important}
+#kuzgun-footer-final p{font-size:12px;line-height:1.6}
+#kuzgun-footer-final .kz-footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:left}
+#kuzgun-footer-final .kz-footer-col a{display:block;padding:6px 0;text-decoration:none}
+#kz-rc2-bottom{display:none}
+@media(max-width:767px){
+ #kuzgun-banner{min-height:95px;max-width:100%;overflow:hidden}
+ html.kz-v5.kz-obsidian .CategoriesPage .TagCategoryList{padding:0 8px!important}
+ html.kz-v5.kz-obsidian .CategoriesPage .SubCategory>.TagCategory-content{padding:9px 10px!important}
+ html.kz-v5.kz-obsidian .CategoriesPage .SubCategory .TagCategory-alignEnd{padding-left:46px!important;gap:2px!important}
+ html.kz-v5.kz-obsidian .CommentPost .Post-header>ul{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:5px 8px!important}
+ html.kz-v5.kz-obsidian .CommentPost .Post-header>ul>.item-user{flex:1 1 100%!important}
+ html.kz-v5.kz-obsidian .CommentPost .Post-header>ul>.item-meta{padding:0!important;margin:0!important}
+ html.kz-v5.kz-obsidian .NotificationGrid :is(th,td){font-size:12px!important}
+ html.kz-obsidian body:not(.ChatFullPage){padding-bottom:calc(57px + env(safe-area-inset-bottom,0px))}
+ html.kz-v5.kz-obsidian body:not(.ChatFullPage) #kz-rc2-bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:1000;background:#111e2b!important;border-top:1px solid #34546c!important;box-shadow:none!important;gap:0;padding:3px 4px calc(3px + env(safe-area-inset-bottom,0px))!important}
+ html.kz-v5.kz-obsidian #kz-rc2-bottom .kz-rc2-navitem{border-radius:2px!important;min-height:44px}
+ body:has(.Composer.visible:not(.minimized)) #kz-rc2-bottom,body:has(.Modal.in) #kz-rc2-bottom,body.drawerOpen #kz-rc2-bottom,body.ChatFullPage #kz-rc2-bottom{display:none!important}
+ #kuzgun-footer-final .kz-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:768px){#kz-rc2-bottom{display:none!important}}
