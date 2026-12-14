@@ -99,5 +99,29 @@ check('showcase allows explicitly public tags and public children',()=>{assert.e
 check('missing tag data excluded when tag extension active',()=>{assert.equal(activity({},false,true),false);assert.equal(activity({tags:()=>false},false,true),false);assert.equal(activity({},false,false),true);});
 check('owner approved rank thresholds preserved exactly',()=>{const expected=[['Çaylak',0,0,0,0],['Nefer',7,50,10,0],['Akıncı',30,250,50,2],['Yavuz',60,600,120,5],['Kıdemli Kuzgun',120,1250,250,12],['Serdar',240,2500,500,25],['Başbuğ',365,5000,1000,50]];const actual=policy.ranks.map(r=>[r.name,...['member_days','post_count','likes_received','best_answers_received'].map(m=>r.conditions.find(c=>c.metric===m)?.value||0)]);assert.deepEqual(actual,expected);});
 check('native alphabetic sort choices available only when supported',()=>{assert(J.includes("['az','A–Z'")&&J.includes("['za','Z–A'"));assert(J.includes('Object.prototype.hasOwnProperty.call(sortMap,x[0])'));});
+
+const bootCode=section('var bootTimer=null,bootAttempts=0,bootQueued=false;','/* ---------- ortak yardimcilar');
+function bootFixture(ready=false){
+  const KZ={booted:false,registered:false,inited:false},calls={init:0,redraw:0,registered:0},timers=new Map();let serial=0;
+  const app={initializers:{add(name,fn){calls.registered++;calls.callback=fn;}},search:{},discussions:{},composer:{},routes:{},store:{}};
+  if(ready){app.forum={};app.session={user:null};}
+  const m={redraw(){calls.redraw++;}},flarum={reg:{get(){return {extend(){}};}}};
+  const ctx={KZ,app,m,flarum,window:{app,m,flarum},document:{body:{}},R:()=>({extend(){}}),safe:(_,fn)=>fn(),init:()=>{calls.init++;KZ.inited=true;},setTimeout:fn=>{timers.set(++serial,fn);return serial;},clearTimeout:id=>timers.delete(id)};
+  const boot=vm.runInNewContext(bootCode+';({register,scheduleBoot,attempts:()=>bootAttempts})',ctx);
+  return {KZ,calls,timers,app,boot,tick:async()=>{await Promise.resolve();await Promise.resolve();},timer:async()=>{const [id,fn]=timers.entries().next().value;timers.delete(id);fn();await Promise.resolve();await Promise.resolve();}};
+}
+const early=bootFixture();
+early.boot.register();early.calls.callback();await early.tick();
+check('startup waits for hydrated forum and session',()=>{assert.equal(early.calls.init,0);assert.equal(early.timers.size,1);});
+early.app.forum={};early.app.session={user:null};await early.timer();
+check('early startup eventually initializes exactly once',()=>{assert.equal(early.calls.init,1);assert.equal(early.calls.redraw,1);assert.equal(early.timers.size,0);});
+early.boot.register();early.boot.scheduleBoot();await early.tick();
+check('repeated boot calls cannot install duplicate features',()=>{assert.equal(early.calls.init,1);assert.equal(early.calls.registered,1);});
+const late=bootFixture(true);late.boot.register();await late.tick();
+check('already hydrated startup works without initializer registration',()=>{assert.equal(late.calls.init,1);assert.equal(late.calls.registered,0);});
+const missing=bootFixture();missing.boot.register();await missing.tick();for(let i=0;i<100;i++)await missing.timer();
+check('unavailable forum has bounded retry and no partial theme init',()=>{assert.equal(missing.calls.init,0);assert.equal(missing.boot.attempts(),100);assert.equal(missing.timers.size,0);});
+const fallback=vm.runInNewContext(section('function activityFallback(tab)','function makeActivityComponent()')+';activityFallback',{route:(n,p)=>n==='index'?'/all?sort='+p.sort:null});
+check('empty privacy-safe showcase links only to native forum list',()=>{assert.equal(fallback({key:'posts'}),'/all?sort=latest');assert.equal(fallback({key:'topics'}),'/all?sort=newest');assert.equal(fallback({key:'popular'}),'/all?sort=top');assert.equal(fallback({key:'invalid'}),null);});
 console.log(passed+' static and isolated regression checks passed. Not a penetration test.');
 for(const p of ['dist/theme-v6.js','dist/theme-v6.css'])console.log(p+' sha384-'+createHash('sha384').update(readFileSync(p)).digest('base64'));
