@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.13-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.14-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -110,13 +110,21 @@
     if(privateDiscussions&&privateDiscussions!==direct)links.push({label:'Özel tartışmalar',href:privateDiscussions,icon:'fas fa-lock'});
     return links;
   }
+  function safeProfileSegment(value) {
+    if(typeof value!=='string'||!value||value.length>160||value==='.'||value==='..'||/[\\/%?#\u0000-\u0020\u007f]/.test(value))return null;
+    try{return encodeURIComponent(value);}catch(e){return null;}
+  }
+  function safeRecordId(value){return (typeof value==='string'||typeof value==='number')&&/^[1-9][0-9]{0,18}$/.test(String(value))?String(value):null;}
   function publicActivity(d,byobuEnabled,tagsEnabled) {
-    if(!d||typeof d.isHidden==='function'&&d.isHidden()||typeof d.isApproved==='function'&&d.isApproved()!==true)return false;
+    try{return publicActivityModel(d,byobuEnabled,tagsEnabled);}catch(e){return false;}
+  }
+  function publicActivityModel(d,byobuEnabled,tagsEnabled) {
+    if(!d||typeof d.isHidden==='function'&&d.isHidden()!==false||typeof d.isApproved==='function'&&d.isApproved()!==true)return false;
     // If Byobu is registered, require an explicit public status. Missing data fails closed.
     if(byobuEnabled||typeof d.isPrivateDiscussion==='function'){
       if(typeof d.isPrivateDiscussion!=='function'||d.isPrivateDiscussion()!==false)return false;
     }
-    if(typeof d.isPrivate==='function'&&d.isPrivate())return false;
+    if(typeof d.isPrivate==='function'&&d.isPrivate()!==false)return false;
     if(tagsEnabled||typeof d.tags==='function'){
       if(typeof d.tags!=='function')return false;
       var tags=d.tags();if(!Array.isArray(tags))return false;
@@ -295,6 +303,8 @@
   H.route = route;
   H.messageLinks = messageLinks;
   H.publicActivity = publicActivity;
+  H.safeProfileSegment = safeProfileSegment;
+  H.safeRecordId = safeRecordId;
   H.topicPrefix = topicPrefix;
   H.safeAccent = safeAccent;
   H.mutationTouches = mutationTouches;
@@ -776,18 +786,19 @@
       if (user) items.add('kzUserMeta', m('div.kz-pu-inline', groupBadges(user).concat(rankBadges(user))), 90);
       var d = post.discussion();
       var destination=H.safeURL(app.route.post(post));
-      var shareable=H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'))&&!(post.isHidden&&post.isHidden())&&!(post.isApproved&&post.isApproved()!==true);
+      var shareable=H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'))&&!(post.isHidden&&post.isHidden()!==false)&&!(post.isApproved&&post.isApproved()!==true);
       var url=destination?destination.href:null;
+      var shareSession=app.session,shareUser=shareSession&&shareSession.user;
       items.add('kzPostNumber', m('div.kz-postref', [
         shareable&&url?m('button.Button.Button--icon.Button--link.kz-share', {
           type: 'button', 'aria-label': 'Paylaş', title: 'Paylaş',
-          onclick: function (e) { e.preventDefault(); if(H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'))&&!(post.isHidden&&post.isHidden())&&!(post.isApproved&&post.isApproved()!==true))shareLink(url, d ? d.title() : document.title); },
+          onclick: function (e) { e.preventDefault(); if(app.session===shareSession&&app.session.user===shareUser&&H.publicActivity(d,hasRoute('byobuPrivate'),hasRoute('tag'))&&!(post.isHidden&&post.isHidden()!==false)&&!(post.isApproved&&post.isApproved()!==true))shareLink(url, 'KUZGUN — gönderi'); },
         }, icon('fas fa-share-alt')):null,
-        m('a.kz-postnum', { href: app.route.post(post), title: 'Gönderi bağlantısı', onclick: function (e) {
+        url?m('a.kz-postnum', { href: url, title: 'Gönderi bağlantısı', onclick: function (e) {
           if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
           e.preventDefault();
-          m.route.set(app.route.post(post));
-        } }, '#' + post.number()),
+          m.route.set(url);
+        } }, '#' + post.number()):null,
       ]), -100);
     });
     E(CP.prototype, 'actionItems', function (items) {
@@ -934,7 +945,7 @@
 
   function openCard(anchor, slug, explicit) {
     if(!anchor||!document.contains(anchor)||!H.safeURL(anchor.href))return;
-    if(typeof slug!=='string'||!slug||slug.length>160){if(explicit)window.location.assign(anchor.href);return;}
+    var segment=H.safeProfileSegment(slug);if(!segment){if(explicit)window.location.assign(anchor.href);return;}
     var generation=syncCardActor();
     card.pendingAnchor = anchor;card.scrollY=window.pageYOffset;
     var token=++card.requestToken, now=String(m.route.get()||'');
@@ -944,7 +955,7 @@
       if(!card.requests[key]){
         if(Object.keys(card.requests).length>=6||(typeof navigator!=='undefined'&&navigator.onLine===false)){closeCard();if(explicit&&H.safeURL(anchor.href))window.location.assign(anchor.href);return;}
         var requests=card.requests;
-        requests[key]=Promise.resolve().then(function(){return app.store.find('users',encodeURIComponent(slug),{bySlug:true},{errorHandler:function(){}});}).finally(function(){delete requests[key];});
+        requests[key]=Promise.resolve().then(function(){return app.store.find('users',segment,{bySlug:true},{errorHandler:function(){}});}).finally(function(){delete requests[key];});
       }
       card.requests[key].then(function(u){
         if(syncCardActor()!==generation||token!==card.requestToken||card.pendingAnchor!==anchor||!document.contains(anchor)||String(m.route.get()||'')!==now)return;
@@ -979,7 +990,7 @@
     card.pendingAnchor=null;
     m.redraw();
     requestAnimationFrame(positionCard);
-    var id = user.id();if(id==null)return;
+    var id = H.safeRecordId(user.id());if(id===null)return;
     var userKey='id:'+id;
     H.pruneTimes(card.fetched,Date.now(),300000,127);
     if (!card.fetched[id] && !card.requests[userKey]&&Object.keys(card.requests).length<6&&(typeof navigator==='undefined'||navigator.onLine!==false)) {
@@ -1560,7 +1571,7 @@ if(Post&&O&&typeof Post.prototype.save==='function'&&app.store){
    if(!pd||String(pd.id())!==String(d.id()))return;
    if(likedId&&String(p.id())!==String(likedId))return;
    var html=p.contentHtml();
-   if(likedId||typeof html==='string'&&/class=["'][^"']*\bbb-hide\b/i.test(html))ids.push(p.id());
+   if(likedId||typeof html==='string'&&/class=["'][^"']*\bbb-hide\b/i.test(html)){var id=H.safeRecordId(p.id());if(id&&!ids.includes(id))ids.push(id);}
   });
   if(!ids.length)return;
   if(!app.session.user||app.session.user.id()!==actor)return;
