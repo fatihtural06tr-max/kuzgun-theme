@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import vm from 'node:vm';
+import { createHash } from 'node:crypto';
+const read = p => readFileSync(p,'utf8');
+const J=read('dist/theme-v6.js'), C=read('dist/theme-v6.css');
+let passed=0;
+function check(name,fn){fn();passed++;console.log('PASS '+name);}
+function section(a,b){const i=J.indexOf(a),j=J.indexOf(b,i+a.length);assert(i>=0&&j>i,'missing function section');return J.slice(i,j);}
+const {sameOriginURL}=vm.runInNewContext(section('function sameOriginURL','function safeURL')+';({sameOriginURL})',{URL},{timeout:100});
+const base='https://forum.example.invalid/',origin='https://forum.example.invalid';
+check('native same-origin routes',()=>{for(const p of ['/d/15/2','/all?sort=latest',base+'u/test'])assert(sameOriginURL(p,base,origin));});
+check('reject unsafe destinations',()=>{for(const p of ['https://other.example.invalid/','//other.example.invalid/','javascript:void(0)','data:text/plain,example','https://x:y@forum.example.invalid/','http://forum.example.invalid/','/a\\b','/a\nb','',null])assert.equal(sameOriginURL(p,base,origin),null);});
+check('active JS parses',()=>new vm.Script(J));
+check('CSS brace balance (basic structural check)',()=>assert.equal((C.match(/{/g)||[]).length,(C.match(/}/g)||[]).length));
+const files=execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(p=>/\.(js|mjs|css|html|json|yml|yaml|txt)$/.test(p)&&!p.startsWith('tests/')&&!p.startsWith('.github/workflows/v7-quality'));
+check('tracked JavaScript parses',()=>{for(const p of files.filter(p=>p.endsWith('.js')))new vm.Script(read(p),{filename:p});});
+check('no common hard-coded credential patterns in tracked text',()=>{for(const p of files){const s=read(p);assert(!/(?:gh[pousr]_[A-Za-z0-9]{25,}|github_pat_[A-Za-z0-9_]{30,}|AIza[A-Za-z0-9_-]{30,}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|(?:api[_-]?key|client[_-]?secret|access[_-]?token|password)\s*[:=]\s*['"][^'"]{8,}['"])/i.test(s),'possible credential pattern in '+p);}});
+check('active theme avoids known raw HTML and dynamic-code sinks',()=>assert(!/\b(?:innerHTML|outerHTML|insertAdjacentHTML|document\.write|m\.trust|eval\s*\(|new Function\s*\()/g.test(J)));
+check('active theme avoids browser credential storage APIs',()=>assert(!/\b(?:document\.cookie|localStorage|sessionStorage)\b/.test(J)));
+check('active theme does not log raw error objects',()=>assert(!/console\.warn\([^\n]+,\s*e\s*\)/.test(J)));
+check('automatic rank graphics cannot select admin or unit graphics',()=>assert(J.includes("rankOnly&&path.indexOf('ranks/member/')!==0")));
+check('gated content controls require server capability at click time',()=>assert(J.includes("if(app.forum.attribute(x[0])===true)wrap(te,x[1]);")));
+check('native tags remain',()=>assert(!J.includes("items.remove('tags')")));
+check('native link sharing strips current query and fragment',()=>assert(J.includes("destination.search='';destination.hash='';")));
+check('active external assets use immutable commit',()=>{const urls=[...J.matchAll(/https:\/\/cdn\.jsdelivr\.net\/gh\/[^'"\s]+/g)].map(x=>x[0]);assert(urls.length>0);for(const u of urls)assert(/@[a-f0-9]{40}\//.test(u));});
+check('asset importer is main-only and has approved file set',()=>{const s=read('.github/workflows/import-assets.yml');assert(s.includes("github.ref == 'refs/heads/main'")&&s.includes('approved = set(')&&s.includes('is_symlink()'));});
+check('asset manifest names and paths',()=>{const m=JSON.parse(read('assets/manifest.json'));const paths=[...m.graphics.map(x=>x.path),...m.logos];assert.equal(paths.length,22);assert.equal(new Set(paths).size,22);for(const p of paths)assert(/^(?:logos|ranks\/(?:admin|member)|units)\/[a-z0-9-]+\.(?:png|gif|webp)$/.test(p));});
+check('final release stays pinned to previous reviewed commit',()=>{for(const p of ['install/v6/custom-header.html','install/v6/custom-footer.html'])assert(read(p).includes('@32a96d26c5b8b28f6c5a46c92606ca18d7552942/'));});
+console.log(passed+' static and isolated regression checks passed. Not a penetration test.');
+for(const p of ['dist/theme-v6.js','dist/theme-v6.css'])console.log(p+' sha384-'+createHash('sha384').update(readFileSync(p)).digest('base64'));
