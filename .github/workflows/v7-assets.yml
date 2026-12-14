@@ -15,4 +15,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Derive and verify presentation graphics
-        run: python3 scripts/derive-v7-assets.py --emit
+        run: python3 scripts/derive-v7-assets.py
