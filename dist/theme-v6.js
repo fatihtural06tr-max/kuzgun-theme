@@ -1235,7 +1235,6 @@ if(TE&&Basic&&C.Button&&typeof TE.prototype.toolbarItems==='function'){
 // height calculation when the toolbar is visually above the textarea.
 var Composer=R('forum/components/Composer');
 function resizeEditor(){
- if(!window.matchMedia||!matchMedia('(max-width:767px)').matches)return;
  var composer=document.querySelector('.Composer.visible:not(.minimized)');
  if(!composer)return;
  var te=composer.querySelector('.TextEditor');
@@ -1243,10 +1242,12 @@ function resizeEditor(){
  var editor=te.querySelector('.Composer-flexible'), controls=te.querySelector('.TextEditor-controls');
  if(!editor||!controls||!te.classList.contains('kz-v7-editor-layout'))return;
  var cr=composer.getBoundingClientRect(),er=editor.getBoundingClientRect(),ar=controls.getBoundingClientRect();
- if(ar.top>=er.top)return;
+ if(ar.bottom>er.top+2||cr.height<=0||er.width<=0)return;
  var vv=window.visualViewport,visibleBottom=vv?vv.offsetTop+vv.height:window.innerHeight;
- var size=Math.max(72,Math.floor(Math.min(cr.bottom,visibleBottom)-er.top-14));
- if(Math.abs(er.height-size)>3)editor.style.height=size+'px';
+ var style=getComputedStyle(editor),extra=style.boxSizing==='border-box'?0:(parseFloat(style.paddingTop)||0)+(parseFloat(style.paddingBottom)||0)+(parseFloat(style.borderTopWidth)||0)+(parseFloat(style.borderBottomWidth)||0);
+ var size=Math.max(72,Math.floor(Math.min(cr.bottom,visibleBottom)-er.top-14-extra));
+ // Compare the requested CSS value, not the potentially max-height-clamped box.
+ if(editor.style.height!==size+'px')editor.style.height=size+'px';
 }
 var canMoveToolbar=!!(Composer&&Composer.prototype&&typeof Composer.prototype.updateHeight==='function');
 if(canMoveToolbar)E(Composer.prototype,'updateHeight',function(){requestAnimationFrame(resizeEditor);});
