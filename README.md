@@ -39,3 +39,11 @@ All 22 approved images imported and individually verified. V6 installer now poin
 - [SEO, topic tags and release acceptance](docs/V7-SEO-AND-TAGS.md)
 - [44 proposed controlled topic tags](docs/v7-topic-tags.json)
 - No interim deployment instructions until final acceptance. Server extension activation and browser validation remain outstanding.
+
+### V7 RC3 security and quality
+- [Defensive audit, hosting requirements and design research](docs/V7-SECURITY-AND-QUALITY.md)
+- [Previous defect audit](docs/V7-BUG-AUDIT-RC2.md)
+- [Extension integration](docs/V7-EXTENSION-INTEGRATION.md)
+- Current development inputs: `dist/theme-v6.js` and `dist/theme-v6.css`. Earlier source and distribution versions are archival; do not use them to rebuild V7.
+- `.github/workflows/v7-quality.yml` runs read-only security/regression checks and verifies an offline SRI release candidate. It never deploys.
+- Installer remains held at previous pin pending hosting security and live acceptance.
