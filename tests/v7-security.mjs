@@ -28,5 +28,16 @@ check('active external assets use immutable commit',()=>{const urls=[...J.matchA
 check('asset importer is main-only and has approved file set',()=>{const s=read('.github/workflows/import-assets.yml');assert(s.includes("github.ref == 'refs/heads/main'")&&s.includes('approved = set(')&&s.includes('is_symlink()'));});
 check('asset manifest names and paths',()=>{const m=JSON.parse(read('assets/manifest.json'));const paths=[...m.graphics.map(x=>x.path),...m.logos];assert.equal(paths.length,22);assert.equal(new Set(paths).size,22);for(const p of paths)assert(/^(?:logos|ranks\/(?:admin|member)|units)\/[a-z0-9-]+\.(?:png|gif|webp)$/.test(p));});
 check('final release stays pinned to previous reviewed commit',()=>{for(const p of ['install/v6/custom-header.html','install/v6/custom-footer.html'])assert(read(p).includes('@32a96d26c5b8b28f6c5a46c92606ca18d7552942/'));});
+
+const rankData=section('var names=[["Çaylak"','KZ.add([function featRankGraphics()');
+const rankRender=section('function render(user,profile){','var CP=R(\'forum/components/CommentPost\'), UC=H.C.UserCard;');
+const vnode=(tag,...args)=>({tag,attrs:args.length>1?args[0]:{},children:args.at(-1)});
+const renderRank=vm.runInNewContext(rankData+'\n'+rankRender+'\nrender',{URL,root:new URL(base),ready:true,m:vnode,H:{userGroups:u=>u.groups||[],userRanks:u=>u.ranks||[]}},{timeout:100});
+const group=(name,id='20')=>({nameSingular:()=>name,id:()=>id}),rank=name=>({name:()=>name});
+const descendants=(v)=>v==null?[]:Array.isArray(v)?v.flatMap(descendants):typeof v==='object'?[v,...descendants(v.children)]:[];
+check('profile stage uses actual highest assigned member rank',()=>{const nodes=descendants(renderRank({groups:[group('Nefer'),group('Akıncı')]},true));assert(nodes.some(v=>v.tag==='span'&&v.children==='Üyelik rütbesi 3 / 7'));assert.equal(nodes.filter(v=>v.tag==='img.kz-rank-image').length,1);assert.equal(nodes.filter(v=>v.attrs?.className==='current').length,1);});
+check('automatic rank cannot imitate administrative insignia or unit',()=>{const nodes=descendants(renderRank({ranks:[rank('Kurucu'),rank('PARS RED TEAM'),rank('Çaylak')]},true));assert.deepEqual(nodes.filter(v=>v.tag==='img.kz-rank-image').map(v=>v.attrs['data-kz-path']),['ranks/member/caylak.webp']);});
+check('no rank stage or artwork invented for unknown rank',()=>assert.equal(renderRank({ranks:[rank('Bilinmeyen')]},true),null));
+check('profile achievement summary is gated by native visibility and route',()=>{assert(J.includes("app.forum.attribute('canViewUserBadges')!==true"));assert(J.includes("app.forum.attribute('showBadgesOnUserCard')===false"));assert(J.includes("Number.isSafeInteger(count)||count<0"));assert(J.includes("H.route('user.badges',{username:u.slug()})"));});
 console.log(passed+' static and isolated regression checks passed. Not a penetration test.');
 for(const p of ['dist/theme-v6.js','dist/theme-v6.css'])console.log(p+' sha384-'+createHash('sha384').update(readFileSync(p)).digest('base64'));
