@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.1', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.2-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -49,6 +49,7 @@
 
   function R(id, ns) {
     try {
+      if (!ns && typeof id === 'string' && id.indexOf('ext:') === 0 && typeof flarum.reg.namespaceAndIdFromPath === 'function') { var p = flarum.reg.namespaceAndIdFromPath(id); return flarum.reg.get(p[0],p[1]); }
       return flarum.reg.get(ns || 'core', id);
     } catch (e) {
       return undefined;
@@ -89,8 +90,8 @@
   }
   function userGroups(user) {
     var groups = (user && user.groups && user.groups()) || [];
-    return groups.filter(function (g) {
-      return g && g.id && g.id() !== '2' && g.id() !== '3';
+    return (Array.isArray(groups) ? groups : []).filter(function (g) {
+      return g && typeof g.id === 'function' && typeof g.nameSingular === 'function' && ['2','3'].indexOf(String(g.id())) === -1;
     });
   }
   function memberGroupName() {
@@ -106,11 +107,11 @@
     }
   }
   function primaryTag(d) {
-    var tags = (d.tags && d.tags()) || [];
-    tags = tags.filter(Boolean);
-    var child = tags.filter(function (t) { return t.parent && t.parent(); })[0];
-    var prim = tags.filter(function (t) { return t.position && t.position() !== null; })[0];
-    return child || prim || tags[0] || null;
+    var tags = d && typeof d.tags === 'function' ? d.tags() : [];
+    tags = Array.isArray(tags) ? tags.filter(Boolean) : [];
+    var child = tags.find(function (t) { return typeof t.parent === 'function' && !!t.parent(); });
+    var prim = tags.find(function (t) { return typeof t.isPrimaryParent === 'function' ? t.isPrimaryParent() : typeof t.position === 'function' && Number.isFinite(t.position()); });
+    return child || prim || null;
   }
   function parentTag(tag) {
     var p = tag && tag.parent && tag.parent();
@@ -467,7 +468,7 @@
         list.push(c);
       });
       items.add('kzCrumbs', m('nav.kz-crumbs', { 'aria-label': 'Konum' }, list), 20);
-      if (tag && items.has('tags')) items.remove('tags');
+      /* Keep native tag labels: secondary topic tags are not represented by breadcrumbs. */
       var u = d.user();
       var replies = Math.max(0, (d.commentCount() || 1) - 1);
       items.add('kzByline', m('div.kz-byline', [
@@ -543,7 +544,7 @@
       var user = post.user();
       if (user) items.add('kzUserMeta', m('div.kz-pu-inline', groupBadges(user).concat(rankBadges(user))), 90);
       var d = post.discussion();
-      var url = app.forum.attribute('baseUrl') + app.route.post(post);
+      var url = new URL(app.route.post(post), document.baseURI).href;
       items.add('kzPostNumber', m('div.kz-postref', [
         m('button.Button.Button--icon.Button--link.kz-share', {
           type: 'button', 'aria-label': 'Paylaş', title: 'Paylaş',
@@ -570,7 +571,7 @@
   }
 
   /* ---------- 7) uye karti (tek kart) ---------- */
-  var card = { host: null, user: null, anchor: null, open: false, hoverT: 0, leaveT: 0, scrollY: 0, fetched: {} };
+  var card = { host: null, user: null, anchor: null, open: false, hoverT: 0, leaveT: 0, scrollY: 0, fetched: Object.create(null), requests: Object.create(null), pendingAnchor:null, requestToken:0, route:'' };
 
   function featMemberCard() {
     var CP = R('forum/components/CommentPost');
@@ -613,7 +614,7 @@
       if (s) return s;
       var href = a.getAttribute('href') || '';
       var mm = /\/u\/([^/?#]+)/.exec(href);
-      return mm ? decodeURIComponent(mm[1]) : null;
+      if(!mm)return null; try{return decodeURIComponent(mm[1]);}catch(e){return null;}
     }
 
     /* Dokunus algisi: medya sorgusuna ek olarak gercek isaretci turune bakilir.
@@ -630,11 +631,12 @@
       var a = anchorOf(e.target);
       if (!a) return;
       if (!touchMode()) return;
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return;
+      var slug=slugOf(a);if(!slug)return;
       if (card.open && card.anchor === a) { closeCard(); return; }
       e.preventDefault();
       e.stopPropagation();
-      openCard(a, slugOf(a));
+      openCard(a, slug, true);
     }, true);
 
     document.addEventListener('mouseover', function (e) {
@@ -657,7 +659,7 @@
       clearTimeout(card.hoverT);
       var to = e.relatedTarget;
       if (to && to.closest && (to.closest('.kz-member-card') || anchorOf(to) === card.anchor)) return;
-      if (card.open) card.leaveT = setTimeout(closeCard, 300);
+      if (card.open || card.pendingAnchor) card.leaveT = setTimeout(closeCard, 300);
     });
     document.addEventListener('pointerdown', function (e) {
       if (!card.open && !card.pendingAnchor) return;
@@ -677,7 +679,7 @@
     }, { passive: true });
     window.addEventListener('resize', function () { if (card.open) closeCard(); });
     window.addEventListener('orientationchange', function () { if (card.open) closeCard(); });
-    window.addEventListener('popstate', function () { if (card.open) closeCard(); });
+    window.addEventListener('popstate', function () { if (card.open || card.pendingAnchor) closeCard(); });
     if (window.visualViewport) visualViewport.addEventListener('resize', function () { if (card.open) closeCard(); });
     document.addEventListener('focusin', function (e) {
       if (card.open && e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable="true"]') && !e.target.closest('.kz-member-card')) closeCard();
@@ -687,19 +689,29 @@
   function findUserBySlug(slug) {
     if (!slug) return null;
     var all = app.store.all('users');
-    for (var i = 0; i < all.length; i++) if (all[i].slug() === slug || all[i].username() === slug) return all[i];
+    for (var i = 0; i < all.length; i++) if (all[i] && (all[i].slug() === slug || all[i].username() === slug)) return all[i];
     return null;
   }
 
-  function openCard(anchor, slug) {
+  function openCard(anchor, slug, explicit) {
+    if(!anchor || !slug || !document.contains(anchor))return;
     card.pendingAnchor = anchor;
+    var token=++card.requestToken, now=String(m.route.get()||'');
     var user = findUserBySlug(slug);
     if (!user) {
-      if (!slug) return;
-      card.pendingAnchor = anchor;
-      app.store.find('users', slug, { bySlug: true }, { errorHandler: function () {} }).then(function (u) {
-        if (u && document.contains(anchor) && card.pendingAnchor === anchor) openCard(anchor, u.slug());
-      }).catch(function () {});
+      var key='slug:'+slug;
+      if(!card.requests[key]){
+        card.requests[key]=app.store.find('users',encodeURIComponent(slug),{bySlug:true},{errorHandler:function(){}}).finally(function(){delete card.requests[key];});
+      }
+      card.requests[key].then(function(u){
+        if(token!==card.requestToken||card.pendingAnchor!==anchor||!document.contains(anchor)||String(m.route.get()||'')!==now)return;
+        if(u&&typeof u.slug==='function')openCard(anchor,u.slug(),explicit);
+        else closeCard();
+      }).catch(function(){
+        if(token!==card.requestToken)return;
+        closeCard();
+        if(explicit&&document.contains(anchor))m.route.set('/u/'+encodeURIComponent(slug));
+      });
       return;
     }
     if (!card.host) {
@@ -720,23 +732,28 @@
     card.anchor = anchor;
     card.open = true;
     card.scrollY = window.pageYOffset;
-    m.redraw.sync();
-    positionCard();
+    card.route = now;
+    card.pendingAnchor=null;
+    m.redraw();
+    requestAnimationFrame(positionCard);
     var id = user.id();
-    if (!card.fetched[id] || Date.now() - card.fetched[id] > 300000) {
-      card.fetched[id] = Date.now();
-      app.store.find('users', id, {}, { errorHandler: function () {} }).then(function () {
-        if (card.open) { m.redraw.sync(); positionCard(); }
-      }).catch(function () {});
+    var userKey='id:'+id;
+    if ((!card.fetched[id] || Date.now() - card.fetched[id] > 300000) && !card.requests[userKey]) {
+      card.requests[userKey]=app.store.find('users',id,{}, {errorHandler:function(){}}).then(function(){
+        card.fetched[id]=Date.now();
+        if(card.open&&card.user===user){m.redraw();requestAnimationFrame(positionCard);}
+      }).catch(function(){}).finally(function(){delete card.requests[userKey];});
     }
   }
   function positionCard() {
     if (!card.open || !card.host) return;
     var el = card.host.querySelector('.kz-member-card');
-    if (!el || !card.anchor || !document.contains(card.anchor)) return;
+    if (!card.anchor || !document.contains(card.anchor) || String(m.route.get()||'')!==card.route){closeCard();return;}
+    if(!el)return;
     var vw = document.documentElement.clientWidth;
-    var vh = window.innerHeight;
-    var w = Math.min(360, vw - 24);
+    var vh = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    var w = Math.max(0,Math.min(360, vw - 24));
+    el.style.maxHeight = Math.max(80,vh-16)+'px';
     el.style.width = w + 'px';
     var r = card.anchor.getBoundingClientRect();
     var h = el.offsetHeight;
@@ -752,6 +769,7 @@
     clearTimeout(card.hoverT);
     clearTimeout(card.leaveT);
     card.pendingAnchor = null;
+    card.requestToken++;
     if (!card.open) return;
     card.open = false;
     card.anchor = null;
@@ -920,9 +938,9 @@ var ready=false;
 if(typeof fetch==='function')fetch(new URL('manifest.json',root),{credentials:'omit',cache:'no-store'}).then(function(r){if(!r.ok)throw Error('assets unavailable');return r.json();}).then(function(data){if(data.status==='imported'){ready=true;if(KZ.inited&&window.m)m.redraw();}}).catch(function(){});
 var names=[["Çaylak","ranks/member/caylak.webp"],["Nefer","ranks/member/nefer.webp"],["Akıncı","ranks/member/akinci.webp"],["Yavuz","ranks/member/yavuz.png"],["Kıdemli Kuzgun","ranks/member/kidemli-kuzgun.webp"],["Serdar","ranks/member/serdar.webp"],["Başbuğ","ranks/member/basbug.webp"],["Moderatör","ranks/admin/moderator.png"],["Kıdemli Moderatör","ranks/admin/kidemli-moderator.png"],["Süper Moderatör","ranks/admin/super-moderator.png"],["Baş Yönetici","ranks/admin/bas-yonetici.png"],["Kurucu","ranks/admin/kurucu.png"],["PARS RED TEAM","units/pars-red-team.gif"],["BLUE TEAM","units/blue-team.gif"],["İSTİHBARAT TİMİ","units/istihbarat.gif"],["SİBER MÜDAHALE TİMİ","units/siber-mudahale.gif"],["YAZILIM VE AR-GE BİRİMİ","units/yazilim-arge.gif"],["GRAFİK TASARIM BİRİMİ","units/grafik-tasarim.gif"],["BASIN VE MEDYA BİRİMİ","units/basin-medya.gif"],["KUZGUN AKADEMİ","units/akademi.gif"]];
 var map=Object.create(null);
-function norm(s){return String(s||'').normalize('NFC').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR');}
+function norm(s){return String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').trim().replace(/[\s_\-]+/g,' ');}
 names.forEach(function(x){map[norm(x[0])]=x[1];});
-[['YAZILIM VE AR-GE','YAZILIM VE AR-GE BİRİMİ'],['GRAFİK TASARIM','GRAFİK TASARIM BİRİMİ'],['BASIN VE MEDYA','BASIN VE MEDYA BİRİMİ']].forEach(function(x){map[norm(x[0])]=map[norm(x[1])];});
+[['YAZILIM VE AR-GE','YAZILIM VE AR-GE BİRİMİ'],['GRAFİK TASARIM','GRAFİK TASARIM BİRİMİ'],['BASIN VE MEDYA','BASIN VE MEDYA BİRİMİ'],['Yönetici','Baş Yönetici'],['Admin','Baş Yönetici'],['Administrator','Baş Yönetici'],['Super Moderator','Süper Moderatör'],['Senior Moderator','Kıdemli Moderatör'],['Founder','Kurucu']].forEach(function(x){map[norm(x[0])]=map[norm(x[1])];});
 KZ.add([function featRankGraphics(){
 
 var H=KZ.h,E=H.E,R=H.R;
@@ -1026,12 +1044,13 @@ m.mount(root,{view:function(){
  var home=H.homeHref(),latest=href('index',{sort:'latest'}),tags=href('tags'),alerts=href('notifications');
  var messages=u&&(href('messages')||href('messages.index')||href('byobu'));
  var homeActive=!searchOpen&&(current===home||current==='/');
+ var active=searchOpen?'search':homeActive?'home':latest&&current===latest?'latest':u&&alerts&&current===alerts?'alerts':(!u||!alerts)&&tags&&current===tags?'tags':messages&&(current===messages||current.indexOf(messages+'/')===0)?'messages':u&&!messages&&(current===app.route.user(u)||current.indexOf(app.route.user(u)+'/')===0)?'profile':'';
  return [
- nav('Ana Sayfa',home,'fas fa-home',homeActive),
- nav('Yeni Mesajlar',latest,'fas fa-bolt',!searchOpen&&!homeActive&&current===latest),
- btn('Ara','fas fa-search',showSearch,searchOpen),
- u&&alerts?nav('Bildirimler',alerts,'far fa-bell',!searchOpen&&current===alerts):nav('Kategoriler',tags,'fas fa-th-list',!searchOpen&&current===tags),
- messages?nav('Mesajlar',messages,'far fa-envelope',!searchOpen&&current.indexOf(messages)===0):u?nav('Profil',app.route.user(u),'far fa-user',!searchOpen&&(current===app.route.user(u)||current.indexOf(app.route.user(u)+'/')===0)):btn('Giriş','fas fa-sign-in-alt',showLogin,false),
+ nav('Ana Sayfa',home,'fas fa-home',active==='home'),
+ nav('Yeni Mesajlar',latest,'fas fa-bolt',active==='latest'),
+ btn('Ara','fas fa-search',showSearch,active==='search'),
+ u&&alerts?nav('Bildirimler',alerts,'far fa-bell',active==='alerts'):nav('Kategoriler',tags,'fas fa-th-list',active==='tags'),
+ messages?nav('Mesajlar',messages,'far fa-envelope',active==='messages'):u?nav('Profil',app.route.user(u),'far fa-user',active==='profile'):btn('Giriş','fas fa-sign-in-alt',showLogin,false),
  searchOpen?m('form.kz-rc2-searchbox',{onsubmit:submit},[
  m('label.kz-rc2-searchlabel',{for:'kz-rc2-search'},'Forumda ara'),
  m('div',[m('input.FormControl',{id:'kz-rc2-search',type:'search',placeholder:'Konu veya mesaj ara',value:query,oninput:function(e){query=e.target.value;},oncreate:function(v){v.dom.focus();}}),m('button.Button.Button--primary',{type:'submit'},'Ara')]),
@@ -1087,8 +1106,8 @@ function routeKey(s){return String(s||'').split('#')[0].replace(/\/$/,'')||'/';}
 function isHome(){var current=String(m.route.get()||'');return routeKey(current)===routeKey(H.homeHref()||'/');}
 function syncHome(){document.body.classList.toggle('kz-v7-home',isHome());}
 var Cat=R('ext:fof/categories/forum/components/CategoriesPage'),Sidebar=R('forum/components/IndexSidebar');
-if(Cat&&Cat.prototype&&typeof Cat.prototype.contentItems==='function'&&C.Button){
- E(Cat.prototype,'contentItems',function(items){
+if(C.Button){
+ E(Cat&&Cat.prototype&&typeof Cat.prototype.contentItems==='function'?Cat.prototype:'ext:fof/categories/forum/components/CategoriesPage','contentItems',function(items){
   if(items.has('kzV7HomeCompose')|| (app.session.user&&!app.forum.attribute('canStartDiscussion')))return;
   items.add('kzV7HomeCompose',m('div.kz-v7-home-compose',m(C.Button,{className:'Button Button--primary',icon:'fas fa-edit',onclick:function(){
    var b=document.querySelector('.CategoriesPage .IndexPage-newDiscussion,.App-primaryControl .IndexPage-newDiscussion,.IndexPage-newDiscussion');
@@ -1262,7 +1281,7 @@ if(Post&&O&&typeof Post.prototype.save==='function'&&app.store){
    if(likedId||typeof html==='string'&&/class=["'][^"']*\bbb-hide\b/i.test(html))ids.push(p.id());
   });
   if(!ids.length)return;
-  ids.forEach(function(id){app.store.find('posts',id,{}, {errorHandler:function(){}}).then(function(){m.redraw();}).catch(function(){});});
+  app.store.find('posts',ids,{}, {errorHandler:function(){}}).then(function(){m.redraw();}).catch(function(){});
  }
  O(Post.prototype,'save',function(original,data){
   var args=Array.prototype.slice.call(arguments,1),isNew=typeof this.id==='function'&&!this.id();
@@ -1296,7 +1315,7 @@ function matches(title,name){
 function titleState(value){var n=Array.from(String(value||'')).length;return {count:n,state:n<15?'short':n>120?'long':'ok'};}
 function setText(el,s){if(el.textContent!==s)el.textContent=s;}
 function syncTitle(){
- var input=document.querySelector('.Composer.visible .ComposerBody--discussion input.DiscussionComposer-title');
+ var input=document.querySelector('.Composer .ComposerBody--discussion input.DiscussionComposer-title');
  if(!input){currentTitle='';return;}
  currentTitle=input.value||'';
  var host=input.closest('.item-discussionTitle');if(!host)return;
@@ -1316,7 +1335,8 @@ function syncSuggestions(){
  list.querySelectorAll('.SelectTagListItem').forEach(function(row){
   var name=row.querySelector('.SelectTagListItem-name');
   // Only native, visible secondary tags currently allowed by the modal are eligible.
-  var suggested=!!(name&&currentTitle&&!row.classList.contains('pinned')&&!row.classList.contains('selected')&&matches(currentTitle,name.textContent));
+  var tag=app.store&&app.store.getById('tags',row.getAttribute('data-index'));
+  var suggested=!!(name&&currentTitle&&tag&&typeof tag.parent==='function'&&tag.parent()===false&&typeof tag.position==='function'&&tag.position()===null&&!row.classList.contains('selected')&&matches(currentTitle,name.textContent));
   row.classList.toggle('kz-v7-suggested-tag',suggested);
   if(suggested)count++;
  });
