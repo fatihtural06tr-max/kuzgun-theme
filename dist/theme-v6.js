@@ -103,6 +103,13 @@
     if(typeof d.isPrivate==='function'&&d.isPrivate())return false;
     return true;
   }
+  function mutationTouches(record,selector) {
+    function match(node){return !!(node&&node.nodeType===1&&((node.matches&&node.matches(selector))||(node.querySelector&&node.querySelector(selector))));}
+    var target=record.target,el=target&&target.nodeType===1?target:target&&target.parentElement;
+    if(el&&el.closest&&el.closest(selector))return true;
+    if(record.type!=='childList')return false;
+    return Array.from(record.addedNodes||[]).some(match)||Array.from(record.removedNodes||[]).some(match);
+  }
   function safeAccent(value) {
     return typeof value==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim())?value.trim():null;
   }
@@ -223,6 +230,7 @@
   H.publicActivity = publicActivity;
   H.topicPrefix = topicPrefix;
   H.safeAccent = safeAccent;
+  H.mutationTouches = mutationTouches;
   H.memberRankLabel = memberRankLabel;
   H.moderationLink = moderationLink;
   H.safeURL = safeURL;
@@ -962,7 +970,7 @@ var items=[link('Profilim',app.route.user(u),'fas fa-id-card',true),link('Hesap 
 var counts=[['Mesaj',num(u.commentCount&&u.commentCount())],['Konu',num(u.discussionCount&&u.discussionCount())],['Puan',num(u.attribute('points'))]].filter(function(x){return x[1]!==null;});
 return [m('div.kz-account-identity',[m(C.Link,{href:app.route.user(u),onclick:function(){set('');}},m(C.Avatar,{user:u})),m('div',[m(C.Link,{href:app.route.user(u),className:'kz-account-name',onclick:function(){set('');}},u.displayName()),m('div.kz-account-groups',H.userGroups(u).map(function(g){return m('span',g.nameSingular());})),m('div.kz-account-stats',counts.map(function(x){return m('span',[x[0],': ',m('b',x[1])]);}))])]),m('div.kz-account-links',items),typeof app.session.logout==='function'?m('button.kz-shell-logout',{type:'button',onclick:function(){app.session.logout();}},[H.icon('fas fa-sign-out-alt'),' Çıkış yap']):null];
 }
-function nav(u){return m('div.kz-account-links.kz-shell-navlinks',[link('Ana sayfa',H.homeHref(),'fas fa-home',true),link('Kategoriler',route('tags'),'fas fa-th-list',true),link('Yeni mesajlar',route('index',{sort:'latest'}),'far fa-comments',true),link('Yeni konular',route('index',{sort:'newest'}),'far fa-file-alt',true),app.forum.attribute('canViewUserDirectory')?link('Üyeler',route('fof_user_directory'),'fas fa-users',true):null,app.forum.attribute('canUseChat')?link('Sohbet',route('chat.index'),'fas fa-comment-dots',true):null,u?link('Takip ettiklerim',route('following'),'fas fa-star',true):null,...H.messageLinks(u).map(function(x){return link(x.label,x.href,x.icon,true);}),link('Moderasyon kuyruğu',H.moderationLink(u),'fas fa-flag',true),!u&&Login?m('button.kz-shell-link',{type:'button',onclick:function(){modal(Login);}},'Giriş yap'):null,!u&&Signup?m('button.kz-shell-link',{type:'button',onclick:function(){modal(Signup);}},'Kayıt ol'):null]);}
+function nav(u){return m('div.kz-account-links.kz-shell-navlinks',[link('Ana sayfa',H.homeHref(),'fas fa-home',true),link('Kategoriler',route('tags'),'fas fa-th-list',true),link('Yeni mesajlar',route('index',{sort:'latest'}),'far fa-comments',true),link('Yeni konular',route('index',{sort:'newest'}),'far fa-file-alt',true),app.forum.attribute('canViewUserDirectory')?link('Üyeler',route('fof_user_directory'),'fas fa-users',true):null,app.forum.attribute('canUseChat')?link('Sohbet',route('chat.index'),'fas fa-comment-dots',true):null,u?link('Takip ettiklerim',route('following'),'fas fa-star',true):null,...H.messageLinks(u).map(function(x){return link(x.label,x.href,x.icon,true);}),link('Moderasyon kuyruğu',H.moderationLink(u),'fas fa-flag',true),H.toggleMotion?m('button.kz-shell-link',{type:'button','aria-pressed':String(H.motionPaused()),onclick:H.toggleMotion},[H.icon('fas fa-pause'),m('span','Animasyonları duraklat')]):null,!u&&Login?m('button.kz-shell-link',{type:'button',onclick:function(){modal(Login);}},'Giriş yap'):null,!u&&Signup?m('button.kz-shell-link',{type:'button',onclick:function(){modal(Signup);}},'Kayıt ol'):null]);}
 function closeOutside(e){if(panel&&!host.contains(e.target))set('');}
 function key(e){if(panel&&e.key==='Escape'){e.preventDefault();set('',true);}}
 document.addEventListener('pointerdown',closeOutside,true);document.addEventListener('keydown',key);
@@ -1261,11 +1269,13 @@ function routeKey(s){return String(s||'').split('#')[0].replace(/\/$/,'')||'/';}
 function isHome(){var current=String(m.route.get()||'');return routeKey(current)===routeKey(H.homeHref()||'/');}
 function syncHome(){document.body.classList.toggle('kz-v7-home',isHome());}
 var motionPaused=false;
+H.motionPaused=function(){return motionPaused;};
+H.toggleMotion=function(){motionPaused=!motionPaused;root.classList.toggle('kz-motion-paused',motionPaused);syncMotion();m.redraw();};
 function syncMotion(){
  var host=document.querySelector('.kg-v4');if(!host)return;
  var button=host.querySelector('.kz-motion-toggle');
- if(!button){button=document.createElement('button');button.type='button';button.className='kz-motion-toggle';button.addEventListener('click',function(){motionPaused=!motionPaused;root.classList.toggle('kz-motion-paused',motionPaused);syncMotion();});host.appendChild(button);}
- var label=motionPaused?'Animasyonları aç':'Animasyonları durdur';
+ if(!button){button=document.createElement('button');button.type='button';button.className='kz-motion-toggle';button.addEventListener('click',H.toggleMotion);host.appendChild(button);}
+ var label='Animasyonları duraklat';
  if(button.textContent!==label)button.textContent=label;
  if(button.getAttribute('aria-pressed')!==String(motionPaused))button.setAttribute('aria-pressed',String(motionPaused));
 }
@@ -1416,8 +1426,10 @@ function sync(){
  });
 }
 function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(sync);}}
+var observedRoute=String(m.route.get()||'');
 var observer=new MutationObserver(function(records){
- for(var i=0;i<records.length;i++){var t=records[i].target;if(t===document.body||records[i].type==='childList'){schedule();break;}}
+ var next=String(m.route.get()||'');if(next!==observedRoute){observedRoute=next;schedule();return;}
+ if(records.some(function(r){return r.target===document.body||H.mutationTouches(r,'.Composer,.CategoriesPage .TagCategory-lastDiscussion,.kg-v4');}))schedule();
 });
 observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
 window.addEventListener('scroll',function(){top.hidden=window.scrollY<650||document.body.classList.contains('ChatFullPage');},{passive:true});
@@ -1513,7 +1525,7 @@ document.addEventListener('input',function(e){if(e.target&&e.target.matches&&e.t
 var observer=new MutationObserver(function(records){
  for(var i=0;i<records.length;i++){var r=records[i],el=r.target.nodeType===1?r.target:r.target.parentElement;
   if(el&&el.closest&&el.closest('.kz-v7-title-hint,.kz-v7-tag-note'))continue;
-  if(r.type==='childList'||(el&&el.matches&&el.matches('.Composer,.Modal,.SelectTagListItem'))){schedule();break;}
+  if(H.mutationTouches(r,'.Composer,.TagDiscussionModal,.SelectTagListItem')){schedule();break;}
  }
 });
 observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
