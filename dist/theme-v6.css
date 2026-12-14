@@ -537,7 +537,7 @@ html.kz-v5 .DiscussionHero-title{font-size:20px!important}
 html.kz-v5 .kz-rc2-new-topic{display:flex;justify-content:flex-end;margin:8px 8px 12px}
 html.kz-v5 .kz-rc2-new-topic .Button{min-height:42px;padding:8px 15px}
 html.kz-v5 .IndexPage:has(.kz-rc2-new-topic) .IndexPage-newDiscussion{display:none!important}
-html.kz-v5 .Composer .TextEditor-controls{gap:2px!important;padding:3px!important;max-height:26dvh;overflow-y:auto;overscroll-behavior:contain}
+html.kz-v5 .Composer .TextEditor-controls{gap:2px!important;padding:3px!important;max-height:none;overflow:visible}
 html.kz-v5 .Composer .TextEditor-controls .Button{min-height:36px!important;min-width:32px!important}
 html.kz-v5 .Composer .TextEditor-controls .Dropdown-menu{max-height:36dvh;overflow-y:auto}
 html.kz-v5 .Composer .TextEditor-editor{min-height:90px!important}
@@ -557,3 +557,18 @@ html.kz-v5 .App-drawer .Header-controls>li{border-bottom-color:#33485a!important
 html.kz-v5 .App-drawer .Header-controls>li .Button{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){#kz-rc2-bottom *{transition:none!important}}
+
+
+/* RC2 search flyout and no-rank layout. */
+@media(max-width:767px){
+html.kz-v5 #kz-rc2-bottom .kz-rc2-searchbox{position:absolute;bottom:100%;left:0;right:0;box-sizing:border-box;padding:12px;background:#18242e;border:1px solid #33485a;box-shadow:0 -8px 18px #0005}
+html.kz-v5 #kz-rc2-bottom .kz-rc2-searchlabel{display:block;color:#e2ebf2;font-size:13px;font-weight:700;margin-bottom:8px}
+html.kz-v5 #kz-rc2-bottom .kz-rc2-searchbox>div{display:flex;align-items:center;gap:6px}
+html.kz-v5 #kz-rc2-bottom .kz-rc2-searchbox input{min-width:0;flex:1 1 auto;font-size:16px}
+html.kz-v5 #kz-rc2-bottom .kz-rc2-searchbox .Button{min-height:38px}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul:not(:has(.item-kzRankGraphics))>.item-kzUserMeta{grid-row:2!important}
+html.kz-v5 .PostStream-item>.CommentPost .Post-header>ul:not(:has(.item-kzRankGraphics))>.item-meta{grid-row:3!important}
+html.kz-v5 .Composer .TextEditor-controls .TextEditor-toolbar .Button,html.kz-v5 .Composer .TextEditor-controls .ProseMirrorMenu .Button{min-width:29px!important;padding-inline:5px!important}
+html.kz-v5 .Composer .TextEditor-controls .Dropdown-menu{max-width:calc(100vw - 24px);max-height:36dvh;overflow:auto;overscroll-behavior:contain}
+html.kz-v5 .App-drawer .Header-title img,html.kz-v5 .App-drawer #home-link img{object-fit:contain;border-radius:50%}
+}
