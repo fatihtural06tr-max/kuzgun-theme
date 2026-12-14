@@ -5,24 +5,31 @@ on:
     paths: [KUZGUN_ASSETS_22.zip]
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: kuzgun-assets
   cancel-in-progress: false
 jobs:
   import:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Validate and extract approved files
         run: |
           python3 - <<'PY'
-          import json, pathlib, zipfile
+          import json, pathlib, stat, zipfile
           root = pathlib.Path('.')
           manifest = json.loads((root/'assets/manifest.json').read_text())
           expected = {'assets/'+g['path'] for g in manifest['graphics']} | {'assets/'+p for p in manifest['logos']}
+          approved = set(["assets/logos/banner.png","assets/logos/emblem.webp","assets/ranks/admin/bas-yonetici.png","assets/ranks/admin/kidemli-moderator.png","assets/ranks/admin/kurucu.png","assets/ranks/admin/moderator.png","assets/ranks/admin/super-moderator.png","assets/ranks/member/akinci.webp","assets/ranks/member/basbug.webp","assets/ranks/member/caylak.webp","assets/ranks/member/kidemli-kuzgun.webp","assets/ranks/member/nefer.webp","assets/ranks/member/serdar.webp","assets/ranks/member/yavuz.png","assets/units/akademi.gif","assets/units/basin-medya.gif","assets/units/blue-team.gif","assets/units/grafik-tasarim.gif","assets/units/istihbarat.gif","assets/units/pars-red-team.gif","assets/units/siber-mudahale.gif","assets/units/yazilim-arge.gif"])
+          if expected != approved:
+              raise SystemExit('Manifest differs from approved assets')
           zpath = root/'KUZGUN_ASSETS_22.zip'
-          if not zpath.is_file():
+          if zpath.is_symlink() or not zpath.is_file():
               raise SystemExit('Upload KUZGUN_ASSETS_22.zip to the repository root.')
           if zpath.stat().st_size > 25_000_000:
               raise SystemExit('Archive too large')
@@ -32,7 +39,13 @@ jobs:
                   raise SystemExit('Unexpected archive file list')
               if sum(i.file_size for i in entries) > 30_000_000:
                   raise SystemExit('Uncompressed assets too large')
+              validated = []
               for i in entries:
+                  mode = i.external_attr >> 16
+                  if stat.S_IFMT(mode) not in (0, stat.S_IFREG):
+                      raise SystemExit('Non-regular archive entry')
+                  if i.flag_bits & 1:
+                      raise SystemExit('Encrypted archive entry')
                   if i.file_size > 5_000_000:
                       raise SystemExit('Asset too large')
                   data = z.read(i)
@@ -40,6 +53,12 @@ jobs:
                   kind = p.suffix.lower()
                   if not ((kind=='.png' and data.startswith(b'\x89PNG\r\n\x1a\n')) or (kind=='.gif' and data[:6] in (b'GIF87a',b'GIF89a')) or (kind=='.webp' and data[:4]==b'RIFF' and data[8:12]==b'WEBP')):
                       raise SystemExit('Unexpected image format: '+str(p))
+                  if any(part.is_symlink() for part in [p, *p.parents]):
+                      raise SystemExit('Symbolic links are not permitted in asset paths')
+                  if not p.resolve().is_relative_to((root/'assets').resolve()):
+                      raise SystemExit('Asset destination outside approved directory')
+                  validated.append((p, data))
+              for p, data in validated:
                   p.parent.mkdir(parents=True,exist_ok=True)
                   p.write_bytes(data)
           manifest['status']='imported'
