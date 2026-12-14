@@ -217,7 +217,7 @@
         add('kzNewPosts', 'far fa-comments', 'Yeni Mesajlar', route('index', { sort: 'latest' }), 80);
         add('kzNewTopics', 'far fa-file-alt', 'Yeni Konular', route('index', { sort: 'newest' }), 70);
         if (app.forum.attribute('canViewUserDirectory')) add('kzMembers', 'fas fa-users', 'Üyeler', route('fof_user_directory'), 60);
-        if (app.forum.attribute('canUseChat')) add('kzChat', 'fas fa-comment-dots', 'Sohbet', route('chat.index'), 50);
+        /* The chat extension provides its own native HeaderSecondary entry. */
       });
     });
   }
@@ -605,7 +605,7 @@
     var SEL = '[data-kz-card], .CommentPost .PostUser-name a, .CommentPost .Post-side a[href*="/u/"]';
     function anchorOf(t) {
       var a = t && t.closest ? t.closest(SEL) : null;
-      if (!a || a.closest('.kz-member-card')) return null;
+      if (!a || a.closest('.kz-member-card, .UserHero, .UserDirectoryPage')) return null;
       return a;
     }
     function slugOf(a) {
@@ -631,7 +631,7 @@
       if (!a) return;
       if (!touchMode()) return;
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (card.open && card.anchor === a) { e.preventDefault(); e.stopPropagation(); closeCard(); return; }
+      if (card.open && card.anchor === a) { closeCard(); return; }
       e.preventDefault();
       e.stopPropagation();
       openCard(a, slugOf(a));
@@ -695,8 +695,9 @@
     var user = findUserBySlug(slug);
     if (!user) {
       if (!slug) return;
+      card.pendingAnchor = anchor;
       app.store.find('users', slug, { bySlug: true }, { errorHandler: function () {} }).then(function (u) {
-        if (u && document.contains(anchor)) openCard(anchor, u.slug());
+        if (u && document.contains(anchor) && card.pendingAnchor === anchor) openCard(anchor, u.slug());
       }).catch(function () {});
       return;
     }
@@ -749,6 +750,7 @@
   function closeCard() {
     clearTimeout(card.hoverT);
     clearTimeout(card.leaveT);
+    card.pendingAnchor = null;
     if (!card.open) return;
     card.open = false;
     card.anchor = null;
@@ -946,7 +948,119 @@ if(CP){
 E(CP.prototype,'headerItems',function(items){if(!H.isPhone())return;var p=this.attrs.post, v=render(p&&p.user());if(v)items.add('kzRankGraphics',v,85);});
 E(CP.prototype,'sideItems',function(items){if(H.isPhone())return;var p=this.attrs.post,v=render(p&&p.user());if(v)items.add('kzRankGraphics',v,40);});
 }
-if(UC)E(UC.prototype,'contentItems',function(items){var v=render(this.attrs.user);if(v)items.add('kzRankGraphics',v,35);});
+if(UC)E(UC.prototype,'contentItems',function(items){var v=render(this.attrs.user);if(v)items.add('kzRankGraphics',v,95);});
 }]);
 })();
 
+
+
+;
+/* KUZGUN RC2: native mobile navigation, index compose action and discussion controls. */
+(function(){
+'use strict';
+var KZ=window.KUZGUN_V5;
+if(!KZ||!KZ.add||KZ.mod_rc2)return;
+KZ.mod_rc2=true;
+KZ.add([function rc2(){
+var H=KZ.h,C=H.C,R=H.R,E=H.E;
+if(!C.Link||!C.Button||!E||!window.m)return;
+var Index=R('forum/components/IndexPage'),Sidebar=R('forum/components/IndexSidebar'),DP=R('forum/components/DiscussionPage'),Hero=R('forum/components/DiscussionHero');
+var sidebar=null;
+if(Sidebar&&Sidebar.prototype&&typeof Sidebar.prototype.items==='function'&&typeof Sidebar.prototype.newDiscussionAction==='function'){
+ E(Sidebar.prototype,'items',function(){sidebar=this;});
+}
+function canStart(){return !app.session.user||!!app.forum.attribute('canStartDiscussion');}
+function start(){
+ if(!canStart())return;
+ if(sidebar&&typeof sidebar.newDiscussionAction==='function'){
+  var p=sidebar.newDiscussionAction();if(p&&p.catch)p.catch(function(){});
+  return;
+ }
+ var nativeButton=document.querySelector('.IndexPage-newDiscussion:not(.kz-rc2-compose)');
+ if(nativeButton&&!nativeButton.disabled)nativeButton.click();
+}
+if(Index&&Sidebar&&typeof Sidebar.prototype.newDiscussionAction==='function'&&typeof Index.prototype.contentItems==='function'){
+ E(Index.prototype,'contentItems',function(items){
+  if(!items||items.has('kzNewTopic')||!canStart())return;
+  items.add('kzNewTopic',m('div.kz-rc2-new-topic',m(C.Button,{className:'Button Button--primary kz-rc2-compose',icon:'fas fa-edit',onclick:start},'Yeni konu aç')),95);
+ });
+}
+function reply(d){
+ if(!d||!C.DiscussionControls||typeof C.DiscussionControls.replyAction!=='function')return;
+ var result=C.DiscussionControls.replyAction.call(d,true,false);if(result&&result.catch)result.catch(function(){});
+}
+if(Hero&&typeof Hero.prototype.items==='function'){
+ E(Hero.prototype,'items',function(items){
+  var d=this.attrs.discussion;
+  if(!d||!C.DiscussionControls||typeof C.DiscussionControls.replyAction!=='function'||items.has('kzThreadActions'))return;
+  if(app.session.user&&(!d.canReply||!d.canReply()))return;
+  items.add('kzThreadActions',m('div.kz-rc2-thread-actions',m(C.Button,{className:'Button Button--primary',icon:'fas fa-reply',onclick:function(){reply(d);}},'Yanıt yaz')),-30);
+ });
+}
+if(document.getElementById('kz-rc2-bottom'))return;
+var root=document.createElement('nav');
+root.id='kz-rc2-bottom';root.setAttribute('aria-label','KUZGUN mobil menü');
+document.body.appendChild(root);
+var searchOpen=false,query='',lastRoute='';
+function href(n,p){return H.route(n,p);}
+function nav(label,url,ic,active){
+ return url?m(C.Link,{href:url,className:'kz-rc2-navitem'+(active?' active':''),title:label,'aria-current':active?'page':undefined,onclick:function(){searchOpen=false;}},[H.icon(ic),m('span',label)]):null;
+}
+function btn(label,ic,fn,active){return m('button.kz-rc2-navitem',{type:'button',title:label,onclick:fn,className:active?'active':''},[H.icon(ic),m('span',label)]);}
+function submit(e){
+ e.preventDefault();var q=query.trim();if(!q)return;
+ var url=href('index',{q:q});if(url){searchOpen=false;m.route.set(url);}
+}
+function showLogin(){
+ var L=R('forum/components/LogInModal');
+ if(L&&app.modal)app.modal.show(L);
+ else {var b=document.querySelector('.Header-secondary .item-logIn button, .Header-secondary .item-logIn .Button');if(b)b.click();}
+}
+function showSearch(){searchOpen=!searchOpen;}
+m.mount(root,{view:function(){
+ var current=String(m.route.get()||''),u=app.session.user;
+ if(current!==lastRoute){searchOpen=false;lastRoute=current;}
+ var home=H.homeHref(),latest=href('index',{sort:'latest'}),tags=href('tags'),alerts=href('notifications');
+ var messages=u&&(href('messages')||href('messages.index')||href('byobu'));
+ var homeActive=current==='/'||current===home;
+ return [
+ nav('Ana Sayfa',home,'fas fa-home',homeActive),
+ nav('Yeni Mesajlar',latest,'fas fa-bolt',!homeActive&&current===latest),
+ btn('Ara','fas fa-search',showSearch,searchOpen),
+ u&&alerts?nav('Bildirimler',alerts,'far fa-bell',current===alerts):nav('Kategoriler',tags,'fas fa-th-list',current===tags),
+ messages?nav('Mesajlar',messages,'far fa-envelope',current.indexOf(messages)===0):u?nav('Profil',app.route.user(u),'far fa-user',current.indexOf('/u/')===0):btn('Giriş','fas fa-sign-in-alt',showLogin,false),
+ searchOpen?m('form.kz-rc2-searchbox',{onsubmit:submit},[
+ m('label.kz-rc2-searchlabel',{for:'kz-rc2-search'},'Forumda ara'),
+ m('div',[m('input.FormControl',{id:'kz-rc2-search',type:'search',placeholder:'Konu veya mesaj ara',value:query,oninput:function(e){query=e.target.value;},oncreate:function(v){v.dom.focus();}}),m('button.Button.Button--primary',{type:'submit'},'Ara')]),
+ m('button.Button.Button--link',{type:'button',onclick:function(){searchOpen=false;}},'Kapat')
+ ]):null
+ ];
+}});
+document.body.classList.add('kz-rc2-nav-ready');
+var scheduled=false;
+function visibleOverlay(el){
+ if(!el)return false;
+ var r=el.getBoundingClientRect(),s=getComputedStyle(el);
+ return s.display!=='none'&&s.visibility!=='hidden'&&r.height>36&&r.width>0&&r.top<window.innerHeight&&r.bottom>0;
+}
+function sync(){
+ scheduled=false;
+ var body=document.body;
+ var keyboard=window.visualViewport&&window.innerHeight-window.visualViewport.height>150;
+ var isSearch=!!root.querySelector('.kz-rc2-searchbox');
+ var overlay=visibleOverlay(document.querySelector('.Composer:not(.hidden)'))||visibleOverlay(document.querySelector('.Modal:not(.hidden)'))||/drawerOpen|drawer-open|drawer--open/i.test(body.className)||(keyboard&&!isSearch);
+ body.classList.toggle('kz-rc2-overlay',!!overlay);
+}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(sync);}}
+var ob=new MutationObserver(function(records){
+ for(var i=0;i<records.length;i++){var x=records[i],t=x.target;
+  if(root.contains(t))continue;
+  if(x.type==='childList'||t===document.body||(t.matches&&t.matches('.Composer,.Modal,.App-drawer,#app'))){schedule();break;}
+ }
+});
+ob.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style']});
+window.addEventListener('resize',schedule,{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});
+schedule();
+}]);
+})();
