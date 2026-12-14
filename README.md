@@ -1,6 +1,6 @@
 # KUZGUN — Türk Siber Teşkilatı
 
-KUZGUN 5.2, Flarum 2.0.2 / FreeFlarum için klasik forum arayüzü. XenForo esintili, özgün KUZGUN kimliği.
+KUZGUN 5.3 STEEL, Flarum 2.0.2 / FreeFlarum için klasik forum arayüzü. XenForo esintili, özgün KUZGUN kimliği.
 
 ## Kurulum
 - [Kurulum](docs/INSTALL.md)
@@ -21,3 +21,6 @@ KUZGUN 5.2, Flarum 2.0.2 / FreeFlarum için klasik forum arayüzü. XenForo esin
 Bu sürüm test adayıdır. Canlı forum, eklenti sürümleri ve CDN yüklemesi henüz doğrulanmadı. Deneysel zengin metin komutları ve eksik görsel varlıkları etkinleştirilmedi. Sunucu tarafı izinleri değiştirilmez. XenForo'nun tüm sunucu özelliklerinin Flarum'da mevcut olduğu iddia edilmez.
 
 Dağıtım bağlantılarında sabit commit kullanın; eski üç özel alanın yedeğini koruyun.
+
+## 5.3 STEEL
+Daha açık çelik/lacivert renk sistemi, kompakt mobil kartlar, aktivite sekmeleri, widget bütünlüğü ve üye kartı kapatma kontrolü. Rank modülü gerçek grup/rütbe isimlerinden en yüksek yönetim ve üyelik rütbelerini seçer. İkili görsellerin yüklenmesi ve canlı test bekleniyor. 
