@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.2-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.3-dev', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -15,7 +15,8 @@
   };
 
   function warn(where, e) {
-    if (window.console && console.warn) console.warn('[KUZGUN] ' + where, e);
+    // Never log raw errors, response payloads, private content or credentials.
+    if (window.console && console.warn) console.warn('[KUZGUN] ' + String(where).replace(/[^a-zA-Z0-9 _-]/g,'').slice(0,64) + ': işlem tamamlanamadı.');
   }
   function safe(where, fn, ctx, args) {
     try {
@@ -58,10 +59,15 @@
   function hasRoute(name) {
     return !!(app.routes && app.routes[name]);
   }
+  function sameOriginURL(value, base, origin) {
+    if(typeof value!=='string'||!value.trim()||/[\u0000-\u001f\u007f\\]/.test(value))return null;
+    try{var u=new URL(value,base);return /^https?:$/.test(u.protocol)&&u.origin===origin&&!u.username&&!u.password?u:null;}catch(e){return null;}
+  }
+  function safeURL(value){return sameOriginURL(value,document.baseURI,window.location.origin);}
   function route(name, params) {
     if (!hasRoute(name)) return null;
     try {
-      return app.route(name, params || {});
+      var value=app.route(name,params||{});return safeURL(value)?value:null;
     } catch (e) {
       return null;
     }
@@ -163,6 +169,7 @@
   H.R = R;
   H.hasRoute = hasRoute;
   H.route = route;
+  H.safeURL = safeURL;
   H.homeHref = homeHref;
   H.num = num;
   H.fmt = fmt;
@@ -312,7 +319,7 @@
         return actCache[key];
       })
       .catch(function (e) {
-        actCache[key] = { at: Date.now(), ids: [], error: (e && e.status) || 'network' };
+        actCache[key] = { at: Date.now(), ids: [], error: (e && Number.isInteger(e.status) && e.status>=400 && e.status<=599) ? e.status : 'network' };
         return actCache[key];
       })
       .then(function (res) {
@@ -514,6 +521,9 @@
     return out;
   }
   function shareLink(url, title) {
+    var destination=H.safeURL(url);if(!destination)return;
+    // Share only an explicit native post URL, never current query strings, fragments or user data.
+    destination.search='';destination.hash='';url=destination.href;
     if (navigator.share) {
       navigator.share({ title: title, url: url }).catch(function () {});
       return;
@@ -544,7 +554,8 @@
       var user = post.user();
       if (user) items.add('kzUserMeta', m('div.kz-pu-inline', groupBadges(user).concat(rankBadges(user))), 90);
       var d = post.discussion();
-      var url = new URL(app.route.post(post), document.baseURI).href;
+      var destination=H.safeURL(app.route.post(post));
+      var url=destination?destination.href:null;
       items.add('kzPostNumber', m('div.kz-postref', [
         m('button.Button.Button--icon.Button--link.kz-share', {
           type: 'button', 'aria-label': 'Paylaş', title: 'Paylaş',
@@ -710,7 +721,7 @@
       }).catch(function(){
         if(token!==card.requestToken)return;
         closeCard();
-        if(explicit&&document.contains(anchor)&&anchor.href){try{var destination=new URL(anchor.href,document.baseURI);if(destination.origin===window.location.origin)window.location.assign(destination.href);}catch(e){}}
+        if(explicit&&document.contains(anchor)&&anchor.href){var destination=H.safeURL(anchor.href);if(destination)window.location.assign(destination.href);}
       });
       return;
     }
@@ -826,7 +837,7 @@ if(now!==lastRoute){panel='';lastRoute=now;}
 var n=u&&typeof u.newNotificationCount==='function'?u.newNotificationCount():0;
 var msgRoute=u&&(route('messages')||route('messages.index')||route('byobu'));
 return m('div.kz-shell',[m('nav.kz-shell-bar',{'aria-label':'KUZGUN hızlı erişim'},[
-btn('nav','Menü','fas fa-bars'),m(C.Link,{href:H.homeHref()||'/',className:'kz-shell-brand'},[m('img',{src:'https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@55c030005a1d5ef385f17dfb1675202e44793403/assets/logos/banner.png',alt:'KUZGUN',width:134,height:44}),m('span.kz-shell-brandtext','KUZGUN')]),
+btn('nav','Menü','fas fa-bars'),m(C.Link,{href:H.homeHref()||'/',className:'kz-shell-brand'},[m('img',{src:'https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@55c030005a1d5ef385f17dfb1675202e44793403/assets/logos/banner.png',alt:'KUZGUN',width:134,height:44,decoding:'async',referrerpolicy:'no-referrer'}),m('span.kz-shell-brandtext','KUZGUN')]),
 m('div.kz-shell-actions',[
 u?btn('account','Hesabınız','fas fa-user',m(C.Avatar,{user:u})):Login?m('button.kz-shell-btn.kz-shell-login',{type:'button',onclick:function(){modal(Login);}},'Giriş'):null,
 msgRoute?m(C.Link,{href:msgRoute,className:'kz-shell-btn',title:'Mesajlar','aria-label':'Mesajlar'},H.icon('far fa-envelope')):null,
@@ -949,11 +960,12 @@ function render(user){
 if(!ready||!user)return null;
 var seen=new Set(),out=[];
 function add(name){var path=map[norm(name)];if(!path||seen.has(path))return;seen.add(path);
-out.push(m('img.kz-rank-image',{key:path,'data-kz-path':path,src:new URL(path,root).href,alt:name,title:name,loading:'lazy',decoding:'async',onerror:function(e){e.currentTarget.hidden=true;}}));}
-var labels=[];
-(H.userGroups(user)||[]).forEach(function(g){if(g&&typeof g.nameSingular==='function'){labels.push(g.nameSingular());if(typeof g.id==='function'&&String(g.id())==='1')labels.push('Baş Yönetici');}});
-(H.userRanks(user)||[]).forEach(function(r){if(r&&typeof r.name==='function')labels.push(r.name());});
-var candidates=labels.map(function(n){return {name:n,path:map[norm(n)]};}).filter(function(x){return !!x.path;});
+out.push(m('img.kz-rank-image',{key:path,'data-kz-path':path,src:new URL(path,root).href,alt:name,title:name,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer',onerror:function(e){e.currentTarget.hidden=true;}}));}
+var candidates=[];
+function addCandidate(name,rankOnly){var path=map[norm(name)];if(!path||(rankOnly&&path.indexOf('ranks/member/')!==0))return;candidates.push({name:name,path:path});}
+// Administrative and unit graphics reflect assigned groups only; automatic levels cannot imitate them.
+(H.userGroups(user)||[]).forEach(function(g){if(g&&typeof g.nameSingular==='function'){addCandidate(g.nameSingular(),false);if(typeof g.id==='function'&&String(g.id())==='1')addCandidate('Baş Yönetici',false);}});
+(H.userRanks(user)||[]).forEach(function(r){if(r&&typeof r.name==='function')addCandidate(r.name(),true);});
 var priority=names.map(function(x){return x[1];});
 ['ranks/admin/','ranks/member/'].forEach(function(prefix){
 var best=candidates.filter(function(x){return x.path.indexOf(prefix)===0;}).sort(function(a,b){return priority.indexOf(b.path)-priority.indexOf(a.path);})[0];
@@ -1028,7 +1040,8 @@ function nav(label,url,ic,active){
 function btn(label,ic,fn,active){return m('button.kz-rc2-navitem',{type:'button',title:label,onclick:fn,className:active?'active':''},[H.icon(ic),m('span',label)]);}
 function submit(e){
  e.preventDefault();var q=query.trim();if(!q)return;
- var url=href('index',{q:q});if(url){searchOpen=false;m.route.set(url);}
+ if(q.length>200)q=q.slice(0,200);
+ var url=href('index',{q:q});if(url&&H.safeURL(url)){searchOpen=false;m.route.set(url);}
 }
 function showLogin(){
  var L=R('forum/components/LogInModal');
@@ -1053,7 +1066,7 @@ m.mount(root,{view:function(){
  messages?nav('Mesajlar',messages,'far fa-envelope',active==='messages'):u?nav('Profil',app.route.user(u),'far fa-user',active==='profile'):btn('Giriş','fas fa-sign-in-alt',showLogin,false),
  searchOpen?m('form.kz-rc2-searchbox',{onsubmit:submit},[
  m('label.kz-rc2-searchlabel',{for:'kz-rc2-search'},'Forumda ara'),
- m('div',[m('input.FormControl',{id:'kz-rc2-search',type:'search',placeholder:'Konu veya mesaj ara',value:query,oninput:function(e){query=e.target.value;},oncreate:function(v){v.dom.focus();}}),m('button.Button.Button--primary',{type:'submit'},'Ara')]),
+ m('div',[m('input.FormControl',{id:'kz-rc2-search',type:'search',placeholder:'Konu veya mesaj ara',maxlength:200,value:query,oninput:function(e){query=e.target.value;},oncreate:function(v){v.dom.focus();}}),m('button.Button.Button--primary',{type:'submit'},'Ara')]),
  m('button.Button.Button--link',{type:'button',onclick:function(){searchOpen=false;}},'Kapat')
  ]):null
  ];
@@ -1197,7 +1210,7 @@ function wrap(te,tag){
  if(!Basic||!(ed instanceof Basic)||typeof ed.getSelectionRange!=='function'||typeof ed.getValue!=='function'||typeof ed.insertBetween!=='function')return;
  var range=ed.getSelectionRange(),value=ed.getValue();
  if(!Array.isArray(range)||range.length!==2||!range.every(Number.isFinite)||typeof value!=='string')return;
- var start=Math.max(0,Math.min(range[0],range[1])),end=Math.min(value.length,Math.max(range[0],range[1]));
+ var start=Math.max(0,Math.min(value.length,Math.trunc(Math.min(range[0],range[1])))),end=Math.max(start,Math.min(value.length,Math.trunc(Math.max(range[0],range[1]))));
  var a='['+tag+']',b='[/'+tag+']';
  ed.insertBetween(start,end,a+value.slice(start,end)+b,false);
  if(typeof ed.setSelectionRange==='function')ed.setSelectionRange(start+a.length,end+a.length);
@@ -1209,7 +1222,7 @@ if(TE&&Basic&&C.Button&&typeof TE.prototype.toolbarItems==='function'){
   if(!(ed instanceof Basic))return;
   [['bb_hide_reply','reply','Yanıtla aç','fas fa-lock'],['bb_hide_like','like','Teşekkürle aç','fas fa-heart']].forEach(function(x){
    if(app.forum.attribute(x[0])!==true||items.has('kzV7Hide'+x[1]))return;
-   items.add('kzV7Hide'+x[1],m(C.Button,{className:'Button kz-v7-hide-tool',type:'button',icon:x[3],title:x[2],onclick:function(e){e.preventDefault();wrap(te,x[1]);}},x[2]),-35);
+   items.add('kzV7Hide'+x[1],m(C.Button,{className:'Button kz-v7-hide-tool',type:'button',icon:x[3],title:x[2],onclick:function(e){e.preventDefault();if(app.forum.attribute(x[0])===true)wrap(te,x[1]);}},x[2]),-35);
   });
  });
 }
@@ -1272,6 +1285,7 @@ if(Post&&O&&typeof Post.prototype.save==='function'&&app.store){
  function refresh(d,likedId){
   if(!enabled()||!app.session.user||!d||typeof app.viewingDiscussion!=='function'||!app.viewingDiscussion(d))return;
   var ids=[];
+  var actor=app.session.user.id();
   (app.store.all('posts')||[]).forEach(function(p){
    if(ids.length>=12||!p||!p.id||!p.discussion||!p.contentHtml)return;
    var pd=p.discussion();
@@ -1281,7 +1295,8 @@ if(Post&&O&&typeof Post.prototype.save==='function'&&app.store){
    if(likedId||typeof html==='string'&&/class=["'][^"']*\bbb-hide\b/i.test(html))ids.push(p.id());
   });
   if(!ids.length)return;
-  app.store.find('posts',ids,{}, {errorHandler:function(){}}).then(function(){m.redraw();}).catch(function(){});
+  if(!app.session.user||app.session.user.id()!==actor)return;
+  app.store.find('posts',ids,{}, {errorHandler:function(){}}).then(function(){if(app.session.user&&app.session.user.id()===actor)m.redraw();}).catch(function(){});
  }
  O(Post.prototype,'save',function(original,data){
   var args=Array.prototype.slice.call(arguments,1),isNew=typeof this.id==='function'&&!this.id();
