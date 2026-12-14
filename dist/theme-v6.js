@@ -805,7 +805,7 @@ if(now!==lastRoute){panel='';lastRoute=now;}
 var n=u&&typeof u.newNotificationCount==='function'?u.newNotificationCount():0;
 var msgRoute=u&&(route('messages')||route('messages.index')||route('byobu'));
 return m('div.kz-shell',[m('nav.kz-shell-bar',{'aria-label':'KUZGUN hızlı erişim'},[
-btn('nav','Menü','fas fa-bars'),m(C.Link,{href:H.homeHref()||'/',className:'kz-shell-brand'},[m('img',{src:'https://i.hizliresim.com/kw0sqpun.png',alt:'KUZGUN',width:134,height:44}),m('span.kz-shell-brandtext','KUZGUN')]),
+btn('nav','Menü','fas fa-bars'),m(C.Link,{href:H.homeHref()||'/',className:'kz-shell-brand'},[m('img',{src:'https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@55c030005a1d5ef385f17dfb1675202e44793403/assets/logos/banner.png',alt:'KUZGUN',width:134,height:44}),m('span.kz-shell-brandtext','KUZGUN')]),
 m('div.kz-shell-actions',[
 u?btn('account','Hesabınız','fas fa-user',m(C.Avatar,{user:u})):Login?m('button.kz-shell-btn.kz-shell-login',{type:'button',onclick:function(){modal(Login);}},'Giriş'):null,
 msgRoute?m(C.Link,{href:msgRoute,className:'kz-shell-btn',title:'Mesajlar','aria-label':'Mesajlar'},H.icon('far fa-envelope')):null,
@@ -912,7 +912,7 @@ if(!KZ||!KZ.add||KZ.mod_rank_graphics)return;
 KZ.mod_rank_graphics=true;
 var src=document.currentScript&&document.currentScript.src;
 if(!src)return;
-var root=new URL('https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@main/assets/');
+var root=new URL('https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@55c030005a1d5ef385f17dfb1675202e44793403/assets/');
 var ready=false;
 if(typeof fetch==='function')fetch(new URL('manifest.json',root),{credentials:'omit',cache:'no-store'}).then(function(r){if(!r.ok)throw Error('assets unavailable');return r.json();}).then(function(data){if(data.status==='imported'){ready=true;if(KZ.inited&&window.m)m.redraw();}}).catch(function(){});
 var names=[["Çaylak","ranks/member/caylak.webp"],["Nefer","ranks/member/nefer.webp"],["Akıncı","ranks/member/akinci.webp"],["Yavuz","ranks/member/yavuz.png"],["Kıdemli Kuzgun","ranks/member/kidemli-kuzgun.webp"],["Serdar","ranks/member/serdar.webp"],["Başbuğ","ranks/member/basbug.webp"],["Moderatör","ranks/admin/moderator.png"],["Kıdemli Moderatör","ranks/admin/kidemli-moderator.png"],["Süper Moderatör","ranks/admin/super-moderator.png"],["Baş Yönetici","ranks/admin/bas-yonetici.png"],["Kurucu","ranks/admin/kurucu.png"],["PARS RED TEAM","units/pars-red-team.gif"],["BLUE TEAM","units/blue-team.gif"],["İSTİHBARAT TİMİ","units/istihbarat.gif"],["SİBER MÜDAHALE TİMİ","units/siber-mudahale.gif"],["YAZILIM VE AR-GE BİRİMİ","units/yazilim-arge.gif"],["GRAFİK TASARIM BİRİMİ","units/grafik-tasarim.gif"],["BASIN VE MEDYA BİRİMİ","units/basin-medya.gif"],["KUZGUN AKADEMİ","units/akademi.gif"]];
