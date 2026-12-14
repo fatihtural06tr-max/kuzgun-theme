@@ -31,3 +31,6 @@ Daha açık çelik/lacivert renk sistemi, kompakt mobil kartlar, aktivite sekmel
 - [V6 custom footer](install/v6/custom-footer.html)
 - [Asset manifest](assets/manifest.json)
 - Upload the approved archive `KUZGUN_ASSETS_22.zip` at repository root to trigger validated asset import. Verify import before final release.
+
+### V6 RC1 asset integration
+All 22 approved images imported and individually verified. V6 installer now points to distribution e17ae1f5a6fb300f2d57bc33a9c4818adc74b83c and immutable asset revision 55c030005a1d5ef385f17dfb1675202e44793403. Live forum testing and group assignments are still required.
