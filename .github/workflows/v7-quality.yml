@@ -18,6 +18,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+          fetch-depth: 0
+      - name: Redacted reachable history credential audit
+        run: node scripts/audit-history.mjs
       - name: Static security and regression checks
         run: node tests/v7-security.mjs
       - name: Chromium browser fixture regressions
