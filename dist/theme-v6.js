@@ -1276,3 +1276,64 @@ if(Post&&O&&typeof Post.prototype.save==='function'&&app.store){
 }
 }]);
 })();
+
+
+;
+/* V7 extension UX: advisory title length and existing-tag suggestions.
+   No tag creation, automatic publication, permission bypass or SEO metadata injection. */
+(function(){
+'use strict';
+var KZ=window.KUZGUN_V5;if(!KZ||!KZ.add||KZ.mod_extensionUX)return;KZ.mod_extensionUX=true;
+KZ.add([function extensionUX(){
+var H=KZ.h;
+if(!document.body)return;
+var currentTitle='',scheduled=false;
+function normalize(s){return String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim();}
+function matches(title,name){
+ var a=normalize(title),b=normalize(name);
+ return b.length>=3&&(' '+a+' ').indexOf(' '+b+' ')>=0;
+}
+function titleState(value){var n=Array.from(String(value||'')).length;return {count:n,state:n<15?'short':n>120?'long':'ok'};}
+function setText(el,s){if(el.textContent!==s)el.textContent=s;}
+function syncTitle(){
+ var input=document.querySelector('.Composer.visible .ComposerBody--discussion input.DiscussionComposer-title');
+ if(!input){currentTitle='';return;}
+ currentTitle=input.value||'';
+ var host=input.closest('.item-discussionTitle');if(!host)return;
+ var hint=host.querySelector('.kz-v7-title-hint');
+ if(!hint){hint=document.createElement('div');hint.className='kz-v7-title-hint';var label=document.createElement('span');label.className='kz-v7-title-message';var count=document.createElement('span');count.className='kz-v7-title-count';hint.append(label,count);host.appendChild(hint);}
+ var state=titleState(currentTitle);
+ // Advisory values reflect the owner's confirmed 15/120 configuration. Server remains authoritative.
+ hint.dataset.state=state.state;
+ setText(hint.firstChild,state.state==='short'?'En az 15 karakter önerilir.':state.state==='long'?'120 karakteri aşmayın.':'Açıklayıcı konu başlığı');
+ setText(hint.lastChild,state.count+' / 120');
+}
+function syncSuggestions(){
+ var modal=document.querySelector('.TagDiscussionModal');
+ if(!modal||modal.getClientRects().length===0)return;
+ var list=modal.querySelector('.TagSelectionModal-list');if(!list)return;
+ var count=0;
+ list.querySelectorAll('.SelectTagListItem').forEach(function(row){
+  var name=row.querySelector('.SelectTagListItem-name');
+  // Only native, visible secondary tags currently allowed by the modal are eligible.
+  var suggested=!!(name&&currentTitle&&!row.classList.contains('pinned')&&!row.classList.contains('selected')&&matches(currentTitle,name.textContent));
+  row.classList.toggle('kz-v7-suggested-tag',suggested);
+  if(suggested)count++;
+ });
+ var note=modal.querySelector('.kz-v7-tag-note');
+ if(!note){note=document.createElement('div');note.className='kz-v7-tag-note';list.parentNode.insertBefore(note,list);}
+ setText(note,count?count+' mevcut etiket başlığınızla eşleşiyor. İsterseniz seçin.':'Konuya uygun mevcut etiketleri arayın ve seçin.');
+}
+function sync(){scheduled=false;syncTitle();syncSuggestions();}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(sync);}}
+document.addEventListener('input',function(e){if(e.target&&e.target.matches&&e.target.matches('.DiscussionComposer-title,.TagSelectionModal input'))schedule();},true);
+var observer=new MutationObserver(function(records){
+ for(var i=0;i<records.length;i++){var r=records[i],el=r.target.nodeType===1?r.target:r.target.parentElement;
+  if(el&&el.closest&&el.closest('.kz-v7-title-hint,.kz-v7-tag-note'))continue;
+  if(r.type==='childList'||(el&&el.matches&&el.matches('.Composer,.Modal,.SelectTagListItem'))){schedule();break;}
+ }
+});
+observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+schedule();
+}]);
+})();
