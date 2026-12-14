@@ -1,6 +1,6 @@
 # KUZGUN — Türk Siber Teşkilatı
 
-KUZGUN 5.3 STEEL, Flarum 2.0.2 / FreeFlarum için klasik forum arayüzü. XenForo esintili, özgün KUZGUN kimliği.
+KUZGUN V7 OBSIDIAN, Flarum 2.x / FreeFlarum için geliştirme dalı. V5.3 STEEL ve V6 kayıtları arşiv niteliğindedir. XenForo esintili, özgün KUZGUN kimliği.
 
 ## Kurulum
 - [Kurulum](docs/INSTALL.md)
@@ -14,7 +14,7 @@ KUZGUN 5.3 STEEL, Flarum 2.0.2 / FreeFlarum için klasik forum arayüzü. XenFor
 - `src/js/` — Flarum başlangıç, gezinme/aktivite, gönderi/profil
 - `src/html/` — banner, altbilgi
 - `dist/` — CDN dağıtımı ve isteğe bağlı rank grafikleri
-- `assets/manifest.json` — 22 görselin hedef isimleri; ikili dosyalar henüz yüklenmedi
+- `assets/manifest.json` — 22 orijinal görsel; V7 geliştirmesinde ayrıca optimize edilmiş dosyalar mevcut
 - `diagnostics/` — harici yükleme testi
 
 ## Durum
@@ -47,3 +47,11 @@ All 22 approved images imported and individually verified. V6 installer now poin
 - Current development inputs: `dist/theme-v6.js` and `dist/theme-v6.css`. Earlier source and distribution versions are archival; do not use them to rebuild V7.
 - `.github/workflows/v7-quality.yml` runs read-only security/regression checks and verifies an offline SRI release candidate. It never deploys.
 - Installer remains held at previous pin pending hosting security and live acceptance.
+
+## V7 RC9 — consolidated development checkpoint (release held)
+- [RC9 technical report](docs/V7-RC9-CONSOLIDATED.md)
+- [Final acceptance checklist and release blockers](docs/V7-FINAL-ACCEPTANCE.md)
+- [Seven rank and 26 medal proposal](docs/v7-progression-policy.json) — not applied to production.
+- [22 optimized static asset manifest](assets/optimized/manifest.json) — originals remain unchanged.
+- [Verified RC9 CI run](https://github.com/fatihtural06tr-max/kuzgun-theme/actions/runs/49343019693): 46 static / isolated and 114 Chromium fixture checks passed; live backend validation remains open.
+- The existing production installer is deliberately unchanged; no interim snippets. V7 development uses `dist/theme-v6.js` and `dist/theme-v6.css` despite historical filenames.
