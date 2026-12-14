@@ -1050,3 +1050,21 @@ html.kz-v5.kz-obsidian .BadgesList-categoryTitle{color:#dcebf5;border-bottom:1px
  html.kz-v5.kz-obsidian .UserBadgesPage-actions{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){html.kz-v5.kz-obsidian .BadgeCard{transition:none!important;transform:none!important}}
+
+
+/* RC6 native discussion sorting shortcuts and message navigation. */
+html.kz-v5.kz-obsidian .kz-quick-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 12px;padding:7px;background:#0c1723;border:1px solid #294357;border-radius:9px}
+html.kz-v5.kz-obsidian .kz-quick-filter{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:37px;padding:7px 10px;border:1px solid #2d465a;border-radius:7px;background:#132334;color:#b7cddb;font:inherit;font-size:12px;line-height:1.4;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+html.kz-v5.kz-obsidian .kz-quick-filter.active{color:#83ddfa;border-color:#3d98b8;background:#16394d}
+html.kz-v5.kz-obsidian .kz-quick-filter:focus-visible{outline:2px solid #64d7fb;outline-offset:2px}
+html.kz-v5.kz-obsidian .kz-shell-search{min-width:0;padding:10px}
+html.kz-v5.kz-obsidian .kz-shell-search .Search{max-width:100%;min-width:0;width:100%}
+html.kz-v5.kz-obsidian .kz-shell-search .Search-input{width:100%;max-width:100%;min-width:0}
+html.kz-v5.kz-obsidian .kz-shell-search .Search-input input{width:100%;box-sizing:border-box;max-width:100%}
+html.kz-v5.kz-obsidian .kz-shell-search .Search-results{position:static!important;width:100%!important;max-width:100%;max-height:42vh;overflow:auto;box-sizing:border-box}
+html.kz-v5.kz-obsidian .MessagesPage .MessagesPage-sidebar,html.kz-v5.kz-obsidian .MessagesPage .MessagesPage-content{min-width:0;max-width:100%}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem{background:#101e2c;border-bottom:1px solid #2b455a;color:#d7e8f4}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem.active{background:#17384d;box-shadow:inset 3px 0 #51c8f2}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem:focus-within{outline:2px solid #64d7fb;outline-offset:-2px}
+html.kz-v5.kz-obsidian .MessagesPage .DialogListItem :is(.username,.DialogListItem-title){overflow-wrap:anywhere;min-width:0}
+@media(max-width:767px){html.kz-v5.kz-obsidian .kz-quick-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:6px}html.kz-v5.kz-obsidian .kz-quick-filter{min-width:0;min-height:40px;padding:6px;font-size:11px}html.kz-v5.kz-obsidian .kz-shell-search input{font-size:16px!important}}
