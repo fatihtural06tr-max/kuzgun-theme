@@ -16,8 +16,8 @@ if(typeof ed.setSelectionRange==='function')ed.setSelectionRange(s+open.length,e
 else ed.moveCursorTo(e+open.length);
 ed.focus();
 }
-function runRich(te,name){var ed=driver(te),tt=te.tiptapEditor||(ed&&ed.editor);if(!tt||!tt.commands||typeof tt.commands[name]!=='function'||typeof tt.chain!=='function')return;
-var chain=tt.chain().focus();if(typeof chain[name]==='function')chain[name]().run();
+function runRich(te,name,arg){var ed=driver(te),tt=te.tiptapEditor||(ed&&ed.editor);if(!tt||!tt.commands||typeof tt.commands[name]!=='function'||typeof tt.chain!=='function')return;
+var chain=tt.chain().focus();if(typeof chain[name]==='function')chain[name](...(arg===undefined?[]:[arg])).run();
 }
 H.E(TE.prototype,'toolbarItems',function(items){
 var te=this,ed=driver(te);if(!ed||items.has('kzEditor6'))return;
@@ -25,14 +25,23 @@ var source=ed instanceof Basic,list=[];
 function b(label,ic,fn){return m(C.Button,{className:'Button Button--link kz-format-action',type:'button',icon:ic,onclick:function(e){e.preventDefault();H.safe('editor6',fn);}},label);}
 if(source){
 list.push(m('span.kz-format-note','BBCode • kaynak metin'));
-[['Altı çizili','fas fa-underline','[u]','[/u]'],['Sola hizala','fas fa-align-left','[left]','[/left]'],['Ortala','fas fa-align-center','[center]','[/center]'],['Sağa hizala','fas fa-align-right','[right]','[/right]'],['Üst simge','fas fa-superscript','[sup]','[/sup]'],['Alt simge','fas fa-subscript','[sub]','[/sub]']].forEach(function(x){list.push(b(x[0],x[1],function(){runSource(te,x[2],x[3]);}));});
+[['Altı çizili','fas fa-underline','[u]','[/u]'],['Ortala','fas fa-align-center','[center]','[/center]']].forEach(function(x){list.push(b(x[0],x[1],function(){runSource(te,x[2],x[3]);}));});
 palette.forEach(function(x){list.push(b('Renk: '+x[0],'fas fa-palette',function(){runSource(te,'[color='+x[1]+']','[/color]');}));});
 [12,16,20,24].forEach(function(n){list.push(b('Boyut: '+n,'fas fa-text-height',function(){runSource(te,'[size='+n+']','[/size]');}));});
-['Arial','Georgia','Verdana','Courier New'].forEach(function(n){list.push(b('Yazı tipi: '+n,'fas fa-font',function(){runSource(te,'[font='+n+']','[/font]');}));});
+
 }else{
 var tt=te.tiptapEditor||(ed&&ed.editor);
 if(!tt||!tt.commands)return;
 [['Geri al','fas fa-undo','undo'],['Yinele','fas fa-redo','redo'],['Altı çizili','fas fa-underline','toggleUnderline']].forEach(function(x){if(typeof tt.commands[x[2]]==='function')list.push(b(x[0],x[1],function(){runRich(te,x[2]);}));});
+}
+if(!source){
+var t=te.tiptapEditor||(ed&&ed.editor);
+if(t&&t.commands){
+if(typeof t.commands.setColor==='function')palette.forEach(function(x){list.push(b('Renk: '+x[0],'fas fa-palette',function(){runRich(te,'setColor',x[1]);}));});
+if(typeof t.commands.setTextAlign==='function')[['Sola','left'],['Ortala','center'],['Sağa','right']].forEach(function(x){list.push(b(x[0],'fas fa-align-'+x[1],function(){runRich(te,'setTextAlign',x[1]);}));});
+if(typeof t.commands.setFontSize==='function')[12,16,20,24].forEach(function(n){list.push(b('Boyut: '+n,'fas fa-text-height',function(){runRich(te,'setFontSize',n+'px');}));});
+if(typeof t.commands.setFontFamily==='function')['Arial','Georgia','Verdana'].forEach(function(n){list.push(b(n,'fas fa-font',function(){runRich(te,'setFontFamily',n);}));});
+}
 }
 if(!list.length)return;
 items.add('kzEditor6',m(C.Dropdown,{className:'kz-format-dropdown',buttonClassName:'Button Button--icon Button--link',menuClassName:'kz-format-menu',icon:'fas fa-palette',accessibleToggleLabel:'Gelişmiş biçimlendirme'},list),-20);
