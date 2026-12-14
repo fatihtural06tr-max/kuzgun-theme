@@ -1,19 +1,19 @@
 # KUZGUN V6 — Classic Forum RC1
 Status: release candidate, not final.
-Distribution commit: ee310fcdc1222ed783c1352e4ab3d12a4f58147f
+Distribution commit: e17ae1f5a6fb300f2d57bc33a9c4818adc74b83c
 ## Done
 - Existing V5.3 functionality consolidated into six JS and six CSS source modules.
 - Compact navigation shell, account menu, notification state, search when supported, grouped footer.
 - Link-first hit targets and scoped press feedback; no changes to permission enforcement.
 - Editor palette uses BasicEditorDriver only in source mode. Rich mode commands feature-detected; documented TiptapMenu extension when present.
 - Rank artwork from actual visible group and rank models; admin group ID 1 maps to Baş Yönetici; Kurucu only by explicit assignment.
-- Asset ZIP validated locally: 22 names match manifest, archive CRC check passed. Original graphics not yet present in GitHub.
+- Asset ZIP validated locally: 22 names match manifest, archive CRC check passed. All 22 graphics imported and fetched successfully; file signatures checked.
 ## Verified
 - Combined JavaScript syntax parses successfully; CSS brace balance checked.
 - Installer and distribution references pinned to a specific commit.
 ## Unverified / release blockers
 - Browser interaction, mobile keyboard, authenticated menus and actual editor serialization not tested on live forum.
-- Upload KUZGUN_ASSETS_22.zip to repository root; GitHub Actions imports it if Actions write permission is available. Verify assets/manifest.json status imported and all 22 paths. CDN cache may delay images.
+- Asset import complete. Asset URLs are pinned to 55c030005a1d5ef385f17dfb1675202e44793403. Live CDN requests and rendering remain untested.
 - Verify actual group/rank names and assignments in admin; no server-side modifications performed.
 - FreeFlarum extension constraints remain. No invented profile messages, push, bookmarks, private messaging, permissions, or full XenForo backend equivalence.
 ## Test gate
