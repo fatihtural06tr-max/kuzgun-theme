@@ -980,7 +980,7 @@ if(now!==lastRoute){panel='';lastRoute=now;}
 var n=u&&typeof u.newNotificationCount==='function'?u.newNotificationCount():0;
 var messageItems=H.messageLinks(u),msgRoute=messageItems.length?messageItems[0].href:null;
 return m('div.kz-shell',[m('nav.kz-shell-bar',{'aria-label':'KUZGUN hızlı erişim'},[
-btn('nav','Menü','fas fa-bars'),m(C.Link,{href:H.homeHref()||'/',className:'kz-shell-brand'},[m('img',{src:'https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@55c030005a1d5ef385f17dfb1675202e44793403/assets/logos/banner.png',alt:'KUZGUN',width:134,height:44,decoding:'async',referrerpolicy:'no-referrer'}),m('span.kz-shell-brandtext','KUZGUN')]),
+btn('nav','Menü','fas fa-bars'),m(C.Link,{href:H.homeHref()||'/',className:'kz-shell-brand'},[m('img',{src:'https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@d827fd1b59e6a508db714a530bb9ce02d5370eff/assets/optimized/logos/banner.webp',alt:'KUZGUN',width:134,height:44,decoding:'async',referrerpolicy:'no-referrer'}),m('span.kz-shell-brandtext','KUZGUN')]),
 m('div.kz-shell-actions',[
 u?btn('account','Hesabınız','fas fa-user',m(C.Avatar,{user:u})):Login?m('button.kz-shell-btn.kz-shell-login',{type:'button',onclick:function(){modal(Login);}},'Giriş'):null,
 msgRoute?m(C.Link,{href:msgRoute,className:'kz-shell-btn',title:messageItems[0].label,'aria-label':messageItems[0].label},H.icon(messageItems[0].icon)):null,
@@ -1086,9 +1086,11 @@ KZ.mod_rank_graphics=true;
 var src=document.currentScript&&document.currentScript.src;
 if(!src)return;
 var root=new URL('https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@55c030005a1d5ef385f17dfb1675202e44793403/assets/');
-var ready=false;
-if(typeof fetch==='function')fetch(new URL('manifest.json',root),{credentials:'omit',cache:'no-store'}).then(function(r){if(!r.ok)throw Error('assets unavailable');return r.json();}).then(function(data){if(data.status==='imported'){ready=true;if(KZ.inited&&window.m)m.redraw();}}).catch(function(){});
+// Both immutable asset revisions have been verified in Git; no runtime manifest request.
+var ready=true;
 var names=[["Çaylak","ranks/member/caylak.webp"],["Nefer","ranks/member/nefer.webp"],["Akıncı","ranks/member/akinci.webp"],["Yavuz","ranks/member/yavuz.png"],["Kıdemli Kuzgun","ranks/member/kidemli-kuzgun.webp"],["Serdar","ranks/member/serdar.webp"],["Başbuğ","ranks/member/basbug.webp"],["Moderatör","ranks/admin/moderator.png"],["Kıdemli Moderatör","ranks/admin/kidemli-moderator.png"],["Süper Moderatör","ranks/admin/super-moderator.png"],["Baş Yönetici","ranks/admin/bas-yonetici.png"],["Kurucu","ranks/admin/kurucu.png"],["PARS RED TEAM","units/pars-red-team.gif"],["BLUE TEAM","units/blue-team.gif"],["İSTİHBARAT TİMİ","units/istihbarat.gif"],["SİBER MÜDAHALE TİMİ","units/siber-mudahale.gif"],["YAZILIM VE AR-GE BİRİMİ","units/yazilim-arge.gif"],["GRAFİK TASARIM BİRİMİ","units/grafik-tasarim.gif"],["BASIN VE MEDYA BİRİMİ","units/basin-medya.gif"],["KUZGUN AKADEMİ","units/akademi.gif"]];
+var optimizedRoot=new URL('https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@d827fd1b59e6a508db714a530bb9ce02d5370eff/assets/optimized/');
+var optimizedSizes={"ranks/member/caylak.webp":[512,173],"ranks/member/nefer.webp":[512,173],"ranks/member/akinci.webp":[512,173],"ranks/member/yavuz.png":[512,171],"ranks/member/kidemli-kuzgun.webp":[512,188],"ranks/member/serdar.webp":[512,171],"ranks/member/basbug.webp":[512,171],"ranks/admin/moderator.png":[512,171],"ranks/admin/kidemli-moderator.png":[512,171],"ranks/admin/super-moderator.png":[512,171],"ranks/admin/bas-yonetici.png":[512,171],"ranks/admin/kurucu.png":[512,171],"units/pars-red-team.gif":[512,171],"units/blue-team.gif":[512,171],"units/istihbarat.gif":[512,171],"units/siber-mudahale.gif":[512,171],"units/yazilim-arge.gif":[512,171],"units/grafik-tasarim.gif":[512,171],"units/basin-medya.gif":[512,171],"units/akademi.gif":[512,171]};
 var map=Object.create(null);
 function norm(s){return String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('tr-TR').replace(/ı/g,'i').trim().replace(/[\s_\-]+/g,' ');}
 names.forEach(function(x){map[norm(x[0])]=x[1];});
@@ -1101,10 +1103,19 @@ function render(user,profile){
 if(!ready||!user)return null;
 var seen=new Set(),out=[];
 function add(name){var path=map[norm(name)];if(!path||seen.has(path))return;seen.add(path);
-var animated=/\\.gif$/i.test(path);
-var attrs={key:path,'data-kz-path':path,className:animated?'kz-rank-animated':'',src:new URL(path,root).href,alt:name,title:name,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer',onerror:function(e){e.currentTarget.hidden=true;}};
-if(animated){out.push(m('span.kz-rank-animation',{key:path},[m('img.kz-rank-image',attrs),m('span.kz-rank-static',name)]));}
-else out.push(m('img.kz-rank-image',attrs));}
+var animated=/\.gif$/i.test(path),original=new URL(path,root).href,poster=new URL(path.replace(/\.[^.]+$/,'.webp'),optimizedRoot).href;
+var size=optimizedSizes[path]||[];
+function attrs(src){return {'data-kz-path':path,src:src,alt:name,title:name,width:size[0],height:size[1],loading:'lazy',decoding:'async',referrerpolicy:'no-referrer'};}
+function hide(e){e.currentTarget.hidden=true;}
+if(animated){
+ out.push(m('span.kz-rank-animation',{key:path},[
+  m('picture.kz-rank-motion',[m('source',{media:'(prefers-reduced-motion: reduce)',srcset:poster}),m('img.kz-rank-image',Object.assign(attrs(original),{onerror:hide}))]),
+  m('img.kz-rank-poster',Object.assign(attrs(poster),{onerror:hide})),m('span.kz-rank-static',name)
+ ]));
+}else{
+ out.push(m('img.kz-rank-image',Object.assign(attrs(poster),{key:path,onerror:function(e){var el=e.currentTarget;if(el.getAttribute('src')!==original)el.src=original;else el.hidden=true;}})));
+}
+}
 var candidates=[];
 function addCandidate(name,rankOnly){var path=map[norm(name)];if(!path||(rankOnly&&path.indexOf('ranks/member/')!==0))return;candidates.push({name:name,path:path});}
 // Administrative and unit graphics reflect assigned groups only; automatic levels cannot imitate them.
