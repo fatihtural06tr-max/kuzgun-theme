@@ -1,0 +1,87 @@
+/* KUZGUN 6 — link-first interaction and press feedback.
+   Preserve native routes, focus and keyboard activation. No JS click interception. */
+html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content{
+  pointer-events:none!important;
+  cursor:default!important;
+  transition:none!important;
+}
+html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content:hover{
+  background:var(--kg-surface,#29343f)!important;
+}
+html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content :is(.TagCategory-name,.LastDiscussion a,.TagCategory-toggleArrow,button,[role="button"]),
+html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content :is(.TagCategory-name,.LastDiscussion a,.TagCategory-toggleArrow,button,[role="button"]) *{
+  pointer-events:auto!important;
+  cursor:pointer;
+}
+html.kz-v5 .CategoriesPage .SubCategory .TagCategory-name{
+  width:fit-content!important;
+  max-width:100%!important;
+  align-self:flex-start!important;
+  text-decoration:none!important;
+  transition:color 100ms ease!important;
+}
+html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content:focus-visible{
+  outline:0!important;
+}
+html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content:focus-visible .TagCategory-name{
+  outline:2px solid var(--kz-acc,#64c7ef);
+  outline-offset:3px;
+  border-radius:2px;
+}
+html.kz-v5 .DiscussionListItem .DiscussionListItem-main{
+  pointer-events:none!important;
+  cursor:default!important;
+}
+html.kz-v5 .DiscussionListItem .DiscussionListItem-main :is(.DiscussionListItem-title,a,button,[role="button"]),
+html.kz-v5 .DiscussionListItem .DiscussionListItem-main :is(.DiscussionListItem-title,a,button,[role="button"]) *{
+  pointer-events:auto!important;
+  cursor:pointer;
+}
+html.kz-v5 .DiscussionListItem .DiscussionListItem-title{
+  width:fit-content;
+  max-width:100%;
+  transition:color 100ms ease;
+}
+html.kz-v5 .DiscussionListItem .DiscussionListItem-main:focus-visible .DiscussionListItem-title{
+  outline:2px solid var(--kz-acc,#64c7ef);
+  outline-offset:3px;
+}
+html.kz-v5 .DiscussionListItem:hover{
+  background:var(--kz-bg1,#29343f)!important;
+}
+/* No oversized ripple, card movement or sticky mobile hover. */
+html.kz-v5 :is(#app,.App,#kz-shell-root,.kz-member-card,#kuzgun-footer-final) :is(.Button,button[role="tab"],.kz-shell-btn,.kz-shell-link,.kz-shell-logout,.TagCategory-toggleArrow){
+  -webkit-tap-highlight-color:transparent;
+  transition:background-color 110ms ease,color 110ms ease,box-shadow 110ms ease,filter 80ms ease;
+}
+html.kz-v5 :is(#app,.App,#kz-shell-root,.kz-member-card,#kuzgun-footer-final) :is(.Button,button[role="tab"],.kz-shell-btn,.kz-shell-link,.kz-shell-logout,.TagCategory-toggleArrow):not(:disabled):not([aria-disabled="true"]):active{
+  filter:brightness(1.16);
+  box-shadow:inset 0 0 0 1px #84d3f477;
+}
+html.kz-v5 :is(#app,.App,#kz-shell-root,.kz-member-card,#kuzgun-footer-final) a:not(.Button):not(.TagCategory-content):not(.DiscussionListItem-main){
+  -webkit-tap-highlight-color:rgba(100,199,239,.12);
+}
+html.kz-v5 .CategoriesPage .SubCategory .TagCategory-name:active,
+html.kz-v5 .DiscussionListItem-title:active,
+html.kz-v5 .kz-act-topic:active,
+html.kz-v5 .LastDiscussion a:active{
+  color:var(--kz-acc,#64c7ef)!important;
+  text-decoration:underline!important;
+  text-underline-offset:3px;
+}
+@media(hover:hover) and (pointer:fine){
+  html.kz-v5 .CategoriesPage .SubCategory .TagCategory-name:hover,
+  html.kz-v5 .DiscussionListItem-title:hover,
+  html.kz-v5 .kz-act-topic:hover,
+  html.kz-v5 .LastDiscussion a:hover{
+    color:var(--kz-acc,#64c7ef)!important;
+    text-decoration:underline!important;
+    text-underline-offset:3px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html.kz-v5 :is(#app,.App,#kz-shell-root,.kz-member-card,#kuzgun-footer-final) :is(a,.Button,button,.TagCategory-name,.DiscussionListItem-title){
+    transition:none!important;
+    animation:none!important;
+  }
+}
