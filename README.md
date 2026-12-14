@@ -1,1 +1,23 @@
-# kuzgun-theme
+# KUZGUN — Türk Siber Teşkilatı
+
+KUZGUN 5.2, Flarum 2.0.2 / FreeFlarum için klasik forum arayüzü. XenForo esintili, özgün KUZGUN kimliği.
+
+## Kurulum
+- [Kurulum](docs/INSTALL.md)
+- [Özel üstbilgi](install/custom-header.html)
+- [Özel altbilgi](install/custom-footer.html)
+- [Özel CSS](install/custom-css.txt)
+- [Test listesi](docs/TEST.md)
+
+## Dosyalar
+- `src/css/` — temel görünüm, yerleşim, mobil düzenlemeler
+- `src/js/` — Flarum başlangıç, gezinme/aktivite, gönderi/profil
+- `src/html/` — banner, altbilgi
+- `dist/` — CDN dağıtımı ve isteğe bağlı rank grafikleri
+- `assets/manifest.json` — 22 görselin hedef isimleri; ikili dosyalar henüz yüklenmedi
+- `diagnostics/` — harici yükleme testi
+
+## Durum
+Bu sürüm test adayıdır. Canlı forum, eklenti sürümleri ve CDN yüklemesi henüz doğrulanmadı. Deneysel zengin metin komutları ve eksik görsel varlıkları etkinleştirilmedi. Sunucu tarafı izinleri değiştirilmez. XenForo'nun tüm sunucu özelliklerinin Flarum'da mevcut olduğu iddia edilmez.
+
+Dağıtım bağlantılarında sabit commit kullanın; eski üç özel alanın yedeğini koruyun.
