@@ -1,0 +1,2 @@
+/* Optional rank display: no permission changes. */
+html.kz-v5 .kz-rank-images{display:flex;flex-direction:column;gap:3px;align-items:flex-start;max-width:100%;min-width:0;margin:4px 0}html.kz-v5 .kz-rank-image{display:block;width:150px;max-width:100%;height:auto;object-fit:contain}html.kz-v5 .kz-rank-image[hidden]{display:none!important}@media(max-width:767.98px){html.kz-v5 .kz-rank-images{flex-direction:row;flex-wrap:wrap;gap:4px}html.kz-v5 .kz-rank-image{width:122px;max-width:45vw}}
