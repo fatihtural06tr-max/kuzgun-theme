@@ -326,7 +326,7 @@ html.kz-v5 .kz-footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,
 html.kz-v5 .kz-footer-col h3{font-size:12px;margin:0 0 8px;padding-bottom:8px;color:#e6edf4;border-bottom:2px solid #526476}
 html.kz-v5 .kz-footer-col a{display:block;padding:5px 0;color:#b6c4d1!important;font-size:12px}
 @media(max-width:767.98px){
- html.kz-shell-ready .kg-v4{display:none!important}
+ /* Mobile banner remains visible; do not hide it when the custom shell mounts. */
  #kz-shell-root{z-index:1030}
  .kz-shell-bar{padding:0 5px;gap:2px;min-height:46px}
  .kz-shell-btn{min-width:32px;padding:0 6px;font-size:15px}
@@ -370,8 +370,8 @@ html.kz-v5 .kz-shell-btn:focus-visible,html.kz-v5 .kz-shell-link:focus-visible{o
 /* KUZGUN 6 — link-first interaction and press feedback.
    Preserve native routes, focus and keyboard activation. No JS click interception. */
 html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content{
-  pointer-events:none!important;
-  cursor:default!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
   transition:none!important;
 }
 html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content:hover{
@@ -390,7 +390,8 @@ html.kz-v5 .CategoriesPage .SubCategory .TagCategory-name{
   transition:color 100ms ease!important;
 }
 html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content:focus-visible{
-  outline:0!important;
+  outline:2px solid var(--kz-acc,#64c7ef)!important;
+  outline-offset:2px;
 }
 html.kz-v5 .CategoriesPage .SubCategory>.TagCategory-content:focus-visible .TagCategory-name{
   outline:2px solid var(--kz-acc,#64c7ef);
