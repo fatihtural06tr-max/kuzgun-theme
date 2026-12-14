@@ -1,0 +1,460 @@
+{
+  "status": "proposed_not_applied",
+  "notes": "Administrative actions intentionally disabled; never assign staff/unit groups by metrics. Confirm installed metric identifiers and count semantics in admin, avoid spam incentives, review and reverse abusive awards. No private-content or upload counts.",
+  "ranks": [
+    {
+      "name": "Çaylak",
+      "mode": "default_member",
+      "conditions": [],
+      "logic": "AND",
+      "assign_group_id": null
+    },
+    {
+      "name": "Nefer",
+      "mode": "reviewed_promotion",
+      "conditions": [
+        {
+          "metric": "member_days",
+          "operator": ">=",
+          "value": 7
+        },
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 10
+        },
+        {
+          "metric": "likes_received",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "logic": "AND",
+      "assign_group_id": null
+    },
+    {
+      "name": "Akıncı",
+      "mode": "reviewed_promotion",
+      "conditions": [
+        {
+          "metric": "member_days",
+          "operator": ">=",
+          "value": 30
+        },
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 50
+        },
+        {
+          "metric": "likes_received",
+          "operator": ">=",
+          "value": 5
+        },
+        {
+          "metric": "best_answers_received",
+          "operator": ">=",
+          "value": 2
+        }
+      ],
+      "logic": "AND",
+      "assign_group_id": null
+    },
+    {
+      "name": "Yavuz",
+      "mode": "reviewed_promotion",
+      "conditions": [
+        {
+          "metric": "member_days",
+          "operator": ">=",
+          "value": 60
+        },
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 120
+        },
+        {
+          "metric": "likes_received",
+          "operator": ">=",
+          "value": 15
+        },
+        {
+          "metric": "best_answers_received",
+          "operator": ">=",
+          "value": 5
+        }
+      ],
+      "logic": "AND",
+      "assign_group_id": null
+    },
+    {
+      "name": "Kıdemli Kuzgun",
+      "mode": "reviewed_promotion",
+      "conditions": [
+        {
+          "metric": "member_days",
+          "operator": ">=",
+          "value": 120
+        },
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 250
+        },
+        {
+          "metric": "likes_received",
+          "operator": ">=",
+          "value": 30
+        },
+        {
+          "metric": "best_answers_received",
+          "operator": ">=",
+          "value": 12
+        }
+      ],
+      "logic": "AND",
+      "assign_group_id": null
+    },
+    {
+      "name": "Serdar",
+      "mode": "reviewed_promotion",
+      "conditions": [
+        {
+          "metric": "member_days",
+          "operator": ">=",
+          "value": 240
+        },
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 500
+        },
+        {
+          "metric": "likes_received",
+          "operator": ">=",
+          "value": 60
+        },
+        {
+          "metric": "best_answers_received",
+          "operator": ">=",
+          "value": 25
+        }
+      ],
+      "logic": "AND",
+      "assign_group_id": null
+    },
+    {
+      "name": "Başbuğ",
+      "mode": "reviewed_promotion",
+      "conditions": [
+        {
+          "metric": "member_days",
+          "operator": ">=",
+          "value": 365
+        },
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 1000
+        },
+        {
+          "metric": "likes_received",
+          "operator": ">=",
+          "value": 120
+        },
+        {
+          "metric": "best_answers_received",
+          "operator": ">=",
+          "value": 50
+        }
+      ],
+      "logic": "AND",
+      "assign_group_id": null
+    }
+  ],
+  "medals": [
+    {
+      "name": "İlk Adım",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "İlk Konu",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "discussion_count",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Aktif Nefer",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 25
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Teknik Katkı",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 100
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Kıdemli Katılımcı",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "post_count",
+          "operator": ">=",
+          "value": 500
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Konu Üreticisi",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "discussion_count",
+          "operator": ">=",
+          "value": 10
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Bilgi Arşivcisi",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "discussion_count",
+          "operator": ">=",
+          "value": 50
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "İlk Takdir",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "likes_received",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Topluluk Takdiri",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "likes_received",
+          "operator": ">=",
+          "value": 25
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Saygın Katkı",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "likes_received",
+          "operator": ">=",
+          "value": 100
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "İlk Çözüm",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "best_answers_received",
+          "operator": ">=",
+          "value": 1
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Çözüm Ustası",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "best_answers_received",
+          "operator": ">=",
+          "value": 10
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Uzman Rehber",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "best_answers_received",
+          "operator": ">=",
+          "value": 25
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Kıdem Madalyası",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "member_days",
+          "operator": ">=",
+          "value": 30
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Sadakat Madalyası",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "member_days",
+          "operator": ">=",
+          "value": 180
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Bir Yıl Hizmet",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "member_days",
+          "operator": ">=",
+          "value": 365
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Anket Katılımcısı",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "polls_voted",
+          "operator": ">=",
+          "value": 10
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Anket Düzenleyici",
+      "mode": "automatic_after_admin_review",
+      "logic": "AND",
+      "conditions": [
+        {
+          "metric": "polls_created",
+          "operator": ">=",
+          "value": 5
+        }
+      ],
+      "assign_group_id": null
+    },
+    {
+      "name": "Doğrulanmış Teknik Araştırma",
+      "mode": "manual_staff_review",
+      "conditions": [],
+      "assign_group_id": null
+    },
+    {
+      "name": "Sorumlu Zafiyet Bildirimi",
+      "mode": "manual_staff_review",
+      "conditions": [],
+      "assign_group_id": null
+    },
+    {
+      "name": "KUZGUN Akademi Eğitmeni",
+      "mode": "manual_staff_review",
+      "conditions": [],
+      "assign_group_id": null
+    },
+    {
+      "name": "Özgün Açık Kaynak Katkısı",
+      "mode": "manual_staff_review",
+      "conditions": [],
+      "assign_group_id": null
+    },
+    {
+      "name": "Topluluk Hizmeti",
+      "mode": "manual_staff_review",
+      "conditions": [],
+      "assign_group_id": null
+    },
+    {
+      "name": "Doğrulanmış CTF Başarısı",
+      "mode": "manual_staff_review",
+      "conditions": [],
+      "assign_group_id": null
+    },
+    {
+      "name": "Olay Müdahale Tatbikatı",
+      "mode": "manual_staff_review",
+      "conditions": [],
+      "assign_group_id": null
+    },
+    {
+      "name": "Etik Araştırma Başarısı",
+      "mode": "manual_staff_review",
+      "conditions": [],
+      "assign_group_id": null
+    }
+  ]
+}
