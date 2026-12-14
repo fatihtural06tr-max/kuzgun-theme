@@ -3,7 +3,7 @@
 (function () {
   'use strict';
   if (window.KUZGUN_V5) return;
-  var KZ = (window.KUZGUN_V5 = { version: '6.0.0-rc.1', registered: false, booted: false, inited: false, feats: [], h: {} });
+  var KZ = (window.KUZGUN_V5 = { version: '7.0.0-obsidian-rc.1', registered: false, booted: false, inited: false, feats: [], h: {} });
   var H = KZ.h;
   /* Moduller ozelliklerini buraya ekler. Cekirdek zaten calistiysa hemen uygular. */
   KZ.add = function (fns) {
@@ -143,7 +143,7 @@
     C.UserCard = R('forum/components/UserCard');
     C.DiscussionControls = R('forum/utils/DiscussionControls');
 
-    document.documentElement.classList.add('kz-v5');
+    document.documentElement.classList.add('kz-v5','kz-obsidian');
 
     KZ.inited = true;
     KZ.feats.forEach(function (f) {
@@ -490,7 +490,7 @@
     }
     return groups.map(function (g) {
       var color = g.color && g.color();
-      return m('span.kz-ut.kz-ut--group', { style: color ? { '--kz-group': color } : null }, [g.icon && g.icon() ? icon(g.icon()) : null, ' ', g.nameSingular()]);
+      return m('span.kz-ut.kz-ut--group', { style: color ? { '--kz-group': color } : null, 'data-kz-group-id':String(g.id()) }, [g.icon && g.icon() ? icon(g.icon()) : null, ' ', g.nameSingular()]);
     });
   }
   function rankBadges(user) {
@@ -931,7 +931,7 @@ function render(user){
 if(!ready||!user)return null;
 var seen=new Set(),out=[];
 function add(name){var path=map[norm(name)];if(!path||seen.has(path))return;seen.add(path);
-out.push(m('img.kz-rank-image',{key:path,src:new URL(path,root).href,alt:name,title:name,loading:'lazy',decoding:'async',onerror:function(e){e.currentTarget.hidden=true;}}));}
+out.push(m('img.kz-rank-image',{key:path,'data-kz-path':path,src:new URL(path,root).href,alt:name,title:name,loading:'lazy',decoding:'async',onerror:function(e){e.currentTarget.hidden=true;}}));}
 var labels=[];
 (H.userGroups(user)||[]).forEach(function(g){if(g&&typeof g.nameSingular==='function'){labels.push(g.nameSingular());if(typeof g.id==='function'&&String(g.id())==='1')labels.push('Baş Yönetici');}});
 (H.userRanks(user)||[]).forEach(function(r){if(r&&typeof r.name==='function')labels.push(r.name());});
@@ -1018,18 +1018,20 @@ function showLogin(){
  else {var b=document.querySelector('.Header-secondary .item-logIn button, .Header-secondary .item-logIn .Button');if(b)b.click();}
 }
 function showSearch(){searchOpen=!searchOpen;}
+document.addEventListener('pointerdown',function(e){if(searchOpen&&!root.contains(e.target)){searchOpen=false;m.redraw();}},true);
+document.addEventListener('keydown',function(e){if(searchOpen&&e.key==='Escape'){searchOpen=false;m.redraw();}},true);
 m.mount(root,{view:function(){
  var current=String(m.route.get()||''),u=app.session.user;
  if(current!==lastRoute){searchOpen=false;lastRoute=current;}
  var home=H.homeHref(),latest=href('index',{sort:'latest'}),tags=href('tags'),alerts=href('notifications');
  var messages=u&&(href('messages')||href('messages.index')||href('byobu'));
- var homeActive=current==='/'||current===home;
+ var homeActive=!searchOpen&&(current===home||current==='/');
  return [
  nav('Ana Sayfa',home,'fas fa-home',homeActive),
- nav('Yeni Mesajlar',latest,'fas fa-bolt',!homeActive&&current===latest),
+ nav('Yeni Mesajlar',latest,'fas fa-bolt',!searchOpen&&!homeActive&&current===latest),
  btn('Ara','fas fa-search',showSearch,searchOpen),
- u&&alerts?nav('Bildirimler',alerts,'far fa-bell',current===alerts):nav('Kategoriler',tags,'fas fa-th-list',current===tags),
- messages?nav('Mesajlar',messages,'far fa-envelope',current.indexOf(messages)===0):u?nav('Profil',app.route.user(u),'far fa-user',current.indexOf('/u/')===0):btn('Giriş','fas fa-sign-in-alt',showLogin,false),
+ u&&alerts?nav('Bildirimler',alerts,'far fa-bell',!searchOpen&&current===alerts):nav('Kategoriler',tags,'fas fa-th-list',!searchOpen&&current===tags),
+ messages?nav('Mesajlar',messages,'far fa-envelope',!searchOpen&&current.indexOf(messages)===0):u?nav('Profil',app.route.user(u),'far fa-user',!searchOpen&&(current===app.route.user(u)||current.indexOf(app.route.user(u)+'/')===0)):btn('Giriş','fas fa-sign-in-alt',showLogin,false),
  searchOpen?m('form.kz-rc2-searchbox',{onsubmit:submit},[
  m('label.kz-rc2-searchlabel',{for:'kz-rc2-search'},'Forumda ara'),
  m('div',[m('input.FormControl',{id:'kz-rc2-search',type:'search',placeholder:'Konu veya mesaj ara',value:query,oninput:function(e){query=e.target.value;},oncreate:function(v){v.dom.focus();}}),m('button.Button.Button--primary',{type:'submit'},'Ara')]),
@@ -1068,5 +1070,209 @@ ob.observe(document.body,{subtree:true,childList:true,attributes:true,attributeF
 window.addEventListener('resize',schedule,{passive:true});
 if(window.visualViewport){window.visualViewport.addEventListener('resize',schedule,{passive:true});window.visualViewport.addEventListener('scroll',schedule,{passive:true});}
 schedule();
+}]);
+})();
+
+
+;
+/* KUZGUN V7 OBSIDIAN — route-aware footer, editor, translation and native integrations. */
+(function(){
+'use strict';
+var KZ=window.KUZGUN_V5;if(!KZ||!KZ.add||KZ.mod_obsidian)return;KZ.mod_obsidian=true;
+KZ.add([function obsidian(){
+var H=KZ.h,C=H.C,R=H.R,E=H.E;
+if(!E||!window.m)return;
+var root=document.documentElement;
+function routeKey(s){return String(s||'').split('#')[0].replace(/\/$/,'')||'/';}
+function isHome(){var current=String(m.route.get()||'');return routeKey(current)===routeKey(H.homeHref()||'/');}
+function syncHome(){document.body.classList.toggle('kz-v7-home',isHome());}
+var Cat=R('ext:fof/categories/forum/components/CategoriesPage'),Sidebar=R('forum/components/IndexSidebar');
+if(Cat&&Cat.prototype&&typeof Cat.prototype.contentItems==='function'&&C.Button){
+ E(Cat.prototype,'contentItems',function(items){
+  if(items.has('kzV7HomeCompose')|| (app.session.user&&!app.forum.attribute('canStartDiscussion')))return;
+  items.add('kzV7HomeCompose',m('div.kz-v7-home-compose',m(C.Button,{className:'Button Button--primary',icon:'fas fa-edit',onclick:function(){
+   var b=document.querySelector('.CategoriesPage .IndexPage-newDiscussion,.App-primaryControl .IndexPage-newDiscussion,.IndexPage-newDiscussion');
+   if(b&&!b.disabled){b.click();return;}
+   if(Sidebar&&Sidebar.prototype&&typeof Sidebar.prototype.newDiscussionAction==='function'){
+    var p=Sidebar.prototype.newDiscussionAction.call({});if(p&&p.catch)p.catch(function(){});
+   }
+  }},'Yeni konu aç')),210);
+ });
+}
+// The Turkish locale is patched through Flarum's translation API, not by replacing user messages.
+var tr=app.translator;
+if(tr&&typeof tr.getLocale==='function'&&/^tr(?:[-_]|$)/i.test(tr.getLocale())&&typeof tr.addTranslations==='function'){
+ var values={
+ 'ramon-chat.forum.sidebar.my_threads':'Konuşma başlıklarım',
+ 'ramon-chat.forum.sidebar.bookmarks':'Kaydedilenler',
+ 'ramon-chat.forum.sidebar.search':'Ara',
+ 'ramon-chat.forum.sidebar.flags':'Bildirilen mesajlar',
+ 'ramon-chat.forum.sidebar.channels':'Kanallar',
+ 'ramon-chat.forum.sidebar.direct_messages':'Özel mesajlar',
+ 'ramon-chat.forum.sidebar.browse_channels':'Kanallara göz at',
+ 'ramon-chat.forum.sidebar.new_channel':'Yeni kanal',
+ 'ramon-chat.forum.sidebar.new_direct':'Yeni konuşma başlat',
+ 'ramon-chat.forum.sidebar.no_direct':'Henüz özel mesajınız yok.',
+ 'ramon-chat.forum.sidebar.no_channels':'Henüz bir kanala katılmadınız.',
+ 'ramon-chat.forum.sidebar.back_to_channels':'Kanallara dön',
+ 'ramon-chat.forum.channel.no_messages':'Henüz mesaj yok. İlk mesajı sen yaz.',
+ 'ramon-chat.forum.channel.search_in_channel':'Kanalda ara',
+ 'ramon-chat.forum.channel.pinned_messages':'Sabit mesajlar',
+ 'ramon-chat.forum.channel.edit':'Kanalı düzenle',
+ 'ramon-chat.forum.channel.leave':'Kanaldan ayrıl',
+ 'ramon-chat.forum.channel.join':'Kanala katıl',
+ 'ramon-chat.forum.channel.view_info':'Kanal bilgileri',
+ 'ramon-chat.forum.channel.scroll_to_latest':'Son mesaja git',
+ 'ramon-chat.forum.composer.placeholder':'{channel} kanalına mesaj yaz',
+ 'ramon-chat.forum.composer.placeholder_thread':'Yanıt yaz',
+ 'ramon-chat.forum.composer.send':'Gönder',
+ 'ramon-chat.forum.composer.send_enter':'Gönder (Enter)',
+ 'ramon-chat.forum.composer.send_ctrl_enter':'Gönder (Ctrl+Enter)',
+ 'ramon-chat.forum.composer.attach':'Dosya ekle',
+ 'ramon-chat.forum.composer.emoji':'Emoji ekle',
+ 'ramon-chat.forum.composer.send_failed':'Mesaj gönderilemedi.',
+ 'ramon-chat.api.message_empty':'Boş mesaj gönderemezsiniz.',
+ 'ramon-chat.api.message_too_short':'Mesaj en az {min} karakter olmalıdır.',
+ 'ramon-chat.api.rate_limited':'Çok hızlı mesaj gönderiyorsunuz. Biraz bekleyin.',
+ 'ramon-chat.forum.message.reply':'Yanıtla',
+ 'ramon-chat.forum.message.like':'Beğen',
+ 'ramon-chat.forum.message.unlike':'Beğeniyi kaldır',
+ 'ramon-chat.forum.message.edit':'Düzenle',
+ 'ramon-chat.forum.message.delete':'Sil',
+ 'ramon-chat.forum.message.flag':'Bildir',
+ 'ramon-chat.forum.message.bookmark':'Kaydet',
+ 'ramon-chat.forum.message.copy_link':'Bağlantıyı kopyala',
+ 'ramon-chat.forum.error.retry':'Tekrar dene'
+ };
+ tr.addTranslations(values);
+}
+// Avoid repeated identical short-message chat errors. Keep native error semantics, dismissal and IDs.
+var A=app.alerts, lastChatAlert=null;
+function flatten(v,depth){
+ if(depth>5||v==null)return '';
+ if(typeof v==='string'||typeof v==='number')return String(v);
+ if(Array.isArray(v))return v.map(function(x){return flatten(x,depth+1);}).join(' ');
+ return v&&typeof v==='object'?flatten(v.children,depth+1):'';
+}
+if(A&&typeof A.show==='function'&&typeof A.getActiveAlerts==='function'){
+ var show=A.show;
+ A.show=function(){
+  var args=Array.prototype.slice.call(arguments),i=args.length-1;
+  var msg=flatten(args[i],0).trim().replace(/\s+/g,' ');
+  var match=/^Messages must be at least (\d+) characters long\.$/i.exec(msg);
+  var trMatch=/^Mesaj en az (\d+) karakter olmalıdır\.$/i.exec(msg);
+  if(match||trMatch){
+   var count=(match||trMatch)[1],key='chat-min-'+count;
+   if(match&&tr&&typeof tr.getLocale==='function'&&/^tr(?:[-_]|$)/i.test(tr.getLocale()))args[i]='Mesaj en az '+count+' karakter olmalıdır.';
+   if(lastChatAlert&&lastChatAlert.key===key&&A.getActiveAlerts()[lastChatAlert.id])return lastChatAlert.id;
+   var id=show.apply(this,args);lastChatAlert={key:key,id:id};return id;
+  }
+  return show.apply(this,args);
+ };
+}
+// Prefer server-side MagicBB features; do not emit unprotected tags when extension flags are absent.
+// The source editor's native driver handles selection; rich mode uses MagicBB's native Tiptap tools.
+var TE=R('common/components/TextEditor'),Basic=R('common/utils/BasicEditorDriver');
+function wrap(te,tag){
+ var ed=te.attrs&&te.attrs.composer&&te.attrs.composer.editor;
+ if(!Basic||!(ed instanceof Basic)||typeof ed.getSelectionRange!=='function'||typeof ed.getValue!=='function'||typeof ed.insertBetween!=='function')return;
+ var range=ed.getSelectionRange(),value=ed.getValue();
+ if(!Array.isArray(range)||range.length!==2||!range.every(Number.isFinite)||typeof value!=='string')return;
+ var start=Math.max(0,Math.min(range[0],range[1])),end=Math.min(value.length,Math.max(range[0],range[1]));
+ var a='['+tag+']',b='[/'+tag+']';
+ ed.insertBetween(start,end,a+value.slice(start,end)+b,false);
+ if(typeof ed.setSelectionRange==='function')ed.setSelectionRange(start+a.length,end+a.length);
+ if(typeof ed.focus==='function')ed.focus();
+}
+if(TE&&Basic&&C.Button&&typeof TE.prototype.toolbarItems==='function'){
+ E(TE.prototype,'toolbarItems',function(items){
+  var te=this,ed=te.attrs&&te.attrs.composer&&te.attrs.composer.editor;
+  if(!(ed instanceof Basic))return;
+  [['bb_hide_reply','reply','Yanıtla aç','fas fa-lock'],['bb_hide_like','like','Teşekkürle aç','fas fa-heart']].forEach(function(x){
+   if(app.forum.attribute(x[0])!==true||items.has('kzV7Hide'+x[1]))return;
+   items.add('kzV7Hide'+x[1],m(C.Button,{className:'Button kz-v7-hide-tool',type:'button',icon:x[3],title:x[2],onclick:function(e){e.preventDefault();wrap(te,x[1]);}},x[2]),-35);
+  });
+ });
+}
+// Preserve the native composer and toolbar DOM. A guarded sizing calculation corrects the native
+// height calculation when the toolbar is visually above the textarea.
+var Composer=R('forum/components/Composer');
+function resizeEditor(){
+ if(!window.matchMedia||!matchMedia('(max-width:767px)').matches)return;
+ var composer=document.querySelector('.Composer.visible:not(.minimized)');
+ if(!composer)return;
+ var te=composer.querySelector('.TextEditor');
+ if(!te)return;
+ var editor=te.querySelector('.Composer-flexible'), controls=te.querySelector('.TextEditor-controls');
+ if(!editor||!controls||!te.classList.contains('kz-v7-editor-layout'))return;
+ var cr=composer.getBoundingClientRect(),er=editor.getBoundingClientRect(),ar=controls.getBoundingClientRect();
+ if(ar.top>=er.top)return;
+ var vv=window.visualViewport,visibleBottom=vv?vv.offsetTop+vv.height:window.innerHeight;
+ var size=Math.max(72,Math.floor(Math.min(cr.bottom,visibleBottom)-er.top-14));
+ if(Math.abs(er.height-size)>3)editor.style.height=size+'px';
+}
+var canMoveToolbar=!!(Composer&&Composer.prototype&&typeof Composer.prototype.updateHeight==='function');
+if(canMoveToolbar)E(Composer.prototype,'updateHeight',function(){requestAnimationFrame(resizeEditor);});
+// Show the footer on the actual configured home route only. Other routes retain their native layout.
+var top=document.createElement('button');
+top.type='button';top.className='kz-v7-scroll-top';top.title='Yukarı dön';top.setAttribute('aria-label','Yukarı dön');top.textContent='↑';top.hidden=true;
+top.addEventListener('click',function(){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});
+document.body.appendChild(top);
+var scheduled=false;
+function sync(){
+ scheduled=false;syncHome();
+ top.hidden=window.scrollY<650||document.body.classList.contains('ChatFullPage');
+ if(canMoveToolbar){
+  document.querySelectorAll('.Composer .TextEditor').forEach(function(el){
+   if(!el.classList.contains('kz-v7-editor-layout'))el.classList.add('kz-v7-editor-layout');
+  });
+  resizeEditor();
+ }
+ // Suppress redundant empty last-discussion text only when it is the actual empty-state string.
+ document.querySelectorAll('.CategoriesPage .TagCategory-lastDiscussion').forEach(function(el){
+  var txt=(el.textContent||'').trim().toLocaleLowerCase('tr-TR');
+  var empty=/^(hiç tartışma yok|no discussions|henüz konu yok)/i.test(txt);
+  el.classList.toggle('kz-v7-empty-last',empty);
+ });
+}
+function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(sync);}}
+var observer=new MutationObserver(function(records){
+ for(var i=0;i<records.length;i++){var t=records[i].target;if(t===document.body||records[i].type==='childList'){schedule();break;}}
+});
+observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+window.addEventListener('scroll',schedule,{passive:true});
+window.addEventListener('resize',schedule,{passive:true});
+window.addEventListener('popstate',schedule,{passive:true});
+if(window.visualViewport)window.visualViewport.addEventListener('resize',schedule,{passive:true});
+schedule();
+// Refresh currently visible gated posts after a successful native like or reply.
+// No fabricated reactions, automatic replies, or client-side unlocking.
+var Post=R('common/models/Post'),O=H.O;
+if(Post&&O&&typeof Post.prototype.save==='function'&&app.store){
+ function enabled(){return app.forum.attribute('bb_hide_reply')===true||app.forum.attribute('bb_hide_like')===true;}
+ function refresh(d,likedId){
+  if(!enabled()||!app.session.user||!d||typeof app.viewingDiscussion!=='function'||!app.viewingDiscussion(d))return;
+  var ids=[];
+  (app.store.all('posts')||[]).forEach(function(p){
+   if(ids.length>=12||!p||!p.id||!p.discussion||!p.contentHtml)return;
+   var pd=p.discussion();
+   if(!pd||String(pd.id())!==String(d.id()))return;
+   if(likedId&&String(p.id())!==String(likedId))return;
+   var html=p.contentHtml();
+   if(typeof html==='string'&&/class=["'][^"']*\bbb-hide\b/i.test(html))ids.push(p.id());
+  });
+  if(!ids.length)return;
+  ids.forEach(function(id){app.store.find('posts',id,{}, {errorHandler:function(){}}).then(function(){m.redraw();}).catch(function(){});});
+ }
+ O(Post.prototype,'save',function(original,data){
+  var args=Array.prototype.slice.call(arguments,1),isNew=typeof this.id==='function'&&!this.id();
+  var like=data&&typeof data.isLiked==='boolean',d=like&&this.discussion?this.discussion():data&&data.relationships&&data.relationships.discussion;
+  var p=original.apply(this,args);
+  if(p&&typeof p.then==='function'&&enabled()&&(like||isNew&&d)){
+   p.then(function(post){var discussion=d||(post&&post.discussion&&post.discussion());refresh(discussion,like&&post&&post.id?post.id():null);}).catch(function(){});
+  }
+  return p;
+ });
+}
 }]);
 })();
