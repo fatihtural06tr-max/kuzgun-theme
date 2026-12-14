@@ -21,7 +21,7 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 10
+          "value": 15
         },
         {
           "metric": "likes_received",
@@ -44,7 +44,7 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 50
+          "value": 75
         },
         {
           "metric": "likes_received",
@@ -72,7 +72,7 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 120
+          "value": 180
         },
         {
           "metric": "likes_received",
@@ -100,7 +100,7 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 250
+          "value": 375
         },
         {
           "metric": "likes_received",
@@ -128,7 +128,7 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 500
+          "value": 750
         },
         {
           "metric": "likes_received",
@@ -156,7 +156,7 @@
         {
           "metric": "post_count",
           "operator": ">=",
-          "value": 1000
+          "value": 1500
         },
         {
           "metric": "likes_received",
