@@ -928,7 +928,7 @@ html.kz-v5.kz-obsidian .NotificationList .HeaderListItem-actions .Button{min-hei
 html.kz-v5.kz-obsidian .DiscussionHero .item-tags{max-width:100%;min-width:0}
 html.kz-v5.kz-obsidian .DiscussionHero .TagsLabel{display:inline-flex;flex-wrap:wrap;gap:4px;white-space:normal;max-width:100%}
 html.kz-v5.kz-obsidian .DiscussionHero .TagLabel{border-radius:5px;white-space:normal;overflow-wrap:anywhere}
-html.kz-v5.kz-obsidian .CommentPost .kz-rank-images:not(:has(.kz-rank-image:not([hidden]))){display:none!important}
+html.kz-v5.kz-obsidian .CommentPost .kz-rank-images:not(:has(.kz-rank-image:not([hidden]),.kz-rank-animation)){display:none!important}
 html.kz-v5.kz-obsidian :is(.kz-shell-btn,.kz-card-close,.kz-rc2-navitem,.kz-shell-link,.kz-act-tab):focus-visible{outline:2px solid #62d4fa;outline-offset:2px}
 @media(min-width:768px){
 html.kz-v5.kz-obsidian .PostStream-item>.CommentPost .Post-side .kz-pu{display:block!important}
@@ -1154,9 +1154,14 @@ html.kz-v5.kz-obsidian .kz-motion-toggle:focus-visible{outline:2px solid #64d7fb
 html.kz-v5.kz-obsidian .kz-shell-link[aria-pressed="true"]{border-color:#419db9;color:#9edff6;background:#17354a}
 html.kz-v5.kz-obsidian .kz-rank-animation{display:inline-flex;max-width:100%;min-width:0;align-items:center}
 html.kz-v5.kz-obsidian .kz-rank-static{display:none;max-width:100%;min-width:0;padding:5px 8px;border:1px solid #405e72;background:#132536;border-radius:5px;color:#cbe5f4;font-size:10px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
-html.kz-v5.kz-obsidian .kz-rank-animation:has(img[hidden]) .kz-rank-static{display:inline-flex}
-html.kz-v5.kz-obsidian.kz-motion-paused .kz-rank-animation img{display:none!important}
-html.kz-v5.kz-obsidian.kz-motion-paused .kz-rank-static{display:inline-flex}
+html.kz-v5.kz-obsidian .kz-rank-motion{display:inline-flex;max-width:100%;min-width:0}
+html.kz-v5.kz-obsidian .kz-rank-animation .kz-rank-poster{display:none;max-width:100%;width:140px;height:auto;object-fit:contain}
+html.kz-v5.kz-obsidian .kz-rank-animation:has(.kz-rank-motion img[hidden]) .kz-rank-static{display:inline-flex}
+html.kz-v5.kz-obsidian.kz-motion-paused .kz-rank-motion{display:none!important}
+html.kz-v5.kz-obsidian.kz-motion-paused .kz-rank-animation .kz-rank-poster:not([hidden]){display:block}
+html.kz-v5.kz-obsidian.kz-motion-paused .kz-rank-animation .kz-rank-static{display:none}
+html.kz-v5.kz-obsidian.kz-motion-paused .kz-rank-animation:has(.kz-rank-poster[hidden]) .kz-rank-static{display:inline-flex}
+html.kz-v5.kz-obsidian .kz-rank-image[hidden],html.kz-v5.kz-obsidian .kz-rank-poster[hidden]{display:none!important}
 html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .kg-v4::before,
 html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .kg-v4::after,
 html.kz-v5.kz-obsidian:is(.kz-motion-paused,.kz-tab-hidden) .kg-v4-emblem::after,
@@ -1174,7 +1179,6 @@ html.kz-v5.kz-obsidian .CategoriesPage .ParentCategory>.TagCategory-content>.Tag
 html.kz-v5.kz-obsidian .CategoriesPage .TagCategory-name::before{animation-iteration-count:2!important}
 @media(max-width:767px){html.kz-v5.kz-obsidian .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignStart::before,html.kz-v5.kz-obsidian .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignStart::after{animation:none!important}}
 @media(prefers-reduced-motion:reduce){
-html.kz-v5.kz-obsidian .kz-rank-animation img{display:none!important}
-html.kz-v5.kz-obsidian .kz-rank-static{display:inline-flex}
+/* picture selects the static WebP under reduced-motion without loading an animated GIF. */
 html.kz-v5.kz-obsidian .kg-v4::before,html.kz-v5.kz-obsidian .kg-v4::after,html.kz-v5.kz-obsidian .kg-v4-emblem::after{animation:none!important}
 }
