@@ -31,7 +31,7 @@ check('final release stays pinned to previous reviewed commit',()=>{for(const p 
 
 const rankData=section('var names=[["Çaylak"','KZ.add([function featRankGraphics()');
 const rankRender=section('function render(user,profile){','var CP=R(\'forum/components/CommentPost\'), UC=H.C.UserCard;');
-const vnode=(tag,...args)=>({tag,attrs:args.length>1?args[0]:{},children:args.at(-1)});
+const vnode=(tag,...args)=>{const first=args[0];const isAttrs=first&&typeof first==='object'&&!Array.isArray(first)&&!('tag' in first);return {tag,attrs:isAttrs?first:{},children:isAttrs?args[1]:first};};
 const renderRank=vm.runInNewContext(rankData+'\n'+rankRender+'\nrender',{URL,root:new URL(base),ready:true,m:vnode,H:{userGroups:u=>u.groups||[],userRanks:u=>u.ranks||[]}},{timeout:100});
 const group=(name,id='20')=>({nameSingular:()=>name,id:()=>id}),rank=name=>({name:()=>name});
 const descendants=(v)=>v==null?[]:Array.isArray(v)?v.flatMap(descendants):typeof v==='object'?[v,...descendants(v.children)]:[];
