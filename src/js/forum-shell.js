@@ -34,7 +34,7 @@ if(now!==lastRoute){panel='';lastRoute=now;}
 var n=u&&typeof u.newNotificationCount==='function'?u.newNotificationCount():0;
 var msgRoute=u&&(route('messages')||route('messages.index')||route('byobu'));
 return m('div.kz-shell',[m('nav.kz-shell-bar',{'aria-label':'KUZGUN hızlı erişim'},[
-btn('nav','Menü','fas fa-bars'),m(C.Link,{href:H.homeHref()||'/',className:'kz-shell-brand'},[m('img',{src:'https://i.hizliresim.com/kw0sqpun.png',alt:'KUZGUN',width:134,height:44}),m('span.kz-shell-brandtext','KUZGUN')]),
+btn('nav','Menü','fas fa-bars'),m(C.Link,{href:H.homeHref()||'/',className:'kz-shell-brand'},[m('img',{src:'https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@55c030005a1d5ef385f17dfb1675202e44793403/assets/logos/banner.png',alt:'KUZGUN',width:134,height:44}),m('span.kz-shell-brandtext','KUZGUN')]),
 m('div.kz-shell-actions',[
 u?btn('account','Hesabınız','fas fa-user',m(C.Avatar,{user:u})):Login?m('button.kz-shell-btn.kz-shell-login',{type:'button',onclick:function(){modal(Login);}},'Giriş'):null,
 msgRoute?m(C.Link,{href:msgRoute,className:'kz-shell-btn',title:'Mesajlar','aria-label':'Mesajlar'},H.icon('far fa-envelope')):null,
