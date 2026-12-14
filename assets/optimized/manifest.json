@@ -1,0 +1,228 @@
+{
+  "status": "derived_static_webp",
+  "sourceCommit": "022d95293b6011f48e5ed7cb09445e90eacf5624",
+  "sourceRun": 49341515309,
+  "originalsPreserved": true,
+  "items": [
+    {
+      "original": "ranks/member/caylak.webp",
+      "derived": "ranks/member/caylak.webp",
+      "bytes": 17490,
+      "originalBytes": 51252,
+      "width": 512,
+      "height": 173,
+      "gitSha": "00a666af7dbfadba8f4082f77eb6be28fe08393a",
+      "poster": false
+    },
+    {
+      "original": "ranks/member/nefer.webp",
+      "derived": "ranks/member/nefer.webp",
+      "bytes": 15880,
+      "originalBytes": 44848,
+      "width": 512,
+      "height": 173,
+      "gitSha": "3d1c270993e5f1a673a5d1ee51b93bc5314e783b",
+      "poster": false
+    },
+    {
+      "original": "ranks/member/akinci.webp",
+      "derived": "ranks/member/akinci.webp",
+      "bytes": 18870,
+      "originalBytes": 56992,
+      "width": 512,
+      "height": 173,
+      "gitSha": "06b94ee9a0a7eb8323b8c1df28e9be2abfa00c7f",
+      "poster": false
+    },
+    {
+      "original": "ranks/member/yavuz.png",
+      "derived": "ranks/member/yavuz.webp",
+      "bytes": 30580,
+      "originalBytes": 2111045,
+      "width": 512,
+      "height": 171,
+      "gitSha": "0754fd3c6f5aa9820f82a203448eef4f4e5f963c",
+      "poster": false
+    },
+    {
+      "original": "ranks/member/kidemli-kuzgun.webp",
+      "derived": "ranks/member/kidemli-kuzgun.webp",
+      "bytes": 22276,
+      "originalBytes": 65490,
+      "width": 512,
+      "height": 188,
+      "gitSha": "511ea2a1a50569ff70007fd416e21f54bd974d74",
+      "poster": false
+    },
+    {
+      "original": "ranks/member/serdar.webp",
+      "derived": "ranks/member/serdar.webp",
+      "bytes": 20244,
+      "originalBytes": 78490,
+      "width": 512,
+      "height": 171,
+      "gitSha": "a10a88dd6ef634ed0c5c9604ee8f9df9decc057d",
+      "poster": false
+    },
+    {
+      "original": "ranks/member/basbug.webp",
+      "derived": "ranks/member/basbug.webp",
+      "bytes": 26788,
+      "originalBytes": 95786,
+      "width": 512,
+      "height": 171,
+      "gitSha": "70169e84f02d8fda0759dedcaf873d478cf81779",
+      "poster": false
+    },
+    {
+      "original": "ranks/admin/moderator.png",
+      "derived": "ranks/admin/moderator.webp",
+      "bytes": 20108,
+      "originalBytes": 1713495,
+      "width": 512,
+      "height": 171,
+      "gitSha": "c45826d4e28739df0bc877906bd7873058496129",
+      "poster": false
+    },
+    {
+      "original": "ranks/admin/kidemli-moderator.png",
+      "derived": "ranks/admin/kidemli-moderator.webp",
+      "bytes": 21862,
+      "originalBytes": 1678835,
+      "width": 512,
+      "height": 171,
+      "gitSha": "3fd96a7b78a84c9785795d111ea348f667f5a1ce",
+      "poster": false
+    },
+    {
+      "original": "ranks/admin/super-moderator.png",
+      "derived": "ranks/admin/super-moderator.webp",
+      "bytes": 29560,
+      "originalBytes": 2085791,
+      "width": 512,
+      "height": 171,
+      "gitSha": "2c1a4a86c976ab287ca388fdaabe5409ebf4b8a2",
+      "poster": false
+    },
+    {
+      "original": "ranks/admin/bas-yonetici.png",
+      "derived": "ranks/admin/bas-yonetici.webp",
+      "bytes": 28540,
+      "originalBytes": 2010949,
+      "width": 512,
+      "height": 171,
+      "gitSha": "2e758efd4edfc3cb833aca6bb261c6bffbfda71a",
+      "poster": false
+    },
+    {
+      "original": "ranks/admin/kurucu.png",
+      "derived": "ranks/admin/kurucu.webp",
+      "bytes": 29488,
+      "originalBytes": 2108780,
+      "width": 512,
+      "height": 171,
+      "gitSha": "5dd015b84c028b2a01cce6669baae8595e4544f3",
+      "poster": false
+    },
+    {
+      "original": "units/pars-red-team.gif",
+      "derived": "units/pars-red-team.webp",
+      "bytes": 11006,
+      "originalBytes": 430175,
+      "width": 512,
+      "height": 171,
+      "gitSha": "7896d6e02d4042ffc609c236ae2e695494a4e412",
+      "poster": true
+    },
+    {
+      "original": "units/blue-team.gif",
+      "derived": "units/blue-team.webp",
+      "bytes": 11640,
+      "originalBytes": 453780,
+      "width": 512,
+      "height": 171,
+      "gitSha": "361ff1fb2376c82b99a8151c5ccabccc544e3194",
+      "poster": true
+    },
+    {
+      "original": "units/istihbarat.gif",
+      "derived": "units/istihbarat.webp",
+      "bytes": 14354,
+      "originalBytes": 511456,
+      "width": 512,
+      "height": 171,
+      "gitSha": "d317f063638d91db2147fef00c0a2ad05f59867f",
+      "poster": true
+    },
+    {
+      "original": "units/siber-mudahale.gif",
+      "derived": "units/siber-mudahale.webp",
+      "bytes": 15196,
+      "originalBytes": 535253,
+      "width": 512,
+      "height": 171,
+      "gitSha": "1d71042a3ca62203c82cfc6508ecfece13262ef4",
+      "poster": true
+    },
+    {
+      "original": "units/yazilim-arge.gif",
+      "derived": "units/yazilim-arge.webp",
+      "bytes": 16828,
+      "originalBytes": 553403,
+      "width": 512,
+      "height": 171,
+      "gitSha": "e6b4c48487889a68e3af1f8879cc60db77c472e3",
+      "poster": true
+    },
+    {
+      "original": "units/grafik-tasarim.gif",
+      "derived": "units/grafik-tasarim.webp",
+      "bytes": 15234,
+      "originalBytes": 542652,
+      "width": 512,
+      "height": 171,
+      "gitSha": "5e659afee934eac571610437d3182bc4cfe593f1",
+      "poster": true
+    },
+    {
+      "original": "units/basin-medya.gif",
+      "derived": "units/basin-medya.webp",
+      "bytes": 15514,
+      "originalBytes": 594097,
+      "width": 512,
+      "height": 171,
+      "gitSha": "cbcb4960d355aec4fab56245bb00c51420a1d14f",
+      "poster": true
+    },
+    {
+      "original": "units/akademi.gif",
+      "derived": "units/akademi.webp",
+      "bytes": 16372,
+      "originalBytes": 658598,
+      "width": 512,
+      "height": 171,
+      "gitSha": "576dd59677b1d03da45e791d140a445316182a08",
+      "poster": true
+    },
+    {
+      "original": "logos/banner.png",
+      "derived": "logos/banner.webp",
+      "bytes": 54480,
+      "originalBytes": 2246605,
+      "width": 640,
+      "height": 213,
+      "gitSha": "54e847ed9639bc165b208db253a53dd3b8abf0ce",
+      "poster": false
+    },
+    {
+      "original": "logos/emblem.webp",
+      "derived": "logos/emblem.webp",
+      "bytes": 18390,
+      "originalBytes": 109250,
+      "width": 256,
+      "height": 256,
+      "gitSha": "e05f1a1b97b34248a8f48cae33d95e66b5757879",
+      "poster": false
+    }
+  ]
+}
