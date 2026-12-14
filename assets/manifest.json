@@ -1,0 +1,90 @@
+{
+  "status": "awaiting binary upload",
+  "graphics": [
+    {
+      "name": "Çaylak",
+      "path": "ranks/member/caylak.webp"
+    },
+    {
+      "name": "Nefer",
+      "path": "ranks/member/nefer.webp"
+    },
+    {
+      "name": "Akıncı",
+      "path": "ranks/member/akinci.webp"
+    },
+    {
+      "name": "Yavuz",
+      "path": "ranks/member/yavuz.png"
+    },
+    {
+      "name": "Kıdemli Kuzgun",
+      "path": "ranks/member/kidemli-kuzgun.webp"
+    },
+    {
+      "name": "Serdar",
+      "path": "ranks/member/serdar.webp"
+    },
+    {
+      "name": "Başbuğ",
+      "path": "ranks/member/basbug.webp"
+    },
+    {
+      "name": "Moderatör",
+      "path": "ranks/admin/moderator.png"
+    },
+    {
+      "name": "Kıdemli Moderatör",
+      "path": "ranks/admin/kidemli-moderator.png"
+    },
+    {
+      "name": "Süper Moderatör",
+      "path": "ranks/admin/super-moderator.png"
+    },
+    {
+      "name": "Baş Yönetici",
+      "path": "ranks/admin/bas-yonetici.png"
+    },
+    {
+      "name": "Kurucu",
+      "path": "ranks/admin/kurucu.png"
+    },
+    {
+      "name": "PARS RED TEAM",
+      "path": "units/pars-red-team.gif"
+    },
+    {
+      "name": "BLUE TEAM",
+      "path": "units/blue-team.gif"
+    },
+    {
+      "name": "İSTİHBARAT TİMİ",
+      "path": "units/istihbarat.gif"
+    },
+    {
+      "name": "SİBER MÜDAHALE TİMİ",
+      "path": "units/siber-mudahale.gif"
+    },
+    {
+      "name": "YAZILIM VE AR-GE BİRİMİ",
+      "path": "units/yazilim-arge.gif"
+    },
+    {
+      "name": "GRAFİK TASARIM BİRİMİ",
+      "path": "units/grafik-tasarim.gif"
+    },
+    {
+      "name": "BASIN VE MEDYA BİRİMİ",
+      "path": "units/basin-medya.gif"
+    },
+    {
+      "name": "KUZGUN AKADEMİ",
+      "path": "units/akademi.gif"
+    }
+  ],
+  "logos": [
+    "logos/banner.png",
+    "logos/emblem.webp"
+  ],
+  "note": "Names must match actual Flarum groups or rank models; assets do not grant permissions."
+}
