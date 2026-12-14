@@ -105,3 +105,18 @@ jobs:
                       (p.suffix == '.webp' and h[:4] == b'RIFF' and h[8:12] == b'WEBP'))
           print('22 approved graphics present; signatures checked. Not full image decoding.')
           PY
+
+      - name: Export verified V7 installation fields
+        run: |
+          sha="$(git rev-parse HEAD)"
+          node scripts/verify-release.mjs "$sha"
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          const sha=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
+          const dir='release-candidate-'+sha.slice(0,12)+'/';
+          for(const name of ['custom-header.html','custom-footer.html','custom-css.txt','candidate-manifest.json']){
+            const content=readFileSync(dir+name,'utf8');
+            console.log('KZ_FINAL_FIELD '+JSON.stringify({name,content}));
+          }
+          JS
