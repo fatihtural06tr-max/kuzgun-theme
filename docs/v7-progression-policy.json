@@ -412,49 +412,57 @@
       "name": "Doğrulanmış Teknik Araştırma",
       "mode": "manual_staff_review",
       "conditions": [],
-      "assign_group_id": null
+      "assign_group_id": null,
+      "logic": "AND"
     },
     {
       "name": "Sorumlu Zafiyet Bildirimi",
       "mode": "manual_staff_review",
       "conditions": [],
-      "assign_group_id": null
+      "assign_group_id": null,
+      "logic": "AND"
     },
     {
       "name": "KUZGUN Akademi Eğitmeni",
       "mode": "manual_staff_review",
       "conditions": [],
-      "assign_group_id": null
+      "assign_group_id": null,
+      "logic": "AND"
     },
     {
       "name": "Özgün Açık Kaynak Katkısı",
       "mode": "manual_staff_review",
       "conditions": [],
-      "assign_group_id": null
+      "assign_group_id": null,
+      "logic": "AND"
     },
     {
       "name": "Topluluk Hizmeti",
       "mode": "manual_staff_review",
       "conditions": [],
-      "assign_group_id": null
+      "assign_group_id": null,
+      "logic": "AND"
     },
     {
       "name": "Doğrulanmış CTF Başarısı",
       "mode": "manual_staff_review",
       "conditions": [],
-      "assign_group_id": null
+      "assign_group_id": null,
+      "logic": "AND"
     },
     {
       "name": "Olay Müdahale Tatbikatı",
       "mode": "manual_staff_review",
       "conditions": [],
-      "assign_group_id": null
+      "assign_group_id": null,
+      "logic": "AND"
     },
     {
       "name": "Etik Araştırma Başarısı",
       "mode": "manual_staff_review",
       "conditions": [],
-      "assign_group_id": null
+      "assign_group_id": null,
+      "logic": "AND"
     }
   ]
 }
