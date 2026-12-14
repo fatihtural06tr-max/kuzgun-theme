@@ -21,8 +21,16 @@ if(!user)return null;
 var seen=new Set(),out=[];
 function add(name){var path=map[norm(name)];if(!path||seen.has(path))return;seen.add(path);
 out.push(m('img.kz-rank-image',{key:path,src:new URL(path,root).href,alt:name,title:name,loading:'lazy',decoding:'async',onerror:function(e){e.currentTarget.hidden=true;}}));}
-(H.userGroups(user)||[]).forEach(function(g){if(g&&g.nameSingular)add(g.nameSingular());});
-(H.userRanks(user)||[]).forEach(function(r){if(r&&r.name)add(r.name());});
+var labels=[];
+(H.userGroups(user)||[]).forEach(function(g){if(g&&typeof g.nameSingular==='function')labels.push(g.nameSingular());});
+(H.userRanks(user)||[]).forEach(function(r){if(r&&typeof r.name==='function')labels.push(r.name());});
+var candidates=labels.map(function(n){return {name:n,path:map[norm(n)]};}).filter(function(x){return !!x.path;});
+var priority=names.map(function(x){return x[1];});
+['ranks/admin/','ranks/member/'].forEach(function(prefix){
+var best=candidates.filter(function(x){return x.path.indexOf(prefix)===0;}).sort(function(a,b){return priority.indexOf(b.path)-priority.indexOf(a.path);})[0];
+if(best)add(best.name);
+});
+candidates.filter(function(x){return x.path.indexOf('units/')===0;}).forEach(function(x){add(x.name);});
 return out.length?m('div.kz-rank-images',out):null;
 }
 var CP=R('forum/components/CommentPost'), UC=H.C.UserCard;
