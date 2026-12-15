@@ -71,3 +71,10 @@
   #app .Composer .ComposerBody-header .item-discussionTitle {padding-block:6px}
   #app .Composer .ComposerBody-header .DiscussionComposer-title {min-height:36px}
 }
+/* The native row uses the tag colour inline. Retain it on the icon and lighten the text. */
+#modal .TagSelectionModal-list .SelectTagListItem {min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#modal .TagSelectionModal-list .SelectTagListItem-name {color:var(--k-text)}
+#modal .TagSelectionModal-list .SelectTagListItem-description {color:var(--k-muted)}
+#modal .TagSelectionModal-list .SelectTagListItem.active {background:var(--k-band)}
+#modal .TagSelectionModal-list .SelectTagListItem.active .SelectTagListItem-name {color:var(--k-link)}
+#modal .TagSelectionModal-form .TagsInput input.FormControl {min-height:32px}
