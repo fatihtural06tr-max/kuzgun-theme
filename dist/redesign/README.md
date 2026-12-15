@@ -1,0 +1,2 @@
+# KUZGUN redesign
+Separate fixed-revision CSS + JS installer. Based on the verified unified-steel commit, with screenshot-led layout revisions. Not a byte-for-byte copy of the prior local ZIP. Native widgets and controls are preserved; the empty pinned widget is conditionally omitted and the extra activity panel and oversized recent-viewers panel are removed. FreeFlarum attribution is retained. Live Flarum/browser acceptance pending.
