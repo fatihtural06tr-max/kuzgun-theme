@@ -8,12 +8,16 @@ const tabs = [
 ];
 function rows(doc, index) {
   if (!Array.isArray(doc?.data)) throw Error('format');
-  const related = new Map((doc.included || []).map(r=>[r.type+'/'+r.id,r.attributes]));
+  const related = new Map((Array.isArray(doc.included)?doc.included:[]).filter(r=>r && typeof r.type==='string' && typeof r.id==='string').map(r=>[r.type+'/'+r.id,r.attributes]));
+  const seen=new Set();
   const list = [];
   for (const record of doc.data.slice(0,20)) {
+    if(!record || typeof record!=='object')continue;
     const {attributes:a,id,type,relationships:rel} = record;
     if (type !== 'discussions' || typeof id!=='string' || !/^[1-9]\d{0,14}$/.test(id) || typeof a?.title !== 'string' ||
         a.isPrivate || a.isHidden || a.isApproved === false || a.hiddenAt || a.deletedAt) continue;
+    if(seen.has(id))continue;
+    seen.add(id);
     const count = a.commentCount;
     if (index===3 && count!==1) continue;
     const author = rel?.[index===1?'user':'lastPostedUser']?.data;
@@ -22,7 +26,7 @@ function rows(doc, index) {
     const meta = [related.get('tags/'+tag?.id)?.name,related.get('users/'+author?.id)?.displayName,
       Number.isFinite(+date) ? date.toLocaleDateString('tr-TR',{day:'numeric',month:'short'}) : null,
       Number.isSafeInteger(count) && count>=1 ? (count-1)+'\u00a0yanıt' : null];
-    list.push({id:String(id),title:a.title,meta:meta.filter(v=>typeof v==='string').join(' · ')});
+    list.push({id:String(id),title:a.title.slice(0,500),meta:meta.filter(v=>typeof v==='string').join(' · ')});
     if (list.length===5) break;
   }
   return list;
@@ -30,9 +34,9 @@ function rows(doc, index) {
 let nextRequest=0;
 function activity() {
   let controller, wake, alive=true, index=0, status='', list=[], waiting=false;
-  const user=app.session.user, session=app.session;
+  const actor=actorKey();
   function current() {
-    return alive && session===app.session && user===app.session.user && home();
+    return alive && actor===actorKey() && home();
   }
   function stop() {
     clearTimeout(wake);
@@ -47,7 +51,7 @@ function activity() {
     if (!current()) return;
     if (Date.now()<nextRequest) {
       status='Yenileme için lütfen bekleyin.';
-      wake=setTimeout(()=>{if(current()) load(i)},Math.min(2147483647,nextRequest-Date.now()+10));
+      wake=setTimeout(()=>{if(current()) load(i)},Math.min(300000,nextRequest-Date.now()+10));
       m.redraw();
       return;
     }
@@ -65,7 +69,7 @@ function activity() {
       if (response.status===429) {
         const retry=response.headers.get('Retry-After');
         const delay=retry && /^\d+$/.test(retry) ? Number(retry)*1000 : Date.parse(retry)-Date.now();
-        nextRequest=Date.now()+Math.max(30000,delay||0);
+        nextRequest=Date.now()+Math.min(3600000,Math.max(30000,Number.isFinite(delay)?delay:0));
       }
       if (!response.ok) throw Error('list');
       const doc=await response.json();
@@ -80,9 +84,10 @@ function activity() {
     }
   }
   function leave(){stop();status='Listeyi yenileyebilirsiniz.';m.redraw()}
+  function restore(e){if(e.persisted && current())load(index)}
   return {
-    oncreate(){window.addEventListener('pagehide',leave);window.addEventListener('offline',leave);load(0)},
-    onremove(){alive=false;stop();window.removeEventListener('pagehide',leave);window.removeEventListener('offline',leave)},
+    oncreate(){window.addEventListener('pagehide',leave);window.addEventListener('offline',leave);window.addEventListener('pageshow',restore);load(0)},
+    onremove(){alive=false;stop();window.removeEventListener('pagehide',leave);window.removeEventListener('offline',leave);window.removeEventListener('pageshow',restore)},
     view(){
       if (!current()) return null;
       return m('section.kz-feed',{'aria-label':'Son Aktiviteler'},[
@@ -132,20 +137,19 @@ function translate() {
 }
 function insignia(user,stats) {
   if (!user) return null;
-  const parts=[],seen=new Set();
-  let member=false,units=0;
+  const parts=[],seen=new Set(),eligible=[];
   for(const group of user.groups?.()||[]) {
-    const name=group.nameSingular?.()?.normalize('NFC').toLocaleUpperCase('tr-TR');
+    const raw=group?.nameSingular?.();
+    if(typeof raw!=='string')continue;
+    const name=raw.normalize('NFC').trim().toLocaleUpperCase('tr-TR');
     const asset=art.find(a=>a[0]===name);
     if(!asset || seen.has(name)) continue;
-    const [,original,poster,w,h]=asset;
-    // Only the deployment's confirmed group ID/name pairs can represent staff or units.
-    if(original.startsWith('ranks/member/')) {
-      if(member) continue;
-      member=true;
-    } else if(privileged.get(String(group.id()))!==name) continue;
-    if(original.startsWith('units/') && ++units>2) continue;
-    seen.add(name);
+    if(!asset[1].startsWith('ranks/member/') && privileged.get(String(group.id?.()))!==name) continue;
+    seen.add(name);eligible.push(asset);
+  }
+  const highest=prefix=>eligible.filter(a=>a[1].startsWith(prefix)).sort((a,b)=>art.indexOf(b)-art.indexOf(a))[0];
+  const chosen=[highest('ranks/admin/'),highest('ranks/member/'),...eligible.filter(a=>a[1].startsWith('units/')).sort((a,b)=>art.indexOf(a)-art.indexOf(b)).slice(0,2)].filter(Boolean);
+  for(const [name,original,poster,w,h] of chosen) {
     const image='https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@';
     const still=image+'d827fd1b59e6a508db714a530bb9ce02d5370eff/assets/optimized/'+poster;
     const moving=original.endsWith('.gif')&&!paused;
@@ -153,7 +157,7 @@ function insignia(user,stats) {
       moving && m('source',{media:'(prefers-reduced-motion: reduce)',srcset:still}),
       m('img',{src:moving?image+'55c030005a1d5ef385f17dfb1675202e44793403/assets/'+original:still,
         width:w,height:h,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer',alt:name,
-        onerror:e=>{e.redraw=false;const img=e.currentTarget;img.hidden=true;img.nextElementSibling.hidden=false}}),
+        onerror:e=>{e.redraw=false;const img=e.currentTarget;img.hidden=true;if(img.nextElementSibling)img.nextElementSibling.hidden=false}}),
       m('span',{hidden:true},name)
     ]));
   }
@@ -213,6 +217,11 @@ function integrations() {
     const badge=insignia(user,true);
     if(badge && app.current?.matches?.('flarum/forum/components/DiscussionPage')) items.add('kzMember',badge,-10);
   });
+  hook('core','forum/components/CommentPost','oninit',function(){this.subtree?.check?.(()=>paused)});
+  hook('core','forum/components/CommentPost','sideItems',function(items){
+    const badge=insignia(this.attrs.post.user(),true);
+    if(badge)items.add('kzSideMember',badge,-10);
+  });
   hook('core','forum/components/UserCard','infoItems',function(items){
     const badge=insignia(this.attrs.user,false);
     if(badge) items.add('kzMember',badge,110);
@@ -237,7 +246,7 @@ function identity(value){
   if(!actors.has(value)) actors.set(value,++generation);
   return actors.get(value);
 }
-function actorKey(){return identity(app.session)+'-'+identity(app.session.user)}
+function actorKey(){const u=app.session.user;return identity(app.session)+'-'+identity(u)+'-'+(typeof u?.id==='function'?String(u.id()):'')}
 function warn(){console.warn('KUZGUN ek görünüm yüklenemedi.')}
 function home(){
   return app.routes.categories?.path==='/' && location.pathname==='/' && !location.search;
@@ -245,9 +254,9 @@ function home(){
 function active(url){return location.pathname+location.search===url?'page':undefined}
 function icon(name){return m('i.icon.fas.fa-'+name,{'aria-hidden':'true'})}
 function profile(user) {
-  const href=app.route.user(user);
+  let href,slug;
+  try {href=app.route.user(user);if(typeof href!=='string') return;slug=decodeURIComponent(href.slice(3));} catch {return}
   if (!/^\/u\/[^/?#\\]+$/.test(href)) return;
-  const slug=decodeURIComponent(href.slice(3));
   if(!slug || slug.length>200 || /[\x00-\x1f\x7f%/\\?#]/.test(slug) || /^\.{1,2}$/.test(slug)) return;
   return href;
 }
@@ -273,24 +282,26 @@ function start(){
   const host=document.querySelector('body > #kz-mobile');
   const end=document.querySelector('body > #kz-end');
   const brand=document.querySelector('body > #kz-brand');
-  if(!host || host.childNodes.length || !end || !brand || host.dataset.ready || !document.querySelector('#app.App')) return;
+  if(!host || !end || !brand || host.dataset.ready || host.children.length) return;
   app=window.app;m=window.m;
-  if(!app?.forum || !app.session || !app.routes || !window.flarum?.reg || !m?.mount || !m.route?.get()){
+  if(!document.querySelector('#app.App') || !app?.forum || !app.session || !app.routes || !window.flarum?.reg || !m?.mount || !m.route?.get()){
     if(++attempt<=40) setTimeout(start,125);
     return;
   }
-  host.dataset.ready='1';
-  Link=flarum.reg.get('core','common/components/Link');
-  extend=flarum.reg.get('core','common/extend')?.extend;
-  if(!Link || !extend || !getComputedStyle(document.body).getPropertyValue('--k-ink')) return;
+  try {Link=flarum.reg.get('core','common/components/Link');extend=flarum.reg.get('core','common/extend')?.extend} catch {if(++attempt<=40)setTimeout(start,125);return}
+  if(!getComputedStyle(document.body).getPropertyValue('--k-ink')) return;
+  if(!Link || typeof extend!=='function'){if(++attempt<=40)setTimeout(start,125);return}
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const button=brand.querySelector('button');
+  if(!button)return;
+  host.dataset.ready='1';
   let manual=!!navigator.connection?.saveData;
   function update(){
     paused=motion.matches || manual || document.hidden;
     brand.classList.toggle('kz-running',!motion.matches);
     brand.classList.toggle('kz-paused',paused);
     button.hidden=motion.matches;
+    button.setAttribute('aria-pressed',String(manual));
     button.className=manual?'fas fa-play':'fas fa-pause';
     button.setAttribute('aria-label',manual?'Hareketi sürdür':'Hareketi duraklat');
     m.redraw();
@@ -313,7 +324,7 @@ function start(){
       button.removeEventListener('click',toggle);
       document.removeEventListener('visibilitychange',update);
       motion.removeEventListener('change',update);
-      end.hidden=true;
+      end.hidden=false;
     }
   });
 }

@@ -34,20 +34,19 @@ function translate() {
 }
 function insignia(user,stats) {
   if (!user) return null;
-  const parts=[],seen=new Set();
-  let member=false,units=0;
+  const parts=[],seen=new Set(),eligible=[];
   for(const group of user.groups?.()||[]) {
-    const name=group.nameSingular?.()?.normalize('NFC').toLocaleUpperCase('tr-TR');
+    const raw=group?.nameSingular?.();
+    if(typeof raw!=='string')continue;
+    const name=raw.normalize('NFC').trim().toLocaleUpperCase('tr-TR');
     const asset=art.find(a=>a[0]===name);
     if(!asset || seen.has(name)) continue;
-    const [,original,poster,w,h]=asset;
-    // Only the deployment's confirmed group ID/name pairs can represent staff or units.
-    if(original.startsWith('ranks/member/')) {
-      if(member) continue;
-      member=true;
-    } else if(privileged.get(String(group.id()))!==name) continue;
-    if(original.startsWith('units/') && ++units>2) continue;
-    seen.add(name);
+    if(!asset[1].startsWith('ranks/member/') && privileged.get(String(group.id?.()))!==name) continue;
+    seen.add(name);eligible.push(asset);
+  }
+  const highest=prefix=>eligible.filter(a=>a[1].startsWith(prefix)).sort((a,b)=>art.indexOf(b)-art.indexOf(a))[0];
+  const chosen=[highest('ranks/admin/'),highest('ranks/member/'),...eligible.filter(a=>a[1].startsWith('units/')).sort((a,b)=>art.indexOf(a)-art.indexOf(b)).slice(0,2)].filter(Boolean);
+  for(const [name,original,poster,w,h] of chosen) {
     const image='https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@';
     const still=image+'d827fd1b59e6a508db714a530bb9ce02d5370eff/assets/optimized/'+poster;
     const moving=original.endsWith('.gif')&&!paused;
@@ -55,7 +54,7 @@ function insignia(user,stats) {
       moving && m('source',{media:'(prefers-reduced-motion: reduce)',srcset:still}),
       m('img',{src:moving?image+'55c030005a1d5ef385f17dfb1675202e44793403/assets/'+original:still,
         width:w,height:h,loading:'lazy',decoding:'async',referrerpolicy:'no-referrer',alt:name,
-        onerror:e=>{e.redraw=false;const img=e.currentTarget;img.hidden=true;img.nextElementSibling.hidden=false}}),
+        onerror:e=>{e.redraw=false;const img=e.currentTarget;img.hidden=true;if(img.nextElementSibling)img.nextElementSibling.hidden=false}}),
       m('span',{hidden:true},name)
     ]));
   }
@@ -114,6 +113,11 @@ function integrations() {
   hook('core','forum/components/PostUser','userViewItems',function(items,user){
     const badge=insignia(user,true);
     if(badge && app.current?.matches?.('flarum/forum/components/DiscussionPage')) items.add('kzMember',badge,-10);
+  });
+  hook('core','forum/components/CommentPost','oninit',function(){this.subtree?.check?.(()=>paused)});
+  hook('core','forum/components/CommentPost','sideItems',function(items){
+    const badge=insignia(this.attrs.post.user(),true);
+    if(badge)items.add('kzSideMember',badge,-10);
   });
   hook('core','forum/components/UserCard','infoItems',function(items){
     const badge=insignia(this.attrs.user,false);

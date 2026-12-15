@@ -6,7 +6,7 @@ function identity(value){
   if(!actors.has(value)) actors.set(value,++generation);
   return actors.get(value);
 }
-function actorKey(){return identity(app.session)+'-'+identity(app.session.user)}
+function actorKey(){const u=app.session.user;return identity(app.session)+'-'+identity(u)+'-'+(typeof u?.id==='function'?String(u.id()):'')}
 function warn(){console.warn('KUZGUN ek görünüm yüklenemedi.')}
 function home(){
   return app.routes.categories?.path==='/' && location.pathname==='/' && !location.search;
@@ -14,9 +14,9 @@ function home(){
 function active(url){return location.pathname+location.search===url?'page':undefined}
 function icon(name){return m('i.icon.fas.fa-'+name,{'aria-hidden':'true'})}
 function profile(user) {
-  const href=app.route.user(user);
+  let href,slug;
+  try {href=app.route.user(user);if(typeof href!=='string') return;slug=decodeURIComponent(href.slice(3));} catch {return}
   if (!/^\/u\/[^/?#\\]+$/.test(href)) return;
-  const slug=decodeURIComponent(href.slice(3));
   if(!slug || slug.length>200 || /[\x00-\x1f\x7f%/\\?#]/.test(slug) || /^\.{1,2}$/.test(slug)) return;
   return href;
 }
@@ -42,24 +42,26 @@ function start(){
   const host=document.querySelector('body > #kz-mobile');
   const end=document.querySelector('body > #kz-end');
   const brand=document.querySelector('body > #kz-brand');
-  if(!host || host.childNodes.length || !end || !brand || host.dataset.ready || !document.querySelector('#app.App')) return;
+  if(!host || !end || !brand || host.dataset.ready || host.children.length) return;
   app=window.app;m=window.m;
-  if(!app?.forum || !app.session || !app.routes || !window.flarum?.reg || !m?.mount || !m.route?.get()){
+  if(!document.querySelector('#app.App') || !app?.forum || !app.session || !app.routes || !window.flarum?.reg || !m?.mount || !m.route?.get()){
     if(++attempt<=40) setTimeout(start,125);
     return;
   }
-  host.dataset.ready='1';
-  Link=flarum.reg.get('core','common/components/Link');
-  extend=flarum.reg.get('core','common/extend')?.extend;
-  if(!Link || !extend || !getComputedStyle(document.body).getPropertyValue('--k-ink')) return;
+  try {Link=flarum.reg.get('core','common/components/Link');extend=flarum.reg.get('core','common/extend')?.extend} catch {if(++attempt<=40)setTimeout(start,125);return}
+  if(!getComputedStyle(document.body).getPropertyValue('--k-ink')) return;
+  if(!Link || typeof extend!=='function'){if(++attempt<=40)setTimeout(start,125);return}
   const motion=matchMedia('(prefers-reduced-motion: reduce)');
   const button=brand.querySelector('button');
+  if(!button)return;
+  host.dataset.ready='1';
   let manual=!!navigator.connection?.saveData;
   function update(){
     paused=motion.matches || manual || document.hidden;
     brand.classList.toggle('kz-running',!motion.matches);
     brand.classList.toggle('kz-paused',paused);
     button.hidden=motion.matches;
+    button.setAttribute('aria-pressed',String(manual));
     button.className=manual?'fas fa-play':'fas fa-pause';
     button.setAttribute('aria-label',manual?'Hareketi sürdür':'Hareketi duraklat');
     m.redraw();
@@ -82,7 +84,7 @@ function start(){
       button.removeEventListener('click',toggle);
       document.removeEventListener('visibilitychange',update);
       motion.removeEventListener('change',update);
-      end.hidden=true;
+      end.hidden=false;
     }
   });
 }

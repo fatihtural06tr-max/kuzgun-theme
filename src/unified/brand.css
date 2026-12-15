@@ -1,11 +1,11 @@
-#kz-brand {position:relative;display:flex;align-items:center;justify-content:center;min-height:112px;
-  background:radial-gradient(ellipse at 40% 50%,#103651,transparent 68%),linear-gradient(105deg,#08101a,#0a1b29 55%,#070e16);
+#kz-brand {position:relative;display:flex;align-items:center;justify-content:center;min-height:102px;
+  background:linear-gradient(105deg,#152536,#24475e 55%,#152536);
   isolation:isolate;border-bottom:1px solid #225173;overflow:hidden}
 #kz-brand::before, #kz-brand::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-#kz-brand::before {background:radial-gradient(#82cdea 0.6px,transparent 1px) 0 0/61px 49px,radial-gradient(#4683a6 0.6px,transparent 1px) 16px 6px/91px 41px;opacity:.35}
+#kz-brand::before {background:linear-gradient(180deg,#ffffff08,transparent 60%); }
 #kz-brand::after {top:auto;height:2px;background:linear-gradient(90deg,transparent,#00a3e0,transparent);width:50%;left:25%}
 #kz-brand a {display:flex;align-items:center;gap:16px;color:var(--k-text);min-width:0}
-#kz-brand img {border-radius:50%;box-shadow:0 0 0 2px #0a1c29,0 0 0 3px #347496,0 0 16px #00638b}
+#kz-brand img {border-radius:50%;box-shadow:0 0 0 1px #56809a}
 .kz-wordmark>span:first-child {display:flex;align-items:center;border-bottom:1px solid #37647d;padding-bottom:5px}
 .kz-wordmark strong {font:700 36px Georgia,serif;letter-spacing:3px}
 .kz-wordmark small {font-size:12px;line-height:1.42;letter-spacing:1.4px;border-left:1px solid #6d8b9d;padding-left:12px;margin-left:12px;color:#d0e0eb}
@@ -23,9 +23,9 @@
   #kz-brand.kz-running::after {animation:kz-sweep 9s ease-in-out infinite alternate}
 }
 #kz-brand.kz-running.kz-paused::after, #kz-brand.kz-running.kz-paused .kz-lines span {animation-play-state:paused}
-#kz-end {max-width:1216px;margin:16px auto 0;border-top:2px solid #005b87;background:var(--k-surface);padding:16px;color:var(--k-muted);font-size:13px}
+#kz-end {max-width:1240px;margin:16px auto 0;border-top:2px solid #005b87;background:var(--k-surface);padding:16px;color:var(--k-muted);font-size:13px}
 .kz-map {display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:16px;border-bottom:1px solid var(--k-line);padding-bottom:12px;margin-bottom:12px}
-.kz-map img {max-width:100%;height:auto;mix-blend-mode:screen}
+.kz-map img {max-width:100%;height:auto;object-fit:contain}
 .kz-map h3 {margin:0 0 4px;font-size:14px;color:var(--k-text)}
 .kz-map a {display:block;padding:5px 0;color:var(--k-link)}
 #kz-end p {text-align:center;margin:4px 0;line-height:1.6}
@@ -34,7 +34,7 @@
 @media(max-width:767.98px) {
   #kz-brand {min-height:94px;padding:8px 38px 8px 8px}
   #kz-brand a {gap:10px}
-  #kz-brand img {width:clamp(44px,14vw,62px);height:auto}
+  #kz-brand img {width:clamp(52px,15vw,65px);height:auto}
   .kz-wordmark strong {font-size:clamp(21px,6.9vw,30px);letter-spacing:1.4px}
   .kz-wordmark small {font-size:clamp(9px,2.6vw,11px);padding-left:7px;margin-left:7px;letter-spacing:.6px}
   .kz-lines {font-size:clamp(12px,3.4vw,15px);max-width:64vw}
@@ -43,10 +43,23 @@
   .kz-map img {width:175px}
   .kz-map a {padding:11px 0;min-height:44px}
   body:not(.ChatFullPage,.drawerOpen,.modal-open):not(:has(.Composer.visible,.Modal,.Dropdown.open,.ChatDrawer--open,:is(input,textarea,[contenteditable=true]):focus)) #kz-mobile:not(:empty) {display:block}
-  #kz-mobile nav {display:flex;position:fixed;inset:auto 0 0;background:#0e1924;z-index:calc(var(--zindex-header,1000) - 1);border-top:1px solid #334a5e;padding-bottom:env(safe-area-inset-bottom,0px)}
+  #kz-mobile nav {display:flex;position:fixed;inset:auto 0 0;background:#202e3e;z-index:calc(var(--zindex-header,1000) - 1);border-top:1px solid #334a5e;padding-bottom:env(safe-area-inset-bottom,0px)}
   #kz-mobile :is(a,button) {flex:1;min-width:0;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:5px;min-height:56px;padding:4px 0;border:0;font:inherit;font-size:11px;line-height:1.1;background:none;color:var(--k-muted);text-align:center}
   #kz-mobile i {font-size:17px}
   #kz-mobile [aria-current] {color:var(--k-link);box-shadow:inset 0 2px var(--k-blue)}
-  body:has(#kz-mobile nav) {padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+  body:not(.ChatFullPage,.drawerOpen,.modal-open):not(:has(.Composer.visible,.Modal,.Dropdown.open,.ChatDrawer--open,:is(input,textarea,[contenteditable=true]):focus)):has(#kz-mobile nav) {padding-bottom:calc(56px + env(safe-area-inset-bottom,0px))}
   body.ChatFullPage:has(#kz-mobile nav) {padding-bottom:0}
+}
+
+#kz-end a:focus-visible,#kz-mobile button:focus-visible {outline-offset:-2px}
+@media(max-width:360px){.kz-wordmark small{letter-spacing:.15px}.kz-wordmark strong{letter-spacing:.5px}#kz-brand a{gap:7px}#kz-mobile :is(a,button){font-size:10px;overflow-wrap:anywhere}}
+
+@media(max-width:767.98px){
+ .kz-map {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+ .kz-map>a:first-child {grid-column:1/-1;min-height:0;padding:0 0 6px}
+ .kz-map>a:first-child img {width:180px;display:block}
+ .kz-map section {min-width:0}
+ .kz-map h3 {margin-top:4px}
+ #kz-end{padding:12px;margin-top:12px}
+ #kz-end p{font-size:12px}
 }

@@ -1,6 +1,6 @@
 /* FoF Categories writes a tag colour on the parent itself. Override that inline background only. */
 #app .CategoriesPage .TagCategoryList {list-style:none;padding:0;margin:0}
-#app .CategoriesPage .ParentCategory {margin:0 0 16px;border:1px solid var(--k-line);background:var(--k-surface);border-radius:4px}
+#app .CategoriesPage .ParentCategory {margin:0 0 10px;border:1px solid var(--k-line);background:var(--k-surface);border-radius:2px}
 #app .CategoriesPage .TagCategory-subTagList {list-style:none;margin:0;padding:0}
 #app .CategoriesPage .SubCategory {margin:0;border:0;border-top:1px solid var(--k-line)}
 #app .CategoriesPage .TagCategory-content {display:flex;flex-flow:row wrap;align-items:center;gap:12px;margin:0;padding:12px 16px;min-height:48px;background:transparent;color:var(--k-text);box-shadow:none;border-radius:0}
@@ -29,7 +29,7 @@
 #app .FofWidgets-Widget .FofWidgets-Widget-title {background:var(--k-band);color:var(--k-text);padding:10px 12px;margin:0;font-size:14px}
 #app .FofWidgets-Widget .FofWidgets-Widget-content {padding:12px;background:transparent;overflow-wrap:anywhere}
 #app .Page-content .IndexPage-toolbar {margin:0 0 8px}
-#app .Page-content .DiscussionList-discussions {margin:0;background:var(--k-surface);border:1px solid var(--k-line);border-radius:4px}
+#app .Page-content .DiscussionList-discussions {margin:0;background:var(--k-surface);border:1px solid var(--k-line);border-radius:2px}
 #app .Page-content .DiscussionListItem {margin:0;border-bottom:1px solid var(--k-line);border-radius:0}
 #app .Page-content .DiscussionListItem-content {margin:0;padding-block:12px;border-radius:0;box-shadow:none}
 #app .Page-content .DiscussionListItem-main {min-width:0;overflow-wrap:anywhere}
@@ -39,7 +39,7 @@
 #app .Page :is(.DiscussionListItem,.DiscussionHero) .TagLabel {--tag-color:var(--k-text);color:var(--k-text);background:var(--k-band);border-left:2px solid var(--tag-bg,var(--k-blue));border-radius:2px;font-weight:500;font-size:12px;line-height:1.5;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 #app .Page :is(.DiscussionListItem,.DiscussionHero) .TagLabel-text {color:inherit}
 #app .Page .TagsLabel {white-space:normal}
-.kz-feed {background:var(--k-surface);border:1px solid var(--k-line);border-radius:4px;margin:0 0 12px}
+.kz-feed {background:var(--k-surface);border:1px solid var(--k-line);border-radius:2px;margin:0 0 12px}
 .kz-feed header {display:flex;align-items:center;padding:0 12px;background:var(--k-band)}
 .kz-feed h2 {font-size:15px;flex:1;margin:0;color:var(--k-text)}
 .kz-feed button {background:none;color:var(--k-muted);min-height:44px;min-width:44px;border:0;font:inherit;cursor:pointer}
@@ -54,7 +54,7 @@
   #app .CategoriesPage .SubCategory>.TagCategory-content:hover, #app .Page-content .DiscussionListItem-content:hover,.kz-row:hover {background:var(--k-hover);opacity:1}
   #kz-end a:hover {text-decoration:underline}
 }
-@container (max-width:850px) {
+@media (max-width:850px) {
   #app .CategoriesPage .TagCategory-content {display:block;padding:10px 12px}
   #app .CategoriesPage .TagCategory-alignStart {gap:8px}
   #app .CategoriesPage .TagCategory-alignEnd {max-width:none;margin:4px 0 0 40px;gap:5px 12px;flex-wrap:wrap;justify-content:flex-start}
@@ -107,3 +107,9 @@
   #app .CategoriesPage .TagCategory-alignStart {align-items:flex-start}
   #app .CategoriesPage .TagCategory-icon {margin-top:4px}
 }
+
+/* Native rows remain clickable; no transparent overlay or pointer-event override. */
+#app .Page-content .DiscussionListItem:last-child,.kz-feed .kz-row:last-child{border-bottom:0}
+#app .CategoriesPage .TagCategory-content :is(a,button):focus-visible{outline-offset:2px}
+#app .CategoriesPage .TagCategory-alignStart{min-width:0}
+@media(max-width:850px){#app .CategoriesPage .TagCategory-alignEnd{max-width:100%}#app .CategoriesPage .TagCategory-lastDiscussion{max-width:100%}#app .CategoriesPage .TagCategory-stats{flex-wrap:wrap}}

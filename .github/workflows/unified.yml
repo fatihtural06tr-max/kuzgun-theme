@@ -1,14 +1,13 @@
 name: KUZGUN unified
 on:
   pull_request:
-    branches: [v7-obsidian]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   offline:
     runs-on: ubuntu-latest
-    timeout-minutes: 7
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -18,4 +17,8 @@ jobs:
       - run: node scripts/unified.mjs build && git diff --exit-code -- dist/unified
       - run: node tests/unified.mjs
       - run: npm ci --prefix tests/browser --ignore-scripts --no-audit --no-fund
-      - run: CHROME_BIN="$(command -v google-chrome)" node tests/browser/check.mjs
+      - name: Generate pinned staging fields from checked-out commit, then run browser tests
+        run: |
+          node scripts/unified.mjs release "$(git rev-parse HEAD)"
+          node tests/unified.mjs
+          CHROME_BIN="$(command -v google-chrome)" node tests/browser/check.mjs

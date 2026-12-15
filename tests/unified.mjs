@@ -39,12 +39,19 @@ function group(name,id){return {id:()=>id,nameSingular:()=>name}}
 const staff=group('Moderatör',4);
 assert.equal(insignia({groups:()=>[group('Kurucu',4),group('Moderatör',42)]},false),null);
 assert.equal(insignia({groups:()=>[staff,staff]},false).attrs.length,1);
+const rank=insignia({groups:()=>[group('Çaylak',7),group('Başbuğ',9),group('Nefer',8)]},false);
+assert.equal(rank.attrs.length,1);assert.equal(rank.attrs[0].attrs[1].attrs.alt,'BAŞBUĞ');
+assert.equal(insignia({groups:()=>[group('Kurucu',123)]},false),null);
+assert.equal(rows({data:[null,row,row],included:[null]},0).length,1);
+assert.equal(profile('/u/%E0%A4%A'),undefined);
+assert.equal(profile(null),undefined);
+assert.equal(rows(table({title:'<img onerror=alert(1)>'}),0)[0].title,'<img onerror=alert(1)>');
 console.log('UI invariants, record handling, identity, group and policy tests passed.');
 const dir='install/kuzgun-unified/';
 if(fs.existsSync(dir+'manifest.json')){
   const manifest=read(dir+'manifest.json');
   const sha=JSON.parse(manifest).source;
-  const args=['scripts/unified.mjs','verify',sha];
+  const args=sha?['scripts/unified.mjs','verify',sha]:['scripts/unified.mjs','verify-local'];
   execFileSync(process.execPath,args);
   for(const f of JSON.parse(manifest).fields){
     const bytes=read(dir+f.name),changed=bytes+' ';
@@ -60,5 +67,5 @@ if(fs.existsSync(dir+'manifest.json')){
     }
   }
   execFileSync(process.execPath,args);
-  console.log('All three fields match Git. Coordinated tampering rejected.');
+  console.log('All three fields match source. Coordinated field/manifest tampering rejected.');
 }

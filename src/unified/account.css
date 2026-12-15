@@ -46,7 +46,7 @@
 @media(max-width:767.98px) {
   #app .UserCard.UserHero .container {padding:16px 12px}
   #app .UserCard.UserHero .UserCard-profile {gap:8px 12px;align-items:center}
-  #app .UserCard.UserHero .UserCard-content {display:contents}
+  #app .UserCard.UserHero .UserCard-content {min-width:0;overflow-wrap:anywhere}
   #app .UserCard.UserHero .UserCard-avatar .Avatar {--size:56px}
   #app .UserCard.UserHero .UserCard-identity {font-size:19px;grid-area:1/2}
   #app .UserCard.UserHero .UserCard-info,#app .UserCard.UserHero .UserCard-badges {grid-column:1/-1;margin:0}
@@ -66,7 +66,7 @@
   /* Core fixes mobile height at 350px with !important. Respect a shrinking keyboard viewport. */
   #app .App-composer .Composer.visible:not(.minimized) {height:min(560px,var(--k-vh,100dvh))!important;overflow-y:auto;overscroll-behavior:contain}
   #app .Composer .TextEditor textarea.TextEditor-editor {min-height:68px}
-  #app .Composer .TextEditor-toolbar .Button {min-width:36px;min-height:40px}
+  #app .Composer .TextEditor-toolbar .Button {min-width:44px;min-height:44px}
   #app .Composer .ComposerBody-header .item-kzLength {padding-block:2px;text-align:right}
   #app .Composer .ComposerBody-header .item-discussionTitle {padding-block:6px}
   #app .Composer .ComposerBody-header .DiscussionComposer-title {min-height:36px}
@@ -78,3 +78,8 @@
 #modal .TagSelectionModal-list .SelectTagListItem.active {background:var(--k-band)}
 #modal .TagSelectionModal-list .SelectTagListItem.active .SelectTagListItem-name {color:var(--k-link)}
 #modal .TagSelectionModal-form .TagsInput input.FormControl {min-height:32px}
+
+#app .UserCard .kz-insignia img {max-width:100%}
+#app .UserCard .UserCard-info {overflow-wrap:anywhere;min-width:0}
+#app .Composer .TextEditor-toolbar {min-width:0}
+#app .Composer .TextEditor-controls {overscroll-behavior-x:contain}

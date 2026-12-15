@@ -7,6 +7,7 @@ const git=(...args)=>execFileSync('git',args,{maxBuffer:6000000});
 const digest=(value,alg='sha256')=>createHash(alg).update(value).digest(alg==='sha256'?'hex':'base64');
 const out='install/kuzgun-unified/';
 const get=p=>ref?git('show',ref+':'+p):fs.readFileSync(p);
+const local=mode==='local'||mode==='verify-local';
 const read=f=>get('src/unified/'+f).toString();
 const manifest=JSON.parse(get('assets/manifest.json'));
 const assets=JSON.parse(get('assets/optimized/manifest.json')).items;
@@ -25,11 +26,11 @@ if(mode==='build'){
 const cdn='https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@'+ref+'/dist/unified/forum.';
 const attr=value=>'integrity="sha384-'+digest(value,'sha384')+'" crossorigin="anonymous" referrerpolicy="no-referrer"';
 const fields={
-  'custom-header.html':(ref?'<link rel="stylesheet" href="'+cdn+'css" '+attr(css)+'>\n':'')+read('header.html'),
+  'custom-header.html':(ref?'<link rel="stylesheet" href="'+cdn+'css" '+attr(css)+'>\n':'<style>\n'+css+'</style>\n')+read('header.html'),
   'custom-footer.html':read('footer.html')+(ref?'<script defer src="'+cdn+'js" '+attr(js)+'></script>\n':'<script>'+js+'</script>'),
-  'custom-css.txt':ref?'/* KUZGUN — Stil Custom Header üzerinden bir kez yüklenir. */\n':css
+  'custom-css.txt':'/* KUZGUN — Stil Custom Header üzerinden bir kez yüklenir. */\n'
 };
-if(mode!=='local'){
+if(!local){
   assert.match(ref,/^[a-f0-9]{40}$/);
   for(const [name,value] of Object.entries(dist))assert.equal(get(name).toString(),value);
   const inventory=obj=>Object.entries(obj).map(([name,v])=>({name,bytes:Buffer.byteLength(v),sha256:digest(v),sri:'sha384-'+digest(v,'sha384')}));
@@ -45,8 +46,16 @@ if(mode!=='local'){
   assert.equal(Object.keys(graphics).length,44);
   fields['manifest.json']=JSON.stringify({status:'staging_required',source:ref,build:'node scripts/unified.mjs build',tests:'docs/acceptance.md',deployed:false,fields:inventory(fields),bundles:inventory(dist),originals,posters,assets:inventory(graphics)},null,2)+'\n';
 }
-assert(['local','release','verify'].includes(mode));
+if(local){
+  for(const [name,value] of Object.entries(dist))assert.equal(fs.readFileSync(name,'utf8'),value,'Build required: '+name);
+  const inventory=obj=>Object.entries(obj).map(([name,v])=>({name,bytes:Buffer.byteLength(v),sha256:digest(v)}));
+  const graphics={};
+  for(const a of assets)for(const name of ['assets/'+a.original,'assets/optimized/'+a.derived])graphics[name]=fs.readFileSync(name);
+  assert.equal(Object.keys(graphics).length,44);
+  fields['manifest.json']=JSON.stringify({status:'staging_required',delivery:'inline-local',deployed:false,fields:inventory(fields),bundles:inventory(dist),assets:inventory(graphics)},null,2)+'\n';
+}
+assert(['local','verify-local','release','verify'].includes(mode));
 for(const [name,value] of Object.entries(fields)){
-  if(mode==='verify')assert(fs.readFileSync(out+name).equals(Buffer.from(value)),name+' differs from trusted source');
+  if(mode==='verify'||mode==='verify-local')assert(fs.readFileSync(out+name).equals(Buffer.from(value)),name+' differs from trusted source');
   else fs.writeFileSync(out+name,value);
 }

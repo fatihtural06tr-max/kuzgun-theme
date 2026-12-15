@@ -1,9 +1,9 @@
 body:has(> #kz-brand) {
-  --k-ink:#090d12; --k-surface:#111820; --k-band:#12334d; --k-hover:#162b3e;
-  --k-line:#273846; --k-blue:#00a3e0; --k-link:#7ad6ff; --k-text:#f2f4f6; --k-muted:#b8c4d0;
+  --k-ink:#141d28; --k-surface:#202c39; --k-band:#25465d; --k-hover:#293e50;
+  --k-line:#3b4c5d; --k-blue:#00a3e0; --k-link:#7ad6ff; --k-text:#f2f4f6; --k-muted:#b8c4d0;
   --body-bg:var(--k-ink); --text-color:var(--k-text); --muted-color:var(--k-muted);
   --link-color:var(--k-link); --header-bg:var(--k-surface); --header-color:var(--k-text);
-  --control-bg:#1a2937; --control-color:var(--k-text); --control-danger-color:#ffaaa8;
+  --control-bg:#2b3b4b; --control-color:var(--k-text); --control-danger-color:#ffaaa8;
   --control-primary-bg:#005b87; --control-primary-color:#fff; --heading-color:var(--k-text);
   --overlay-bg:var(--k-surface); --primary-color:#005b87; --secondary-color:var(--k-band);
   --header-height-phone:48px;

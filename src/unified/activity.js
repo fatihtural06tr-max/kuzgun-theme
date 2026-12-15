@@ -5,12 +5,16 @@ const tabs = [
 ];
 function rows(doc, index) {
   if (!Array.isArray(doc?.data)) throw Error('format');
-  const related = new Map((doc.included || []).map(r=>[r.type+'/'+r.id,r.attributes]));
+  const related = new Map((Array.isArray(doc.included)?doc.included:[]).filter(r=>r && typeof r.type==='string' && typeof r.id==='string').map(r=>[r.type+'/'+r.id,r.attributes]));
+  const seen=new Set();
   const list = [];
   for (const record of doc.data.slice(0,20)) {
+    if(!record || typeof record!=='object')continue;
     const {attributes:a,id,type,relationships:rel} = record;
     if (type !== 'discussions' || typeof id!=='string' || !/^[1-9]\d{0,14}$/.test(id) || typeof a?.title !== 'string' ||
         a.isPrivate || a.isHidden || a.isApproved === false || a.hiddenAt || a.deletedAt) continue;
+    if(seen.has(id))continue;
+    seen.add(id);
     const count = a.commentCount;
     if (index===3 && count!==1) continue;
     const author = rel?.[index===1?'user':'lastPostedUser']?.data;
@@ -19,7 +23,7 @@ function rows(doc, index) {
     const meta = [related.get('tags/'+tag?.id)?.name,related.get('users/'+author?.id)?.displayName,
       Number.isFinite(+date) ? date.toLocaleDateString('tr-TR',{day:'numeric',month:'short'}) : null,
       Number.isSafeInteger(count) && count>=1 ? (count-1)+'\u00a0yanıt' : null];
-    list.push({id:String(id),title:a.title,meta:meta.filter(v=>typeof v==='string').join(' · ')});
+    list.push({id:String(id),title:a.title.slice(0,500),meta:meta.filter(v=>typeof v==='string').join(' · ')});
     if (list.length===5) break;
   }
   return list;
@@ -27,9 +31,9 @@ function rows(doc, index) {
 let nextRequest=0;
 function activity() {
   let controller, wake, alive=true, index=0, status='', list=[], waiting=false;
-  const user=app.session.user, session=app.session;
+  const actor=actorKey();
   function current() {
-    return alive && session===app.session && user===app.session.user && home();
+    return alive && actor===actorKey() && home();
   }
   function stop() {
     clearTimeout(wake);
@@ -44,7 +48,7 @@ function activity() {
     if (!current()) return;
     if (Date.now()<nextRequest) {
       status='Yenileme için lütfen bekleyin.';
-      wake=setTimeout(()=>{if(current()) load(i)},Math.min(2147483647,nextRequest-Date.now()+10));
+      wake=setTimeout(()=>{if(current()) load(i)},Math.min(300000,nextRequest-Date.now()+10));
       m.redraw();
       return;
     }
@@ -62,7 +66,7 @@ function activity() {
       if (response.status===429) {
         const retry=response.headers.get('Retry-After');
         const delay=retry && /^\d+$/.test(retry) ? Number(retry)*1000 : Date.parse(retry)-Date.now();
-        nextRequest=Date.now()+Math.max(30000,delay||0);
+        nextRequest=Date.now()+Math.min(3600000,Math.max(30000,Number.isFinite(delay)?delay:0));
       }
       if (!response.ok) throw Error('list');
       const doc=await response.json();
@@ -77,9 +81,10 @@ function activity() {
     }
   }
   function leave(){stop();status='Listeyi yenileyebilirsiniz.';m.redraw()}
+  function restore(e){if(e.persisted && current())load(index)}
   return {
-    oncreate(){window.addEventListener('pagehide',leave);window.addEventListener('offline',leave);load(0)},
-    onremove(){alive=false;stop();window.removeEventListener('pagehide',leave);window.removeEventListener('offline',leave)},
+    oncreate(){window.addEventListener('pagehide',leave);window.addEventListener('offline',leave);window.addEventListener('pageshow',restore);load(0)},
+    onremove(){alive=false;stop();window.removeEventListener('pagehide',leave);window.removeEventListener('offline',leave);window.removeEventListener('pageshow',restore)},
     view(){
       if (!current()) return null;
       return m('section.kz-feed',{'aria-label':'Son Aktiviteler'},[

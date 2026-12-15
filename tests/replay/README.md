@@ -4,6 +4,10 @@ Depo kökünden Node 22+ ve Chromium ile çalıştırın. İlk üç komut derlem
 
 ```sh
 node scripts/unified.mjs build
+node scripts/unified.mjs local
+node tests/unified.mjs
+# The following pinned SRI test requires a real commit and original asset history.
+node scripts/unified.mjs release "$(git rev-parse HEAD)"
 npm ci --prefix tests/browser --ignore-scripts
 node tests/unified.mjs
 CHROME_BIN=/usr/bin/chromium node tests/browser/check.mjs
