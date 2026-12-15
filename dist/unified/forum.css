@@ -237,6 +237,7 @@ body:has(> #kz-brand) :focus-visible {outline:2px solid var(--k-link); outline-o
 #app .DiscussionPage .PostStream {margin-bottom:12px}
 .kz-insignia {display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--k-muted)}
 .kz-insignia picture,.kz-insignia img {display:block;width:116px;max-width:100%;height:auto}
+.kz-insignia img[hidden] {display:none}
 .kz-insignia small {font-size:12px}
 @media(min-width:992px) {
   #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden) .Post-container {display:block;position:relative;padding-left:168px;min-height:175px}
@@ -265,6 +266,8 @@ body:has(> #kz-brand) :focus-visible {outline:2px solid var(--k-link); outline-o
 #app .DiscussionHero .item-kzBack a {font-size:13px;color:var(--k-link)}
 #app .DiscussionHero .item-kzMeta {color:var(--k-muted)}
 #app .DiscussionHero .item-kzMeta small {font-size:13px}
+#app .DiscussionPage .LastDiscussionUsers .item-lastUser-content {display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}
+#app .DiscussionPage .LastDiscussionUsers .lastUser-visited {display:block;font-size:12px;color:var(--k-muted)}
 #app .DiscussionPage .Post-actions {float:none;width:100%}
 @media(min-width:992px) {
   #app .DiscussionPage .PostUser {display:block;text-align:center}

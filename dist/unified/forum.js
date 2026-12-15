@@ -206,7 +206,8 @@ function integrations() {
     });
   });
   hook('fof-categories','forum/components/CategoriesPage','contentItems',function(items){
-    if(home() && app.forum.attribute('canViewForum')) items.add('kzFeed',m('div.kz-activity',m(activity,{key:actorKey()})),110);
+    // Keep the item slot stable until removal. Each FoF Category remount adds a resize listener.
+    if(app.forum.attribute('canViewForum')) items.add('kzFeed',m('div.kz-activity',m(activity,{key:actorKey()})),110);
   });
   hook('core','forum/components/PostUser','userViewItems',function(items,user){
     const badge=insignia(user,true);
