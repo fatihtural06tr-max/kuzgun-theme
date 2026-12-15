@@ -1,0 +1,80 @@
+#app.App .UserCard.UserHero {background-color:var(--k-band);margin-bottom:12px;overflow-wrap:anywhere;color:var(--k-text)}
+#app .UserCard.UserHero .darkenBackground {background:linear-gradient(90deg,#0b1a29e8,#102b40be)}
+#app .UserCard.UserHero .container {padding-block:20px}
+#app .UserCard.UserHero .UserCard-profile {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:16px;text-align:left;padding:0;margin:0}
+#app .UserCard.UserHero .UserCard-avatar {float:none;margin:0;display:block}
+#app .UserCard.UserHero .UserCard-avatar .Avatar {--size:88px;border:2px solid #8caac0}
+#app .UserCard.UserHero .UserCard-content {margin:0;min-width:0;grid-column:2}
+#app .UserCard.UserHero .UserCard-controls {grid-column:3;grid-row:1;position:static;margin:0}
+#app .UserCard.UserHero .UserCard-controls:empty {display:none}
+#app .UserCard.UserHero .UserCard-identity {font-size:22px;line-height:1.25;color:white;margin:0;white-space:normal;overflow-wrap:anywhere}
+#app .UserCard.UserHero .UserCard-info {display:flex;gap:6px 12px;margin:8px 0 0;padding:0;flex-wrap:wrap;color:#e0e9f3;font-size:13px}
+#app .UserCard.UserHero .UserCard-info>li {max-width:100%;padding:0;margin:0;white-space:normal;line-height:1.5}
+#app .UserCard.UserHero .item-bio, #app .UserCard.UserHero .UserBio {flex-basis:100%;width:100%;margin:0;max-width:100%}
+#app .UserCard.UserHero .UserBio-content {white-space:normal;overflow-wrap:anywhere;color:var(--k-text);font-size:14px}
+#app .UserCard--popover {max-height:70dvh;max-width:94vw;overflow:auto}
+#app .SettingsPage .FieldSet {margin:0 0 16px;padding:0;border:0}
+#app .SettingsPage .FieldSet-legend {padding:8px 0;border-bottom:1px solid var(--k-line);font-size:16px;line-height:1.4}
+#app .SettingsPage .NotificationGrid {border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;background:var(--k-surface);font-size:13px}
+#app .SettingsPage .NotificationGrid :is(td,th) {border:0;border-bottom:1px solid var(--k-line);height:44px;padding:6px 8px;line-height:1.35;background:transparent;color:var(--k-text);vertical-align:middle}
+#app .SettingsPage .NotificationGrid thead {background:var(--k-band)}
+#app .SettingsPage .NotificationGrid tr>:first-child {overflow-wrap:anywhere;width:auto;text-align:left}
+#app .SettingsPage .NotificationGrid tr>:not(:first-child) {width:68px;text-align:center;white-space:nowrap;padding:2px;font-size:12px}
+#app .SettingsPage .NotificationGrid .Checkbox {margin:0;min-height:44px;display:grid;place-items:center}
+#app .SettingsPage .NotificationGrid .Checkbox.disabled {opacity:.65}
+#app .SettingsPage .NotificationGrid .Checkbox:focus-within {outline:2px solid var(--k-link)}
+#app .SettingsPage .NotificationGrid th .icon {display:block;margin:0 0 3px}
+#app .App-composer .Composer {background:var(--k-surface);border-top:1px solid #42617b}
+#app .Composer .TextEditor :is(textarea,.ProseMirror) {font-size:16px;line-height:1.55;overflow-wrap:anywhere;color:var(--k-text)}
+#app .Composer .TextEditor-controls {display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#app .Composer .TextEditor-controls>li {max-width:100%}
+#app .Composer .DiscussionComposer-title {font-size:16px;min-width:0}
+#app .Composer .kz-count {color:var(--k-muted);font-size:12px;white-space:nowrap}
+#app .Composer .kz-count[data-outside] {color:#ffd283}
+#app .ChatMessage-content,#app .ChatMessage-body {min-width:0;overflow-wrap:anywhere}
+#app .ChatMessage-content img {max-width:100%}
+#app .ChatSidebar-sectionHeader, #app .ChatComposer-shell {background:var(--k-surface);color:var(--k-text)}
+#app .ChatComposer-input {font-size:16px}
+#app .ChatComposer :is(.ChatComposer-send,.ChatComposer-tool) {min-width:44px;min-height:44px}
+#app .ChatComposer {padding-bottom:env(safe-area-inset-bottom,0px)}
+#app .DiscussionPage :is(.PollOption,.PollAnswer,.BestAnswer) {overflow-wrap:anywhere;max-width:100%}
+#modal .Modal :is(.Modal-content,.Modal-header,.Modal-body) {background-color:var(--k-surface);color:var(--k-text)}
+#modal .Modal .FormControl {font-size:16px;min-height:44px}
+#modal .Modal .Modal-close .Button {min-width:44px;min-height:44px}
+#app .NotificationsList .Notification {white-space:normal;overflow-wrap:anywhere}
+#app .NotificationsList .Notification.unread {background-color:var(--k-hover)}
+@media(max-width:767.98px) {
+  #app .UserCard.UserHero .container {padding:16px 12px}
+  #app .UserCard.UserHero .UserCard-profile {gap:8px 12px;align-items:center}
+  #app .UserCard.UserHero .UserCard-content {display:contents}
+  #app .UserCard.UserHero .UserCard-avatar .Avatar {--size:56px}
+  #app .UserCard.UserHero .UserCard-identity {font-size:19px;grid-area:1/2}
+  #app .UserCard.UserHero .UserCard-info,#app .UserCard.UserHero .UserCard-badges {grid-column:1/-1;margin:0}
+  #app .UserCard.UserHero .UserCard-badges {position:static}
+  #app .UserCard.UserHero .UserCard-controls {max-width:96px}
+  #app .SettingsPage .Button {white-space:normal;min-height:44px}
+  #app .SettingsPage .NotificationGrid tr>:not(:first-child) {width:56px}
+  #app .Composer .TextEditor-controls .Button {min-height:44px}
+  #app .Composer .ComposerBody-header {min-width:0;overflow-wrap:anywhere}
+  #app .Composer .TextEditor-controls {padding-bottom:env(safe-area-inset-bottom,0px)}
+  #modal .Modal .Modal-header {padding-inline:48px;overflow-wrap:anywhere}
+}
+@media(max-width:767.98px) {
+  #app .Composer .TextEditor-controls {flex-wrap:nowrap;overflow-x:auto;padding:4px 0;scrollbar-width:thin}
+  #app .Composer .TextEditor-controls>li {flex:none;max-width:none}
+  #app .Composer .TextEditor-toolbar {display:flex;align-items:center;flex-wrap:nowrap;gap:2px}
+  /* Core fixes mobile height at 350px with !important. Respect a shrinking keyboard viewport. */
+  #app .App-composer .Composer.visible:not(.minimized) {height:min(560px,var(--k-vh,100dvh))!important;overflow-y:auto;overscroll-behavior:contain}
+  #app .Composer .TextEditor textarea.TextEditor-editor {min-height:68px}
+  #app .Composer .TextEditor-toolbar .Button {min-width:36px;min-height:40px}
+  #app .Composer .ComposerBody-header .item-kzLength {padding-block:2px;text-align:right}
+  #app .Composer .ComposerBody-header .item-discussionTitle {padding-block:6px}
+  #app .Composer .ComposerBody-header .DiscussionComposer-title {min-height:36px}
+}
+/* The native row uses the tag colour inline. Retain it on the icon and lighten the text. */
+#modal .TagSelectionModal-list .SelectTagListItem {min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#modal .TagSelectionModal-list .SelectTagListItem-name {color:var(--k-text)}
+#modal .TagSelectionModal-list .SelectTagListItem-description {color:var(--k-muted)}
+#modal .TagSelectionModal-list .SelectTagListItem.active {background:var(--k-band)}
+#modal .TagSelectionModal-list .SelectTagListItem.active .SelectTagListItem-name {color:var(--k-link)}
+#modal .TagSelectionModal-form .TagsInput input.FormControl {min-height:32px}

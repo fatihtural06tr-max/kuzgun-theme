@@ -1,0 +1,358 @@
+body:has(> #kz-brand) {
+  --k-ink:#090d12; --k-surface:#111820; --k-band:#12334d; --k-hover:#162b3e;
+  --k-line:#273846; --k-blue:#00a3e0; --k-link:#7ad6ff; --k-text:#f2f4f6; --k-muted:#b8c4d0;
+  --body-bg:var(--k-ink); --text-color:var(--k-text); --muted-color:var(--k-muted);
+  --link-color:var(--k-link); --header-bg:var(--k-surface); --header-color:var(--k-text);
+  --control-bg:#1a2937; --control-color:var(--k-text); --control-danger-color:#ffaaa8;
+  --control-primary-bg:#005b87; --control-primary-color:#fff; --heading-color:var(--k-text);
+  --overlay-bg:var(--k-surface); --primary-color:#005b87; --secondary-color:var(--k-band);
+  --header-height-phone:48px;
+  background:var(--k-ink); color:var(--k-text); color-scheme:dark;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+body:has(> #kz-brand) :focus-visible {outline:2px solid var(--k-link); outline-offset:2px}
+#kz-brand [hidden], #kz-end[hidden] {display:none}
+#kz-brand a, #kz-end a, #kz-mobile a {text-decoration:none}
+#app.App .Page-main, #app.App .Page-content, #app.App .Post-main {min-width:0}
+#app.App :is(.Page-content,.Page-sidebar,.App-header) .Button--primary:not(.disabled) {background-color:#005b87;color:white}
+#app.App .App-header {border-bottom:1px solid var(--k-line);box-shadow:none}
+#app.App .Header-controls .kz-link {color:var(--k-text);font-weight:600}
+#app.App .Header-controls .kz-link[aria-current] {color:var(--k-link);box-shadow:inset 0 -2px var(--k-blue)}
+#app.App .Page-hero :is(.WelcomeHero,.TagHero,.DiscussionHero) {background:var(--k-surface);color:var(--k-text);text-align:left;border-bottom:1px solid var(--k-line);margin:0 0 12px}
+#app.App .Page-hero :is(.WelcomeHero,.TagHero,.DiscussionHero) .container {padding-block:16px}
+#app.App .Page-hero :is(.Hero-title,.DiscussionHero-title) {color:var(--k-text);font-size:21px;line-height:1.35;overflow-wrap:anywhere;font-weight:650;margin:0}
+#app.App .Page-hero .Hero-subtitle {font-size:14px;color:var(--k-muted);margin:4px 0 0;max-width:80ch;line-height:1.5}
+#app.App .Page-hero .WelcomeHero .Hero-title {font-size:16px}
+#app.App .Page-hero .Hero-close {margin:0;float:right}
+@media (min-width:1200px) {
+  #app.App :is(.Page-container,.Page-hero .container,.App-header .container) {width:96%;max-width:1240px}
+}
+@media (max-width:767.98px) {
+  #app.App .Page-container, #app.App .Page-hero .container {padding-inline:10px}
+  #app.App .App-titleControl {left:92px;width:calc(100% - 184px);margin-left:0}
+  #app.App .App-titleControl>.Button {font-size:14px;white-space:nowrap}
+  #app.App .App-backControl>.Button,#app.App .App-primaryControl>.Button {width:44px;min-height:44px}
+  #app.App .Page-hero :is(.WelcomeHero,.TagHero,.DiscussionHero) .container {padding-block:12px}
+  #app.App .Page-hero :is(.Hero-title,.DiscussionHero-title) {font-size:18px}
+  #app.App .Page-hero .Hero-subtitle {font-size:13px}
+  #app.App .App-titleControl.open>.Dropdown-menu {max-height:72dvh;overflow:auto;overscroll-behavior:contain}
+  #app.App .Dropdown-menu>li>a {min-height:44px}
+}
+@media(max-width:767.98px) {
+  #app.App .App-titleControl>.Dropdown-toggle {display:flex;align-items:center;justify-content:center;gap:5px}
+  #app.App .App-titleControl>.Dropdown-toggle .Button-label {display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  #app.App .App-titleControl>.Dropdown-toggle .Button-labelText {display:inline}
+}
+@media(max-width:767.98px) {
+  /* Two native actions create a positioned 88px parent. Give the title its own space. */
+  #app.App .IndexPage-nav>ul:has(> .App-primaryControl ~ .App-primaryControl) {width:calc(100% - 92px);justify-content:flex-end}
+  #app.App:not(.affix) .IndexPage-nav>ul:has(> .App-primaryControl ~ .App-primaryControl) .App-titleControl {left:0;width:calc(100% - 92px)}
+  #app.App .CategoriesPage .App-titleControl {left:52px;width:calc(100% - 104px)}
+  #app.App .Page .App-titleControl>.Button {color:var(--k-text)}
+}
+#app.App .Page .sideNav .Dropdown-menu>li.active>a {color:var(--k-link)}
+#app .Page .IndexPage-toolbar .Button, #app .Page .Post-actions .Button, #app .Page .SettingsPage .Button, #app .DiscussionPage-nav .Button--link {color:var(--k-muted)}
+
+#kz-brand {position:relative;display:flex;align-items:center;justify-content:center;min-height:112px;
+  background:radial-gradient(ellipse at 40% 50%,#103651,transparent 68%),linear-gradient(105deg,#08101a,#0a1b29 55%,#070e16);
+  isolation:isolate;border-bottom:1px solid #225173;overflow:hidden}
+#kz-brand::before, #kz-brand::after {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#kz-brand::before {background:radial-gradient(#82cdea 0.6px,transparent 1px) 0 0/61px 49px,radial-gradient(#4683a6 0.6px,transparent 1px) 16px 6px/91px 41px;opacity:.35}
+#kz-brand::after {top:auto;height:2px;background:linear-gradient(90deg,transparent,#00a3e0,transparent);width:50%;left:25%}
+#kz-brand a {display:flex;align-items:center;gap:16px;color:var(--k-text);min-width:0}
+#kz-brand img {border-radius:50%;box-shadow:0 0 0 2px #0a1c29,0 0 0 3px #347496,0 0 16px #00638b}
+.kz-wordmark>span:first-child {display:flex;align-items:center;border-bottom:1px solid #37647d;padding-bottom:5px}
+.kz-wordmark strong {font:700 36px Georgia,serif;letter-spacing:3px}
+.kz-wordmark small {font-size:12px;line-height:1.42;letter-spacing:1.4px;border-left:1px solid #6d8b9d;padding-left:12px;margin-left:12px;color:#d0e0eb}
+.kz-lines {display:grid;font:italic 16px Georgia,serif;text-align:center;padding-top:6px;color:#d9e6f0}
+.kz-lines span {grid-area:1/1;opacity:0}
+.kz-lines span:first-child {opacity:1}
+#kz-brand button {position:absolute;right:2%;border:0;background:transparent;color:var(--k-muted);width:44px;height:44px;font-size:14px;cursor:pointer}
+@keyframes kz-line {0%,21%{opacity:1}25%,96%{opacity:0}100%{opacity:1}}
+@keyframes kz-sweep {from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media (prefers-reduced-motion:no-preference) {
+  #kz-brand.kz-running .kz-lines span {animation:kz-line 24s linear infinite}
+  #kz-brand.kz-running .kz-lines span:nth-child(2){animation-delay:-18s}
+  #kz-brand.kz-running .kz-lines span:nth-child(3){animation-delay:-12s}
+  #kz-brand.kz-running .kz-lines span:nth-child(4){animation-delay:-6s}
+  #kz-brand.kz-running::after {animation:kz-sweep 9s ease-in-out infinite alternate}
+}
+#kz-brand.kz-running.kz-paused::after, #kz-brand.kz-running.kz-paused .kz-lines span {animation-play-state:paused}
+#kz-end {max-width:1216px;margin:16px auto 0;border-top:2px solid #005b87;background:var(--k-surface);padding:16px;color:var(--k-muted);font-size:13px}
+.kz-map {display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:16px;border-bottom:1px solid var(--k-line);padding-bottom:12px;margin-bottom:12px}
+.kz-map img {max-width:100%;height:auto;mix-blend-mode:screen}
+.kz-map h3 {margin:0 0 4px;font-size:14px;color:var(--k-text)}
+.kz-map a {display:block;padding:5px 0;color:var(--k-link)}
+#kz-end p {text-align:center;margin:4px 0;line-height:1.6}
+#kz-end em {margin-inline:8px}
+#kz-mobile, body.ChatFullPage :is(#kz-brand,#kz-end) {display:none}
+@media(max-width:767.98px) {
+  #kz-brand {min-height:94px;padding:8px 38px 8px 8px}
+  #kz-brand a {gap:10px}
+  #kz-brand img {width:clamp(44px,14vw,62px);height:auto}
+  .kz-wordmark strong {font-size:clamp(21px,6.9vw,30px);letter-spacing:1.4px}
+  .kz-wordmark small {font-size:clamp(9px,2.6vw,11px);padding-left:7px;margin-left:7px;letter-spacing:.6px}
+  .kz-lines {font-size:clamp(12px,3.4vw,15px);max-width:64vw}
+  #kz-brand button {right:0;font-size:12px}
+  .kz-map {grid-template-columns:1fr 1fr;gap:12px}
+  .kz-map img {width:175px}
+  .kz-map a {padding:11px 0;min-height:44px}
+  body:not(.ChatFullPage,.drawerOpen,.modal-open):not(:has(.Composer.visible,.Modal,.Dropdown.open,.ChatDrawer--open,:is(input,textarea,[contenteditable=true]):focus)) #kz-mobile:not(:empty) {display:block}
+  #kz-mobile nav {display:flex;position:fixed;inset:auto 0 0;background:#0e1924;z-index:calc(var(--zindex-header,1000) - 1);border-top:1px solid #334a5e;padding-bottom:env(safe-area-inset-bottom,0px)}
+  #kz-mobile :is(a,button) {flex:1;min-width:0;display:flex;justify-content:center;flex-direction:column;align-items:center;gap:5px;min-height:56px;padding:4px 0;border:0;font:inherit;font-size:11px;line-height:1.1;background:none;color:var(--k-muted);text-align:center}
+  #kz-mobile i {font-size:17px}
+  #kz-mobile [aria-current] {color:var(--k-link);box-shadow:inset 0 2px var(--k-blue)}
+  body:has(#kz-mobile nav) {padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+  body.ChatFullPage:has(#kz-mobile nav) {padding-bottom:0}
+}
+
+/* FoF Categories writes a tag colour on the parent itself. Override that inline background only. */
+#app .CategoriesPage .TagCategoryList {list-style:none;padding:0;margin:0}
+#app .CategoriesPage .ParentCategory {margin:0 0 16px;border:1px solid var(--k-line);background:var(--k-surface);border-radius:4px}
+#app .CategoriesPage .TagCategory-subTagList {list-style:none;margin:0;padding:0}
+#app .CategoriesPage .SubCategory {margin:0;border:0;border-top:1px solid var(--k-line)}
+#app .CategoriesPage .TagCategory-content {display:flex;flex-flow:row wrap;align-items:center;gap:12px;margin:0;padding:12px 16px;min-height:48px;background:transparent;color:var(--k-text);box-shadow:none;border-radius:0}
+#app .CategoriesPage .ParentCategory>.TagCategory-content {background:var(--k-band)!important;padding-block:10px;border-left:3px solid var(--k-blue)}
+#app .CategoriesPage .TagCategory-alignStart {flex:1;min-width:0;max-width:none;gap:12px}
+#app .CategoriesPage .TagCategory-main {padding:0;min-width:0;margin:0;overflow:visible}
+#app .CategoriesPage .TagCategory-name {font-size:16px;font-weight:650;line-height:1.35;overflow-wrap:anywhere}
+#app .CategoriesPage .TagCategory-description {font-size:13px;color:var(--k-muted);margin:3px 0 0;line-height:1.4}
+#app .CategoriesPage .TagCategory-icon {padding:0;margin:0;flex:0 0 32px;min-width:0;width:32px;justify-content:center}
+#app .CategoriesPage .TagCategory-icon:empty {display:none}
+#app .CategoriesPage .TagCategory-icon .fa-stack {font-size:15px;width:32px}
+#app .CategoriesPage .TagCategory-icon .CategoryIcon {font-size:20px;color:var(--k-link)!important} /* FoF inline icon contrast */
+#app .CategoriesPage .TagCategory-icon .icon-background {opacity:0}
+#app .CategoriesPage .TagCategory-alignEnd {gap:12px;margin:0;min-width:0;justify-content:end;max-width:52%}
+#app .CategoriesPage .TagCategory-stats {padding:0;gap:12px;margin:0;min-width:0;width:auto}
+#app .CategoriesPage .StatWidget {display:flex;flex-direction:column;align-items:center;border:0;min-width:64px;padding:0;margin:0;font-size:13px}
+#app .CategoriesPage .StatWidget-label, #app .CategoriesPage .LastDiscussion-bottomRow {font-size:12px;color:var(--k-muted)}
+#app .CategoriesPage .TagCategory-lastDiscussion {width:205px;min-width:0;margin:0;padding:0;font-size:13px}
+#app .CategoriesPage .LastDiscussion {gap:8px;min-width:0;width:100%;color:var(--k-muted);align-items:center}
+#app .CategoriesPage .LastDiscussion-content {min-width:0;overflow-wrap:anywhere}
+#app .CategoriesPage .LastDiscussion-topRow {color:var(--k-link);font-weight:550}
+#app .CategoriesPage .LastDiscussion-bottomRow {flex-wrap:wrap}
+#app .CategoriesPage .TagCategory-toggleArrow {min-width:44px;min-height:44px}
+#app .CategoriesPage .TagCategory-content>.TagCategory-subTagList {flex-basis:100%}
+#app .FofWidgets-WidgetSection .FofWidgets-Widget {padding:0;background:var(--k-surface);border-radius:3px;margin:0 0 12px;box-shadow:none}
+#app .FofWidgets-Widget .FofWidgets-Widget-title {background:var(--k-band);color:var(--k-text);padding:10px 12px;margin:0;font-size:14px}
+#app .FofWidgets-Widget .FofWidgets-Widget-content {padding:12px;background:transparent;overflow-wrap:anywhere}
+#app .Page-content .IndexPage-toolbar {margin:0 0 8px}
+#app .Page-content .DiscussionList-discussions {margin:0;background:var(--k-surface);border:1px solid var(--k-line);border-radius:4px}
+#app .Page-content .DiscussionListItem {margin:0;border-bottom:1px solid var(--k-line);border-radius:0}
+#app .Page-content .DiscussionListItem-content {margin:0;padding-block:12px;border-radius:0;box-shadow:none}
+#app .Page-content .DiscussionListItem-main {min-width:0;overflow-wrap:anywhere}
+#app .Page-content .DiscussionListItem-title {font-size:16px;color:var(--k-text);white-space:normal;line-height:1.35;overflow-wrap:anywhere}
+#app .Page-content .unread .DiscussionListItem-title {color:var(--k-link)}
+#app .Page-content .DiscussionListItem-info {color:var(--k-muted);white-space:normal;font-size:12px}
+#app .Page :is(.DiscussionListItem,.DiscussionHero) .TagLabel {--tag-color:var(--k-text);color:var(--k-text);background:var(--k-band);border-left:2px solid var(--tag-bg,var(--k-blue));border-radius:2px;font-weight:500;font-size:12px;line-height:1.5;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#app .Page :is(.DiscussionListItem,.DiscussionHero) .TagLabel-text {color:inherit}
+#app .Page .TagsLabel {white-space:normal}
+.kz-feed {background:var(--k-surface);border:1px solid var(--k-line);border-radius:4px;margin:0 0 12px}
+.kz-feed header {display:flex;align-items:center;padding:0 12px;background:var(--k-band)}
+.kz-feed h2 {font-size:15px;flex:1;margin:0;color:var(--k-text)}
+.kz-feed button {background:none;color:var(--k-muted);min-height:44px;min-width:44px;border:0;font:inherit;cursor:pointer}
+.kz-feed button:disabled {opacity:.6;cursor:default}
+.kz-feed nav {display:flex;font-size:13px;border-bottom:1px solid var(--k-line)}
+.kz-feed nav button {padding:4px 12px}
+.kz-feed [aria-pressed=true] {color:var(--k-link);box-shadow:inset 0 -2px var(--k-blue)}
+.kz-feed .kz-row {display:flex;align-items:center;justify-content:space-between;gap:6px 16px;padding:8px 12px;min-height:48px;border-bottom:1px solid var(--k-line);color:var(--k-text);overflow-wrap:anywhere;text-decoration:none}
+.kz-feed .kz-row span {font-size:12px;color:var(--k-muted)}
+.kz-feed p {padding:8px 12px;margin:0;color:var(--k-muted);font-size:13px}
+@media(hover:hover) {
+  #app .CategoriesPage .SubCategory>.TagCategory-content:hover, #app .Page-content .DiscussionListItem-content:hover,.kz-row:hover {background:var(--k-hover);opacity:1}
+  #kz-end a:hover {text-decoration:underline}
+}
+@container (max-width:850px) {
+  #app .CategoriesPage .TagCategory-content {display:block;padding:10px 12px}
+  #app .CategoriesPage .TagCategory-alignStart {gap:8px}
+  #app .CategoriesPage .TagCategory-alignEnd {max-width:none;margin:4px 0 0 40px;gap:5px 12px;flex-wrap:wrap;justify-content:flex-start}
+  #app .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignEnd {margin-left:0}
+  #app .CategoriesPage .TagCategory-lastDiscussion {flex:auto;width:auto}
+  #app .CategoriesPage .StatWidget {flex-direction:row;gap:4px;min-width:0}
+  #app .CategoriesPage .LastDiscussion {font-size:12px}
+  #app .CategoriesPage .LastDiscussion-content {display:flex;flex-wrap:wrap;gap:2px 8px}
+  #app .CategoriesPage .LastDiscussion-topRow {order:-1}
+  #app .CategoriesPage .TagCategory-name {font-size:15px}
+}
+@media(max-width:767.98px) {
+  #app .Page-content .DiscussionListItem-content {padding-inline:10px}
+  #app .Page-content .DiscussionListItem-info {display:flex;gap:4px;flex-wrap:wrap}
+  #app .Page-content .DiscussionListItem-info .item-tags {position:static;max-width:100%}
+  #app .Page-content .DiscussionListItem-title {font-size:15px}
+  .kz-feed nav button {flex:1;font-size:12px;padding:4px 2px}
+  .kz-feed .kz-row {align-items:start;flex-direction:column;gap:3px}
+}
+#app .FofWidgets-startTop:empty {margin:0;padding:0}
+#app .FofWidgets-Widget.LinkRobinsHtmlWidget:has(.FofWidgets-Widget-content:empty) {margin:0;padding:0}
+#app .FofWidgets-Widget.LinkRobinsHtmlWidget .FofWidgets-Widget-content:empty {padding:0}
+#app .CategoriesPage .TagCategory-lastDiscussion.empty {justify-content:flex-start}
+#app .CategoriesPage .TagCategory-lastDiscussion.empty .LastDiscussion {font-weight:400;font-size:12px}
+#app .CategoriesPage .LastDiscussion-bottomRow .LastDiscussion-usernameLink {color:var(--k-muted)}
+@media(min-width:1100px) {
+  #app .CategoriesPage.Page--vertical .Page-container:has(>.FofWidgets-sideNavAlt:not(:empty)) {display:grid;grid-template-columns:minmax(0,1fr) 224px;gap:16px;align-items:start}
+  #app .CategoriesPage.Page--vertical .Page-sidebar {grid-column:1/-1;min-width:0;padding:0}
+  #app .CategoriesPage.Page--vertical .FofWidgets-sideNavAlt {padding:0;margin:0;width:auto}
+  #app .CategoriesPage.Page--vertical .Page-content {padding:0;width:auto}
+}
+#app .CategoriesPage .TagCategory-alignStart .TagCategory-main {flex:1}
+#app .CategoriesPage .TagCategory-name, #app .CategoriesPage .TagCategory-description {text-align:left}
+#app .CategoriesPage .LastDiscussion-content {text-align:left}
+#app .CategoriesPage .TagCategory-lastDiscussion .LastDiscussion {justify-content:flex-start}
+#app .CategoriesPage .TagCategory-description {text-wrap:pretty}
+#app .CategoriesPage .ParentCategory>.TagCategory-content .TagCategory-name {letter-spacing:.35px}
+#app .CategoriesPage .TagCategory-lastDiscussion.empty .LastDiscussion {color:#a2b3c4}
+#app .CategoriesPage .TagCategory-lastDiscussion.empty {margin-right:auto}
+#app .Page .kz-row span {text-wrap:balance}
+#app .Page .kz-row strong {font-weight:600;font-size:14px}
+@media(max-width:767.98px) {
+  #app .CategoriesPage .TagCategory-alignEnd {margin-top:5px}
+  #app .CategoriesPage .TagCategory-lastDiscussion.empty {flex:0 1 auto}
+  #app .CategoriesPage .TagCategory-lastDiscussion .LastDiscussion-bottomRow {justify-content:flex-start}
+  #app .CategoriesPage .TagCategory-lastDiscussion .LastDiscussion-content {margin:0}
+  #app .CategoriesPage .TagCategory-lastDiscussion .LastDiscussion {margin:0;flex-wrap:wrap}
+  #app .CategoriesPage .TagCategory-stats {justify-content:flex-start}
+  #app .CategoriesPage .StatWidget-label {font-size:11px}
+  #app .CategoriesPage .TagCategory-alignStart {align-items:flex-start}
+  #app .CategoriesPage .TagCategory-icon {margin-top:4px}
+}
+
+#app .DiscussionPage .DiscussionHero-items {margin:0;padding:0}
+#app .DiscussionPage .DiscussionHero-items .item-title {display:block;margin:6px 0 0}
+#app .DiscussionPage .PostStream-item {margin:0;padding:0;border:0}
+#app .DiscussionPage .CommentPost {background:var(--k-surface);margin:0 0 12px;border:1px solid var(--k-line);border-radius:4px;padding:16px;box-shadow:none}
+#app .DiscussionPage .CommentPost .Post-header {margin:0 0 12px;color:var(--k-muted)}
+#app .DiscussionPage .PostUser-name {font-size:15px;overflow-wrap:anywhere;white-space:normal}
+#app .DiscussionPage .PostUser-name a {color:var(--k-link)}
+#app .DiscussionPage .Post-body {font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+#app .DiscussionPage .Post-body blockquote {margin:12px 0;padding:8px 12px;background:#0c141e;border-left:3px solid #337699;color:#d4e1ec}
+#app .DiscussionPage .Post-body blockquote blockquote {margin:4px 0;padding:4px 8px}
+#app .Page .Post-body :is(pre,table), #app .ChatMessage-content pre {max-width:100%;overflow-x:auto}
+#app .Page .Post-body table {display:block;width:fit-content}
+#app .Page .Post-body pre {padding:12px;background:var(--k-ink);white-space:pre;border:1px solid var(--k-line);color:#d4e9fe}
+#app .Page .Post-body :is(img,video,iframe) {max-width:100%}
+#app .DiscussionPage .Post-actions {margin:12px 0 0;border-top:1px solid var(--k-line)}
+#app .DiscussionPage .Post-actions>ul {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin:0;gap:4px}
+#app .DiscussionPage .Post-actions .Button {min-height:44px}
+#app .DiscussionPage .ReplyPlaceholder {padding:12px;margin:0;background:var(--k-surface);border:1px solid var(--k-line);border-radius:4px}
+#app .DiscussionPage .PostStream {margin-bottom:12px}
+.kz-insignia {display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--k-muted)}
+.kz-insignia picture,.kz-insignia img {display:block;width:116px;max-width:100%;height:auto}
+.kz-insignia img[hidden] {display:none}
+.kz-insignia small {font-size:12px}
+@media(min-width:992px) {
+  #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden) .Post-container {display:block;position:relative;padding-left:168px;min-height:175px}
+  #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden) .Post-side {display:none}
+  #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden) .Post-main {border-left:1px solid var(--k-line);padding-left:20px;margin:0}
+  #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden) .Post-header>ul>.item-user {position:absolute;left:0;top:0;width:152px;margin:0;text-align:center}
+  #app .DiscussionPage .CommentPost .PostUser-name .Post-avatar {position:static;float:none;display:flex;margin:0 auto 10px;--size:64px}
+  #app .DiscussionPage .CommentPost .PostUser-badges {position:static;display:flex;justify-content:center;margin:6px 0}
+  #app .DiscussionPage .PostUser .kz-insignia {justify-content:center}
+  #app .DiscussionPage .CommentPost .Post-header:has(.kz-insignia picture) {min-height:32px}
+  #app .DiscussionPage .CommentPost .Post-container:has(.kz-insignia picture) {min-height:260px}
+}
+@media(max-width:991.98px) {
+  #app .DiscussionPage .CommentPost {padding:12px}
+  #app .DiscussionPage .Post-header>ul {display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;margin:0}
+  #app .DiscussionPage .Post-header>ul>li {margin:0;max-width:100%;white-space:normal}
+  #app .DiscussionPage .Post-body {font-size:15px}
+  .kz-insignia picture {width:92px}
+}
+@media(max-width:767.98px) {
+  #app .DiscussionPage .DiscussionPage-nav>ul {display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-bottom:8px}
+  #app .DiscussionPage .DiscussionPage-nav>ul>li {margin:0;max-width:100%}
+  #app .DiscussionPage .DiscussionPage-nav .Button {font-size:13px;min-height:44px;padding-inline:8px}
+  #app .DiscussionPage .Post-actions .Button {padding-inline:7px}
+}
+#app .DiscussionHero .item-kzBack a {font-size:13px;color:var(--k-link)}
+#app .DiscussionHero .item-kzMeta {color:var(--k-muted)}
+#app .DiscussionHero .item-kzMeta small {font-size:13px}
+#app .DiscussionPage .LastDiscussionUsers .item-lastUser-content {display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}
+#app .DiscussionPage .LastDiscussionUsers .lastUser-visited {display:block;font-size:12px;color:var(--k-muted)}
+#app .DiscussionPage .Post-actions {float:none;width:100%}
+@media(min-width:992px) {
+  #app .DiscussionPage .PostUser {display:block;text-align:center}
+  #app .DiscussionPage .PostUser-name, #app .DiscussionPage .PostUser-name a {display:block;text-align:center;margin:0}
+  #app .DiscussionPage .PostUser-name .username {display:block;white-space:normal;overflow-wrap:anywhere}
+  #app .DiscussionPage .CommentPost .Post-container:has(.kz-insignia picture:nth-of-type(2)) {min-height:350px}
+}
+
+#app.App .UserCard.UserHero {background-color:var(--k-band);margin-bottom:12px;overflow-wrap:anywhere;color:var(--k-text)}
+#app .UserCard.UserHero .darkenBackground {background:linear-gradient(90deg,#0b1a29e8,#102b40be)}
+#app .UserCard.UserHero .container {padding-block:20px}
+#app .UserCard.UserHero .UserCard-profile {display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:16px;text-align:left;padding:0;margin:0}
+#app .UserCard.UserHero .UserCard-avatar {float:none;margin:0;display:block}
+#app .UserCard.UserHero .UserCard-avatar .Avatar {--size:88px;border:2px solid #8caac0}
+#app .UserCard.UserHero .UserCard-content {margin:0;min-width:0;grid-column:2}
+#app .UserCard.UserHero .UserCard-controls {grid-column:3;grid-row:1;position:static;margin:0}
+#app .UserCard.UserHero .UserCard-controls:empty {display:none}
+#app .UserCard.UserHero .UserCard-identity {font-size:22px;line-height:1.25;color:white;margin:0;white-space:normal;overflow-wrap:anywhere}
+#app .UserCard.UserHero .UserCard-info {display:flex;gap:6px 12px;margin:8px 0 0;padding:0;flex-wrap:wrap;color:#e0e9f3;font-size:13px}
+#app .UserCard.UserHero .UserCard-info>li {max-width:100%;padding:0;margin:0;white-space:normal;line-height:1.5}
+#app .UserCard.UserHero .item-bio, #app .UserCard.UserHero .UserBio {flex-basis:100%;width:100%;margin:0;max-width:100%}
+#app .UserCard.UserHero .UserBio-content {white-space:normal;overflow-wrap:anywhere;color:var(--k-text);font-size:14px}
+#app .UserCard--popover {max-height:70dvh;max-width:94vw;overflow:auto}
+#app .SettingsPage .FieldSet {margin:0 0 16px;padding:0;border:0}
+#app .SettingsPage .FieldSet-legend {padding:8px 0;border-bottom:1px solid var(--k-line);font-size:16px;line-height:1.4}
+#app .SettingsPage .NotificationGrid {border-collapse:collapse;width:100%;max-width:100%;table-layout:fixed;background:var(--k-surface);font-size:13px}
+#app .SettingsPage .NotificationGrid :is(td,th) {border:0;border-bottom:1px solid var(--k-line);height:44px;padding:6px 8px;line-height:1.35;background:transparent;color:var(--k-text);vertical-align:middle}
+#app .SettingsPage .NotificationGrid thead {background:var(--k-band)}
+#app .SettingsPage .NotificationGrid tr>:first-child {overflow-wrap:anywhere;width:auto;text-align:left}
+#app .SettingsPage .NotificationGrid tr>:not(:first-child) {width:68px;text-align:center;white-space:nowrap;padding:2px;font-size:12px}
+#app .SettingsPage .NotificationGrid .Checkbox {margin:0;min-height:44px;display:grid;place-items:center}
+#app .SettingsPage .NotificationGrid .Checkbox.disabled {opacity:.65}
+#app .SettingsPage .NotificationGrid .Checkbox:focus-within {outline:2px solid var(--k-link)}
+#app .SettingsPage .NotificationGrid th .icon {display:block;margin:0 0 3px}
+#app .App-composer .Composer {background:var(--k-surface);border-top:1px solid #42617b}
+#app .Composer .TextEditor :is(textarea,.ProseMirror) {font-size:16px;line-height:1.55;overflow-wrap:anywhere;color:var(--k-text)}
+#app .Composer .TextEditor-controls {display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+#app .Composer .TextEditor-controls>li {max-width:100%}
+#app .Composer .DiscussionComposer-title {font-size:16px;min-width:0}
+#app .Composer .kz-count {color:var(--k-muted);font-size:12px;white-space:nowrap}
+#app .Composer .kz-count[data-outside] {color:#ffd283}
+#app .ChatMessage-content,#app .ChatMessage-body {min-width:0;overflow-wrap:anywhere}
+#app .ChatMessage-content img {max-width:100%}
+#app .ChatSidebar-sectionHeader, #app .ChatComposer-shell {background:var(--k-surface);color:var(--k-text)}
+#app .ChatComposer-input {font-size:16px}
+#app .ChatComposer :is(.ChatComposer-send,.ChatComposer-tool) {min-width:44px;min-height:44px}
+#app .ChatComposer {padding-bottom:env(safe-area-inset-bottom,0px)}
+#app .DiscussionPage :is(.PollOption,.PollAnswer,.BestAnswer) {overflow-wrap:anywhere;max-width:100%}
+#modal .Modal :is(.Modal-content,.Modal-header,.Modal-body) {background-color:var(--k-surface);color:var(--k-text)}
+#modal .Modal .FormControl {font-size:16px;min-height:44px}
+#modal .Modal .Modal-close .Button {min-width:44px;min-height:44px}
+#app .NotificationsList .Notification {white-space:normal;overflow-wrap:anywhere}
+#app .NotificationsList .Notification.unread {background-color:var(--k-hover)}
+@media(max-width:767.98px) {
+  #app .UserCard.UserHero .container {padding:16px 12px}
+  #app .UserCard.UserHero .UserCard-profile {gap:8px 12px;align-items:center}
+  #app .UserCard.UserHero .UserCard-content {display:contents}
+  #app .UserCard.UserHero .UserCard-avatar .Avatar {--size:56px}
+  #app .UserCard.UserHero .UserCard-identity {font-size:19px;grid-area:1/2}
+  #app .UserCard.UserHero .UserCard-info,#app .UserCard.UserHero .UserCard-badges {grid-column:1/-1;margin:0}
+  #app .UserCard.UserHero .UserCard-badges {position:static}
+  #app .UserCard.UserHero .UserCard-controls {max-width:96px}
+  #app .SettingsPage .Button {white-space:normal;min-height:44px}
+  #app .SettingsPage .NotificationGrid tr>:not(:first-child) {width:56px}
+  #app .Composer .TextEditor-controls .Button {min-height:44px}
+  #app .Composer .ComposerBody-header {min-width:0;overflow-wrap:anywhere}
+  #app .Composer .TextEditor-controls {padding-bottom:env(safe-area-inset-bottom,0px)}
+  #modal .Modal .Modal-header {padding-inline:48px;overflow-wrap:anywhere}
+}
+@media(max-width:767.98px) {
+  #app .Composer .TextEditor-controls {flex-wrap:nowrap;overflow-x:auto;padding:4px 0;scrollbar-width:thin}
+  #app .Composer .TextEditor-controls>li {flex:none;max-width:none}
+  #app .Composer .TextEditor-toolbar {display:flex;align-items:center;flex-wrap:nowrap;gap:2px}
+  /* Core fixes mobile height at 350px with !important. Respect a shrinking keyboard viewport. */
+  #app .App-composer .Composer.visible:not(.minimized) {height:min(560px,var(--k-vh,100dvh))!important;overflow-y:auto;overscroll-behavior:contain}
+  #app .Composer .TextEditor textarea.TextEditor-editor {min-height:68px}
+  #app .Composer .TextEditor-toolbar .Button {min-width:36px;min-height:40px}
+  #app .Composer .ComposerBody-header .item-kzLength {padding-block:2px;text-align:right}
+  #app .Composer .ComposerBody-header .item-discussionTitle {padding-block:6px}
+  #app .Composer .ComposerBody-header .DiscussionComposer-title {min-height:36px}
+}
+/* The native row uses the tag colour inline. Retain it on the icon and lighten the text. */
+#modal .TagSelectionModal-list .SelectTagListItem {min-height:44px;white-space:normal;overflow-wrap:anywhere}
+#modal .TagSelectionModal-list .SelectTagListItem-name {color:var(--k-text)}
+#modal .TagSelectionModal-list .SelectTagListItem-description {color:var(--k-muted)}
+#modal .TagSelectionModal-list .SelectTagListItem.active {background:var(--k-band)}
+#modal .TagSelectionModal-list .SelectTagListItem.active .SelectTagListItem-name {color:var(--k-link)}
+#modal .TagSelectionModal-form .TagsInput input.FormControl {min-height:32px}

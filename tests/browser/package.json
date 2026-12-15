@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "mithril": "2.3.6",
+    "playwright-core": "1.57.0"
+  }
+}

@@ -1,3 +1,15 @@
+# KUZGUN • Birleşik forum görünümü
+
+Bu dalın tek kurulum dizini [install/kuzgun-unified](install/kuzgun-unified/README-INSTALL.md). **Staging kabulü bekliyor.** [Test kapsamı](docs/acceptance.md) · [Görsel inceleme](docs/design-evidence.md) · [Güvenlik](docs/security-audit.md)
+
+Kaynaklar `src/unified/`, üretilen dosyalar `dist/unified/`. Derleme için `node scripts/unified.mjs build`. Dağıtım alanları ilk iki dosyanın bulunduğu sabit Git revizyonunu kullanır. `node scripts/unified.mjs verify 77d63fefe46653f4b89a57606098e32965b5317a` komutu bu sürümün alanlarını o revizyondan yeniden hesaplar. Geliştirme ve test için [tekrar kılavuzu](tests/replay/README.md).
+
+## Tarihsel notlar
+
+Aşağıdaki eski dağıtım bilgileri ve kurulum talimatları arşivdir. Bu daldaki güncel pakete karıştırmayın.
+
+---
+
 # KUZGUN — Türk Siber Teşkilatı
 
 KUZGUN V7 OBSIDIAN, Flarum 2.x / FreeFlarum için geliştirme dalı. V5.3 STEEL ve V6 kayıtları arşiv niteliğindedir. XenForo esintili, özgün KUZGUN kimliği.

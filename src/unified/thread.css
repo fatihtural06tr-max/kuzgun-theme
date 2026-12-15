@@ -1,0 +1,59 @@
+#app .DiscussionPage .DiscussionHero-items {margin:0;padding:0}
+#app .DiscussionPage .DiscussionHero-items .item-title {display:block;margin:6px 0 0}
+#app .DiscussionPage .PostStream-item {margin:0;padding:0;border:0}
+#app .DiscussionPage .CommentPost {background:var(--k-surface);margin:0 0 12px;border:1px solid var(--k-line);border-radius:4px;padding:16px;box-shadow:none}
+#app .DiscussionPage .CommentPost .Post-header {margin:0 0 12px;color:var(--k-muted)}
+#app .DiscussionPage .PostUser-name {font-size:15px;overflow-wrap:anywhere;white-space:normal}
+#app .DiscussionPage .PostUser-name a {color:var(--k-link)}
+#app .DiscussionPage .Post-body {font-size:16px;line-height:1.65;overflow-wrap:anywhere}
+#app .DiscussionPage .Post-body blockquote {margin:12px 0;padding:8px 12px;background:#0c141e;border-left:3px solid #337699;color:#d4e1ec}
+#app .DiscussionPage .Post-body blockquote blockquote {margin:4px 0;padding:4px 8px}
+#app .Page .Post-body :is(pre,table), #app .ChatMessage-content pre {max-width:100%;overflow-x:auto}
+#app .Page .Post-body table {display:block;width:fit-content}
+#app .Page .Post-body pre {padding:12px;background:var(--k-ink);white-space:pre;border:1px solid var(--k-line);color:#d4e9fe}
+#app .Page .Post-body :is(img,video,iframe) {max-width:100%}
+#app .DiscussionPage .Post-actions {margin:12px 0 0;border-top:1px solid var(--k-line)}
+#app .DiscussionPage .Post-actions>ul {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;margin:0;gap:4px}
+#app .DiscussionPage .Post-actions .Button {min-height:44px}
+#app .DiscussionPage .ReplyPlaceholder {padding:12px;margin:0;background:var(--k-surface);border:1px solid var(--k-line);border-radius:4px}
+#app .DiscussionPage .PostStream {margin-bottom:12px}
+.kz-insignia {display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px;color:var(--k-muted)}
+.kz-insignia picture,.kz-insignia img {display:block;width:116px;max-width:100%;height:auto}
+.kz-insignia img[hidden] {display:none}
+.kz-insignia small {font-size:12px}
+@media(min-width:992px) {
+  #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden) .Post-container {display:block;position:relative;padding-left:168px;min-height:175px}
+  #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden) .Post-side {display:none}
+  #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden) .Post-main {border-left:1px solid var(--k-line);padding-left:20px;margin:0}
+  #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden) .Post-header>ul>.item-user {position:absolute;left:0;top:0;width:152px;margin:0;text-align:center}
+  #app .DiscussionPage .CommentPost .PostUser-name .Post-avatar {position:static;float:none;display:flex;margin:0 auto 10px;--size:64px}
+  #app .DiscussionPage .CommentPost .PostUser-badges {position:static;display:flex;justify-content:center;margin:6px 0}
+  #app .DiscussionPage .PostUser .kz-insignia {justify-content:center}
+  #app .DiscussionPage .CommentPost .Post-header:has(.kz-insignia picture) {min-height:32px}
+  #app .DiscussionPage .CommentPost .Post-container:has(.kz-insignia picture) {min-height:260px}
+}
+@media(max-width:991.98px) {
+  #app .DiscussionPage .CommentPost {padding:12px}
+  #app .DiscussionPage .Post-header>ul {display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;min-width:0;margin:0}
+  #app .DiscussionPage .Post-header>ul>li {margin:0;max-width:100%;white-space:normal}
+  #app .DiscussionPage .Post-body {font-size:15px}
+  .kz-insignia picture {width:92px}
+}
+@media(max-width:767.98px) {
+  #app .DiscussionPage .DiscussionPage-nav>ul {display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding-bottom:8px}
+  #app .DiscussionPage .DiscussionPage-nav>ul>li {margin:0;max-width:100%}
+  #app .DiscussionPage .DiscussionPage-nav .Button {font-size:13px;min-height:44px;padding-inline:8px}
+  #app .DiscussionPage .Post-actions .Button {padding-inline:7px}
+}
+#app .DiscussionHero .item-kzBack a {font-size:13px;color:var(--k-link)}
+#app .DiscussionHero .item-kzMeta {color:var(--k-muted)}
+#app .DiscussionHero .item-kzMeta small {font-size:13px}
+#app .DiscussionPage .LastDiscussionUsers .item-lastUser-content {display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}
+#app .DiscussionPage .LastDiscussionUsers .lastUser-visited {display:block;font-size:12px;color:var(--k-muted)}
+#app .DiscussionPage .Post-actions {float:none;width:100%}
+@media(min-width:992px) {
+  #app .DiscussionPage .PostUser {display:block;text-align:center}
+  #app .DiscussionPage .PostUser-name, #app .DiscussionPage .PostUser-name a {display:block;text-align:center;margin:0}
+  #app .DiscussionPage .PostUser-name .username {display:block;white-space:normal;overflow-wrap:anywhere}
+  #app .DiscussionPage .CommentPost .Post-container:has(.kz-insignia picture:nth-of-type(2)) {min-height:350px}
+}
