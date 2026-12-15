@@ -1,0 +1,243 @@
+/* KUZGUN OBSIDIAN — standalone, graphite / royal navy, native forum layout */
+body:has(> #kz-brand){
+ --k-ink:#111113;--k-surface:#202024;--k-panel:#18181b;--k-band:#173c68;--k-deep:#101c2c;--k-hover:#292d35;--k-line:#383b41;--k-link:#9bc8fc;--k-blue:#79b2ff;--k-text:#f4f4f6;--k-muted:#b8bac4;
+ --body-bg:var(--k-ink);--text-color:var(--k-text);--heading-color:var(--k-text);--muted-color:var(--k-muted);--muted-more-color:#a7aab5;--link-color:var(--k-link);
+ --header-bg:#101c2c;--header-color:#fff;--header-control-color:#dce6f4;--control-bg:#2d3036;--control-color:#e0e2e9;--control-primary-bg:#285e9d;--control-primary-color:#fff;--primary-color:#285e9d;--secondary-color:#29374b;--overlay-bg:#1a1a20;--discussion-title-color:#e8edf5;--discussion-list-item-bg-hover:#292d35;--code-bg:#14161a;--code-color:#e1e8f0;
+ color:var(--k-text);background:var(--k-ink);color-scheme:dark;font-family:system-ui,-apple-system,"Segoe UI",sans-serif
+}
+body:has(> #kz-brand) :focus-visible{outline:2px solid var(--k-blue);outline-offset:2px}
+#app.App :is(.Page-content,.Page-main,.Post-main,.DiscussionListItem-main){min-width:0}
+#app.App :is(.App-header,.App-navigation){background:#101c2c;border-bottom:1px solid #304b6a;box-shadow:none}
+#app .Header-controls .kz-link{color:#dfe8f4;font-size:13px}
+#app .Header-controls .kz-link[aria-current]{color:#91c4ff}
+#app .Button--primary:not(.disabled):not(:disabled){background:#285e9d;color:white}
+#app .Button:not(.disabled):not(:disabled){color:var(--control-color)}
+#app .Button--primary:not(.disabled):not(:disabled){color:#fff}
+#app :is(.Dropdown-menu,.Search-results){background:#23242a;color:var(--k-text);border-color:var(--k-line)}
+#app .Dropdown-menu>li>a{color:var(--k-text)}
+#app .FormControl{background:#16171b;border:1px solid #41434b;color:var(--k-text)}
+#kz-brand{display:flex;justify-content:center;align-items:center;background:#0b1728;border-bottom:3px solid #397cc3;padding:12px 16px}
+#kz-brand a{display:flex;align-items:center;gap:12px;width:100%;max-width:1200px;color:#fff;text-decoration:none;min-width:0}
+#kz-brand img{width:66px;height:auto;border-radius:50%;flex:none}
+.kz-wordmark{min-width:0}
+.kz-wordmark>span:first-child{display:flex;align-items:center;gap:10px}
+.kz-wordmark strong{font:700 33px/1 Georgia,serif;letter-spacing:1px;color:white}
+.kz-wordmark small{border-left:1px solid #536c8b;padding-left:10px;font-size:11px;line-height:1.3;color:#d0dced}
+.kz-lines{display:block;margin-top:6px;font:italic 13px/1.2 Georgia,serif;color:#bdcce0}
+#kz-brand button,#kz-brand [hidden],#kz-end[hidden],#kz-mobile:empty{display:none!important}
+#app .Page-hero :is(.TagHero,.DiscussionHero,.WelcomeHero){margin:0;text-align:left;background:#181b22;border:0;border-bottom:1px solid #3a414b;color:var(--k-text)}
+#app .Page-hero .container{padding-block:18px}
+#app .Hero-title{font-size:23px;line-height:1.25;font-weight:700;color:#fff;margin:0;overflow-wrap:anywhere}
+#app .Hero-subtitle{font-size:13px;color:var(--k-muted);line-height:1.45;margin:5px 0 0}
+#app .TagsLabel{white-space:normal}
+#app .TagLabel{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+#app .CategoriesPage .TagCategoryList,#app .CategoriesPage .TagCategory-subTagList{list-style:none;margin:0;padding:0}
+#app .CategoriesPage .TagCategoryList{background:#202024}
+#app .CategoriesPage :is(.ParentCategory,.SubCategory){margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+#app .CategoriesPage .SubCategory+.SubCategory{border-top:1px solid #383b41}
+#app .CategoriesPage .TagCategory-content{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;padding:11px 14px;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none;background:transparent!important;color:var(--k-text)}
+#app .CategoriesPage .ParentCategory>.TagCategory-content{background:#173c68!important;border-block:1px solid #365e8a;padding:9px 14px}
+#app .CategoriesPage .ParentCategory>.TagCategory-content .TagCategory-name{color:#fff;font-size:14px;font-weight:700;letter-spacing:.2px;text-align:left}
+#app .CategoriesPage .TagCategory-alignStart{display:flex;align-items:center;flex:1;gap:10px;min-width:0;max-width:none;justify-content:flex-start}
+#app .CategoriesPage .TagCategory-main{flex:1;min-width:0;padding:0;margin:0;text-align:left}
+#app .CategoriesPage .TagCategory-name{font-size:15px;line-height:1.3;font-weight:650;color:#a6ceff;opacity:1;overflow-wrap:anywhere;text-align:left}
+#app .CategoriesPage .TagCategory-description{font-size:12px;line-height:1.45;color:#b8bac4;opacity:1;margin:3px 0 0;text-align:left}
+#app .CategoriesPage .TagCategory-icon{display:flex;align-items:center;justify-content:center;width:30px;flex:0 0 30px;min-width:0;margin:0;padding:0}
+#app .CategoriesPage .TagCategory-icon:empty{display:none}
+#app .CategoriesPage .TagCategory-icon .CategoryIcon{color:#789dca!important;font-size:21px}
+#app .CategoriesPage .TagCategory-icon .icon-background{opacity:0}
+#app .CategoriesPage .TagCategory-alignEnd{display:flex;align-items:center;justify-content:flex-end;gap:8px 14px;min-width:0;margin:0;max-width:54%;flex-wrap:wrap}
+#app .CategoriesPage .TagCategory-stats{display:flex;align-items:center;gap:12px;margin:0;padding:0;min-width:0}
+#app .CategoriesPage .StatWidget{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:48px;margin:0;padding:0;border:0;font-size:13px;color:#e4e5ec}
+#app .CategoriesPage .StatWidget-label,#app .CategoriesPage .LastDiscussion-bottomRow{font-size:11px;color:#a7aab5}
+#app .CategoriesPage .TagCategory-lastDiscussion{width:185px;min-width:0;margin:0;padding:0;border:0}
+#app .CategoriesPage .LastDiscussion{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;min-width:0}
+#app .CategoriesPage .LastDiscussion-content{min-width:0;text-align:left;overflow-wrap:anywhere}
+#app .CategoriesPage .LastDiscussion-topRow{font-size:12px;color:#a6ceff;font-weight:600}
+#app .CategoriesPage .LastDiscussion-bottomRow{display:flex;gap:3px 5px;flex-wrap:wrap;justify-content:flex-start}
+#app .CategoriesPage .LastDiscussion-bottomRow a{color:#c4c6ce}
+#app .CategoriesPage .TagCategory-toggleArrow{min-width:40px;min-height:40px}
+#app .FofWidgets-WidgetSection .FofWidgets-Widget{margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:#18181b;border-bottom:1px solid #383b41}
+#app .FofWidgets-Widget .FofWidgets-Widget-title{background:#25262c;color:#e0e5ed;margin:0;padding:9px 12px;font-size:13px;font-weight:650}
+#app .FofWidgets-Widget .FofWidgets-Widget-content{padding:9px 12px;color:#b8bac4;background:transparent;overflow-wrap:anywhere}
+#app .FofWidgets-Widget[data-kz-empty=true],#app .FofWidgets-Widget[data-kz-ancillary=true],#app .FofWidgets-Widget:has(.FofWidgets-Widget-content:empty),#app .FofWidgets-startTop:empty{display:none}
+.kz-feed{margin:10px 0;background:#18181b;border:0;border-bottom:1px solid #383b41}
+.kz-feed header{display:flex;align-items:center;padding:0 10px;background:#173c68;color:white}
+.kz-feed h2{font-size:14px;flex:1;margin:0}
+.kz-feed button{background:none;border:0;color:inherit;min-height:40px;min-width:40px;font:inherit}
+.kz-feed nav{display:flex;gap:0;border-bottom:1px solid #383b41;color:var(--k-muted);font-size:12px}
+.kz-feed nav button{flex:1;padding:4px 2px}
+.kz-feed [aria-pressed=true]{color:#a6ceff;box-shadow:inset 0 -2px #79b2ff}
+.kz-feed .kz-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 8px;padding:9px 10px;border-bottom:1px solid #383b41;color:#a6ceff;text-decoration:none}
+.kz-feed .kz-row strong{font-size:13px}
+.kz-feed .kz-row span,.kz-feed p{font-size:11px;color:var(--k-muted)}
+.kz-feed p{margin:0;padding:8px 10px}
+#app .IndexPage .IndexPage-toolbar{margin:0;padding:8px 0;border-bottom:1px solid #3b3c42}
+#app .DiscussionList-discussions{background:#202024;border:0;margin:0;padding:0;border-radius:0}
+#app .DiscussionList-discussions>li{border-bottom:1px solid #383b41}
+#app .DiscussionList-discussions>li:last-child{border-bottom:0}
+#app .DiscussionListItem{margin:0;border:0;border-radius:0;box-shadow:none}
+#app .DiscussionListItem .DiscussionListItem-content{background:#202024;border:0;border-radius:0;box-shadow:none}
+#app .DiscussionListItem .DiscussionListItem-title{font-size:16px;color:#c7deff;line-height:1.3;font-weight:650;white-space:normal;overflow-wrap:anywhere}
+#app .DiscussionListItem .DiscussionListItem-content.unread .DiscussionListItem-title{color:#9fcaff;font-weight:750}
+#app .DiscussionListItem .DiscussionListItem-info{color:#b8bac4;font-size:12px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+#app .DiscussionListItem .TagLabel,#app .DiscussionListItem .TagLabel-text,#app .DiscussionListItem .TagLabel .icon{background:transparent;color:#b8bac4!important;font-size:11px;font-weight:400}
+#app .DiscussionListItem .DiscussionListItem-count{color:#b8bac4;background:transparent}
+#app .DiscussionPage .DiscussionHero{background:#141f2e}
+#app .DiscussionPage .DiscussionHero-items{margin:0;padding:0;min-width:0}
+#app .DiscussionPage .DiscussionHero-items .item-title{display:block;margin:8px 0 3px}
+#app .DiscussionPage .DiscussionHero-title{color:white;font-size:25px;line-height:1.25;font-weight:700;overflow-wrap:anywhere}
+#app .DiscussionHero .TagLabel,#app .DiscussionHero .TagLabel-text,#app .DiscussionHero .TagLabel .icon{background:transparent!important;color:#a6ceff!important;font-size:11px;padding:0}
+#app .DiscussionHero .item-kzMeta small{color:#b8c4d5;font-size:12px}
+#app .DiscussionPage .DiscussionPage-nav .Button:not(.disabled):not(:disabled){color:#dce2ed}
+#app .DiscussionPage .PostStream{margin:0;background:#202024;border:0}
+#app .DiscussionPage .PostStream-item{margin:0;padding:0;border:0}
+#app .DiscussionPage .CommentPost{margin:0;padding:14px;border:0;border-bottom:1px solid #494c53;border-radius:0;box-shadow:none;background:#202024;min-height:0}
+#app .DiscussionPage .Post-header{font-size:12px;color:#b8bac4;margin:0 0 10px}
+#app .DiscussionPage .Post-header a{color:#b8bac4}
+#app .DiscussionPage .PostUser-name,#app .DiscussionPage .PostUser-name a{color:#a6ceff;font-size:15px;font-weight:650;overflow-wrap:anywhere;white-space:normal}
+#app .DiscussionPage .Post-body{color:#f4f4f6;font-size:15px;line-height:1.7;overflow-wrap:anywhere}
+#app .DiscussionPage .Post-body>p:last-child{margin-bottom:8px}
+#app .DiscussionPage .Post-body blockquote{border:0;border-left:3px solid #6999d0;background:#16191e;border-radius:0;color:#d7dbe3;margin:10px 0;padding:8px 10px}
+#app .Post-body :is(img,video,iframe){max-width:100%}
+#app .Post-body :is(pre,table){max-width:100%;overflow-x:auto}
+#app .DiscussionPage .Post-actions{float:none;clear:both;width:100%;margin:0;padding:3px 0;border-top:1px solid #383b41}
+#app .DiscussionPage .Post-actions>ul{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0;margin:0;padding:0}
+#app .DiscussionPage .Post-actions>ul>li{margin:0}
+#app .DiscussionPage .Post-actions .Button{min-height:40px;color:#cbd6e6;font-size:12px}
+#app .DiscussionPage .Post-footer:not(:empty){display:block;height:auto;margin:0 0 6px}
+#app .DiscussionPage .ReplyPlaceholder{width:100%;min-height:0;margin:0;padding:11px 12px;border:0;border-radius:0;background:#191a1e;color:#b8bac4}
+#app .DiscussionPage .MoreDiscussions{border:0;margin:12px 0 0}
+#app .DiscussionPage .MoreDiscussions-title{background:#173c68;color:#fff;margin:0;padding:8px 10px;font-size:14px;font-weight:650}
+#app .DiscussionPage [data-kz-self-topic=true],#app .DiscussionPage [data-kz-self-section=true]{display:none!important}
+.kz-insignia{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11px;color:var(--k-muted)}
+.kz-insignia picture,.kz-insignia img{display:block;width:116px;height:auto;max-width:100%}
+.kz-insignia img[hidden]{display:none}
+#app .UserCard.UserHero{background-color:#142942;color:var(--k-text);margin:0;border-bottom:1px solid #365e8a;box-shadow:none;border-radius:0}
+#app .UserCard.UserHero .darkenBackground{background:linear-gradient(90deg,#101c2cda,#172a4699)}
+#app .UserCard.UserHero .UserCard-identity{color:#fff;overflow-wrap:anywhere;white-space:normal;font-size:22px}
+#app .UserCard.UserHero .UserCard-info{color:#d0d9e7;font-size:13px;line-height:1.5}
+#app .UserCard.UserHero :is(.UserBio,.UserBio-content,.UserCard-info>li){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#app .UserCard--popover{max-width:94vw;max-height:75dvh;overflow:auto}
+#app .SettingsPage .FieldSet{margin:0 0 14px;padding:0;border:0}
+#app .SettingsPage .FieldSet-legend{border-bottom:1px solid #383b41;padding:10px 0}
+#app .SettingsPage .NotificationGrid{width:100%;max-width:100%;table-layout:fixed;font-size:12px}
+#app .SettingsPage .NotificationGrid :is(td,th){padding:6px;border-bottom:1px solid #383b41;overflow-wrap:anywhere}
+#app .SettingsPage .NotificationGrid tr>:not(:first-child){width:56px}
+#app .Composer{background:#202024;border-top:1px solid #536c8b}
+#app .Composer .TextEditor :is(textarea,.ProseMirror){font-size:16px;line-height:1.55;overflow-wrap:anywhere}
+#app .Composer .DiscussionComposer-title{font-size:16px;min-width:0}
+#app .Composer .kz-count{font-size:11px;color:var(--k-muted)}
+#modal .Modal :is(.Modal-content,.Modal-header,.Modal-body){background:#202024;color:var(--k-text)}
+#modal .Modal .FormControl{font-size:16px}
+#app .NotificationsList .Notification{white-space:normal;overflow-wrap:anywhere}
+#app .ChatMessage-content,#app .ChatMessage-body{min-width:0;overflow-wrap:anywhere}
+#app .ChatMessage-content img{max-width:100%}
+#kz-end{background:#0b1728;border-top:1px solid #365e8a;padding:13px 12px;color:#bdc8d8;font-size:12px}
+.kz-footer-inner{max-width:1200px;margin:auto;text-align:center}
+.kz-footer-inner strong{color:white;font-size:12px}
+.kz-footer-inner nav{display:flex;justify-content:center;flex-wrap:wrap;gap:0 13px}
+.kz-footer-inner nav a{min-height:40px;display:inline-flex;align-items:center;color:#a6ceff;text-decoration:none}
+#kz-end p{margin:4px 0;font-size:11px;line-height:1.45}
+#kz-mobile,body.ChatFullPage :is(#kz-brand,#kz-end){display:none}
+@media(min-width:768px){
+ #app .DiscussionPage .DiscussionPage-discussion>.container{grid-gap:24px;grid-template-columns:minmax(0,1fr) 175px}
+ #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden){padding-left:100px}
+ #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden):has(.Post-container>.Post-side){padding-left:12px}
+ #app .DiscussionPage .CommentPost:not(.editing,.Post--hidden):has(.Post-container>.Post-side) .Post-container{display:grid;grid-template-columns:145px minmax(0,1fr);align-items:stretch;gap:0;padding:0}
+ #app .DiscussionPage .CommentPost .Post-container>.Post-side{position:static;float:none;min-width:0;width:auto;margin:0;padding:8px;background:#191a1e}
+ #app .DiscussionPage .CommentPost:has(.Post-container>.Post-side) .Post-main{min-width:0;padding:4px 0 4px 14px;margin:0;border-left:1px solid #383b41}
+ #app .DiscussionPage .Post-side .kz-insignia{justify-content:center}
+ #app .DiscussionPage .CommentPost:has(.Post-side .kz-insignia) .PostUser .kz-insignia{display:none}
+}
+@media(min-width:1200px){#app.App :is(.Page-container,.Page-hero .container,.App-header .container){width:96%;max-width:1240px}}
+@media(hover:hover) and (pointer:fine){
+ #app .CategoriesPage .SubCategory>.TagCategory-content:hover{background:#292d35!important}
+ #app .DiscussionListItem .DiscussionListItem-content:hover{background:#292d35}
+}
+@media(max-width:767.98px){
+ #kz-brand{padding:8px 10px}
+ #kz-brand img{width:48px}
+ #kz-brand a{gap:9px}
+ .kz-wordmark>span:first-child{gap:6px}
+ .kz-wordmark strong{font-size:clamp(19px,6vw,25px);letter-spacing:.5px}
+ .kz-wordmark small{font-size:9px;padding-left:6px}
+ .kz-lines{font-size:11px;margin-top:4px}
+ #app.App .App-titleControl{left:var(--kz-title-left,85px)!important;right:auto!important;width:var(--kz-title-width,calc(100vw - 175px))!important;max-width:100%;margin:0!important;min-width:0}
+ #app.App .App-titleControl>.Button,#app.App .App-titleControl>.Dropdown-toggle{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;max-width:100%;min-width:0;padding:0 3px!important;font-size:13px}
+ #app.App .App-titleControl :is(.Button-label,.Button-labelText){display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #app.App .App-titleControl :is(.Button-icon,.Button-caret){flex:none}
+ #app.App{min-height:0;padding-bottom:0}
+ #app.App .App-content{min-height:0;padding-bottom:8px}
+ #app .Page-hero .container{padding:12px 10px}
+ #app .Hero-title{font-size:20px}
+ #app .Hero-subtitle{font-size:12px}
+ #app .CategoriesPage .Page-content{padding-inline:0}
+ #app .CategoriesPage .Page-container{padding-inline:0}
+ #app .CategoriesPage .ParentCategory>.TagCategory-content{display:flex;flex-wrap:nowrap;padding:8px 10px;gap:4px}
+ #app .CategoriesPage .ParentCategory>.TagCategory-content .TagCategory-description,#app .CategoriesPage .ParentCategory>.TagCategory-content>.TagCategory-alignEnd{display:none}
+ #app .CategoriesPage .ParentCategory>.TagCategory-content .TagCategory-name{font-size:13px;text-align:left}
+ #app .CategoriesPage .SubCategory>.TagCategory-content{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;padding:9px 10px}
+ #app .CategoriesPage .TagCategory-alignStart{align-items:flex-start}
+ #app .CategoriesPage .TagCategory-icon{margin-top:2px}
+ #app .CategoriesPage .TagCategory-name{font-size:14px}
+ #app .CategoriesPage .TagCategory-description{font-size:12px;line-height:1.35}
+ #app .CategoriesPage .SubCategory .TagCategory-alignEnd{margin:0 0 0 40px;max-width:none;gap:3px 7px;justify-content:flex-start}
+ #app .CategoriesPage .TagCategory-stats{width:auto;justify-content:flex-start;flex-wrap:wrap;gap:7px}
+ #app .CategoriesPage .StatWidget{flex-direction:row;min-width:0;gap:3px;font-size:11px}
+ #app .CategoriesPage .TagCategory-lastDiscussion{width:auto;flex:1 1 100%}
+ #app .CategoriesPage .TagCategory-lastDiscussion.empty{display:none}
+ #app .CategoriesPage .LastDiscussion-content{display:flex;flex-wrap:wrap;gap:2px 6px}
+ #app .CategoriesPage .LastDiscussion-topRow{order:-1}
+ #app .IndexPage .Page-content{padding-inline:0}
+ #app .IndexPage .Page-container{padding-inline:0}
+ #app .IndexPage .IndexPage-toolbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;padding:7px 10px}
+ #app .IndexPage .IndexPage-toolbar-action{float:none;margin:0}
+ #app :is(.IndexPage,.DiscussionPage) .DiscussionList{margin:0}
+ /* Flarum's core negative float margins are removed only inside topic rows. Real extension counters use a second line. */
+ #app .DiscussionListItem .DiscussionListItem-content{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:start;gap:3px 8px;padding:9px 10px}
+ #app .DiscussionListItem .DiscussionListItem-content>*{min-width:0}
+ #app .DiscussionListItem .DiscussionListItem-author{float:none;grid-column:1;grid-row:1;margin:0}
+ #app .DiscussionListItem .DiscussionListItem-author .Avatar{--size:32px;width:32px;height:32px;line-height:32px}
+ #app .DiscussionListItem .DiscussionListItem-badges{float:none;grid-column:1;grid-row:1;align-self:start;justify-self:end;width:28px;margin:0;z-index:1}
+ #app .DiscussionListItem .DiscussionListItem-main{grid-column:2;grid-row:1;display:block;width:auto;min-width:0;margin:0;padding:0}
+ #app .DiscussionListItem .DiscussionListItem-title{font-size:15px;margin:0 0 3px}
+ #app .DiscussionListItem .DiscussionListItem-info{display:flex;flex-wrap:wrap;gap:2px 6px;white-space:normal;overflow:visible;font-size:11px}
+ #app .DiscussionListItem .DiscussionListItem-info .item-tags{position:static;max-width:100%;flex:1 1 100%;margin:0}
+ #app .DiscussionListItem .DiscussionListItem-content>.kz-metrics{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:11px;color:#c0c4cf}
+ #app .DiscussionListItem .DiscussionListItem-count{float:none;position:static;display:inline-flex;margin:0;padding:0;min-width:0;width:auto;line-height:1.5;background:transparent}
+ #app .DiscussionListItem .DiscussionListItem-count:before{display:none}
+ #app .DiscussionListItem .DiscussionListItem-content>:not(.DiscussionListItem-author,.DiscussionListItem-badges,.DiscussionListItem-main,.kz-metrics){grid-column:2;float:none;position:static;justify-self:start;margin:0;max-width:100%}
+ #app .DiscussionPage .DiscussionPage-discussion>.container{padding:0}
+ #app .DiscussionPage .DiscussionPage-nav{margin:0;padding:4px 8px;border:0;border-bottom:1px solid #383b41}
+ #app .DiscussionPage .DiscussionPage-nav>ul{display:flex;flex-wrap:wrap;align-items:center;gap:3px;margin:0;padding:0}
+ #app .DiscussionPage .DiscussionPage-nav>ul>li{min-width:0;max-width:100%;margin:0}
+ #app .DiscussionPage .DiscussionPage-nav>ul>li:has(.LastDiscussionUsers),#app .DiscussionPage .DiscussionPage-nav .LastDiscussionUsers{display:none!important}
+ #app .DiscussionPage .DiscussionPage-nav .Button{min-height:36px;font-size:12px;padding-inline:7px}
+ #app .DiscussionPage .DiscussionHero-title{font-size:23px}
+ #app .DiscussionPage .DiscussionPage-stream{margin:0;padding:0}
+ #app .DiscussionPage .PostStream{background:#202024}
+ #app .DiscussionPage .CommentPost{padding:0;margin:0}
+ #app .DiscussionPage .CommentPost .Post-header{background:#191a1e;padding:8px 10px;margin:0;border-bottom:1px solid #383b41}
+ #app .DiscussionPage .Post-header>ul{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:0;padding:0}
+ #app .DiscussionPage .Post-header>ul>li{margin:0;max-width:100%;white-space:normal}
+ #app .DiscussionPage .Post-header>ul>.item-user{flex:1 1 100%}
+ #app .DiscussionPage .PostUser .PostUser-avatar{position:static;margin-right:6px;vertical-align:middle}
+ #app .DiscussionPage .PostUser-name{display:inline;font-size:14px}
+ #app .DiscussionPage .CommentPost .Post-body{padding:10px 10px 0;font-size:15px}
+ #app .DiscussionPage .CommentPost .Post-footer:not(:empty){padding:0 10px}
+ #app .DiscussionPage .Post-actions{padding:2px 8px}
+ #app .DiscussionPage .Post-actions .Button{padding-inline:6px}
+ #app .DiscussionPage .Post-side .kz-insignia{display:none}
+ #app .DiscussionPage .ReplyPlaceholder{padding:12px 10px}
+ #app .UserCard.UserHero .container{padding:12px 10px}
+ #app .UserCard.UserHero .UserCard-identity{font-size:19px}
+ #app .Composer .TextEditor-toolbar{max-width:100%;overflow-x:auto}
+ #app .App-composer .Composer.visible:not(.minimized){max-height:var(--k-vh,100dvh);overflow-y:auto}
+ #kz-mobile nav{display:flex;position:fixed;inset:auto 0 0;background:#101c2c;border-top:1px solid #365e8a;z-index:calc(var(--zindex-header,1000) - 1);padding-bottom:env(safe-area-inset-bottom,0px)}
+ #kz-mobile :is(a,button){display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:52px;padding:4px 1px;background:none;border:0;color:#c0cddd;text-decoration:none;font:500 10px/1.15 system-ui,sans-serif;text-align:center}
+ #kz-mobile i{font-size:17px}
+ #kz-mobile [aria-current]{color:#9bc8fc;box-shadow:inset 0 2px #79b2ff}
+ body:not(.ChatFullPage,.drawerOpen,.modal-open):not(:has(.Composer.visible,.Modal,.Dropdown.open,.ChatDrawer--open,:is(input,textarea,[contenteditable=true]):focus)) #kz-mobile:not(:empty){display:block}
+ body:not(.ChatFullPage,.drawerOpen,.modal-open):not(:has(.Composer.visible,.Modal,.Dropdown.open,.ChatDrawer--open,:is(input,textarea,[contenteditable=true]):focus)):has(#kz-mobile nav){padding-bottom:calc(54px + env(safe-area-inset-bottom,0px))}
+}
