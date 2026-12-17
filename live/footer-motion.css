@@ -112,3 +112,24 @@ body:has(#kg-art-banner .kg-art-toggle input:checked) #kg-live-footer::before,
 body:has(#kg-art-banner .kg-art-toggle input:checked) #kg-live-footer .kg-live-footer-logo img,
 body:has(#kg-motion:checked) #kg-live-footer::before,
 body:has(#kg-motion:checked) #kg-live-footer .kg-live-footer-logo img {animation:none}
+
+/* Metallic monochrome navigation icons; no icon font or external requests. */
+@supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+  #kg-live-footer nav a {gap: 8px; align-items: center;}
+  #kg-live-footer nav a::before {
+    content: ""; display: inline-block; flex: 0 0 16px; width: 16px; height: 16px;
+    background: linear-gradient(145deg,#f0f2f4 0%,#a3aab1 47%,#d6dbe0 72%,#828b94 100%);
+    -webkit-mask: var(--kg-footer-icon) center / contain no-repeat;
+    mask: var(--kg-footer-icon) center / contain no-repeat;
+  }
+  #kg-live-footer nav a[href^="https://www.instagram.com/"]::before {flex-basis: 20px;width: 20px;height: 20px;}
+  #kg-live-footer nav a[href="/"] {--kg-footer-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2010%209-7%209%207v10h-6v-6H9v6H3z%22%2F%3E%3C%2Fsvg%3E");}
+  #kg-live-footer nav a[href="/tags"] {--kg-footer-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E");}
+  #kg-live-footer nav a[href="/all"] {--kg-footer-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M8%205h13M8%2012h13M8%2019h13M3%205h.01M3%2012h.01M3%2019h.01%22%2F%3E%3C%2Fsvg%3E");}
+  #kg-live-footer nav a[href="/all?sort=latest"] {--kg-footer-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M21%2011.5a8.5%208.5%200%200%201-8.5%208.5H4l2-5A8.5%208.5%200%201%201%2021%2011.5Z%22%2F%3E%3Cpath%20d%3D%22M9%2010h6m-6%204h4%22%2F%3E%3C%2Fsvg%3E");}
+  #kg-live-footer nav a[href="/all?sort=newest"] {--kg-footer-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%2216%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%208v8m-4-4h8%22%2F%3E%3C%2Fsvg%3E");}
+  #kg-live-footer nav a[href="#kg-art-banner"] {--kg-footer-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2012l7-7%207%207M12%205v15%22%2F%3E%3C%2Fsvg%3E");}
+  #kg-live-footer nav a[href^="https://www.instagram.com/"] {--kg-footer-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M17.5%206.5h.01%22%2F%3E%3C%2Fsvg%3E");}
+  @media (hover:hover) {#kg-live-footer nav a:hover::before {background:#f1f3f5;}}
+  @media (max-width:360px) {#kg-live-footer nav a {gap:6px;} #kg-live-footer nav a::before {flex-basis:14px;width:14px;height:14px;}}
+}
