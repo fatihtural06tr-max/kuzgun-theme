@@ -1,0 +1,52 @@
+/* KUZGUN Discussion V1 — topic page only; preserve native post controls. */
+.DiscussionPage .DiscussionHero {
+  background: var(--kg-head,#222426);
+  color: var(--kg-ink,#ecedef);
+  border-bottom: 1px solid var(--kg-line,#34373a);
+  text-align: left;
+}
+.DiscussionPage .DiscussionHero .container {padding-block: 14px;min-width:0}
+.DiscussionPage .DiscussionHero .Hero-title {font-size:clamp(19px,3vw,26px);font-weight:700;line-height:1.4;margin:8px 0 0;overflow-wrap:anywhere}
+.DiscussionPage .DiscussionHero .TagsLabel {display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px;max-width:100%;background:none!important}
+.DiscussionPage .DiscussionHero .TagLabel,
+.DiscussionPage .DiscussionHero .TagLabel-text {
+  color:var(--kg-ink,#ecedef)!important;background:transparent!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  font-size:12px!important;font-weight:500!important;padding:0!important;white-space:normal!important;
+}
+.DiscussionPage .DiscussionHero .TagLabel .icon {display:none!important}
+.DiscussionPage .DiscussionHero .TagLabel+.TagLabel::before {content:"›";color:var(--kg-dim,#929aa2);margin-inline:5px}
+.DiscussionPage .DiscussionPage-nav .Button:not(.Button--primary):not(.Button--danger) {
+  background:var(--kg-head,#222426);color:var(--kg-ink,#ecedef);
+  border:1px solid var(--kg-line,#34373a);box-shadow:none;border-radius:3px;
+}
+.DiscussionPage .DiscussionPage-nav .Button--primary {color:var(--kg-base,#101112);background:var(--kg-accent,#c9d0d5)}
+.DiscussionPage .DiscussionPage-nav .Button:focus-visible {outline:2px solid var(--kg-accent,#c9d0d5);outline-offset:2px}
+.DiscussionPage .DiscussionPage-stream {min-width:0}
+.DiscussionPage .PostStream-item {border-bottom:1px solid var(--kg-line,#34373a)}
+.DiscussionPage .Post-body {color:var(--kg-ink,#ecedef);overflow-wrap:anywhere;line-height:1.65}
+.DiscussionPage .Post-header .username {color:var(--kg-ink,#ecedef);font-weight:650}
+.DiscussionPage .Post-actions .Button:not(.Button--primary):not(.Button--danger) {color:var(--kg-accent,#c9d0d5)}
+.DiscussionPage .FofWidgets-WidgetSection {display:none!important}
+/* The optional last-viewers history is a sidebar feature, not post content. */
+@media (max-width:767px) {
+  .DiscussionPage .DiscussionHero .container {padding:12px 14px}
+  .DiscussionPage .DiscussionHero .Hero-title {font-size:20px}
+  .DiscussionPage .DiscussionHero .item-tags {margin:0}
+  .DiscussionPage .DiscussionPage-nav :is(fieldset.LastDiscussionUsers,fieldset.LastUsers),
+  .DiscussionPage .DiscussionPage-nav li:has(fieldset.LastDiscussionUsers),
+  .DiscussionPage .DiscussionPage-nav li:has(fieldset.LastUsers) {display:none!important}
+  /* Do not alter the core mobile scrubber or header dropdown. */
+  .DiscussionPage .DiscussionPage-nav:not(.App-titleControl) > ul {
+    margin:0;padding:0;list-style:none;
+  }
+  .DiscussionPage .DiscussionPage-nav:not(.App-titleControl) > ul > li:not(.item-scrubber) {
+    min-width:0;max-width:100%;box-sizing:border-box;
+  }
+  .DiscussionPage .DiscussionPage-nav .Button:not(.Button--icon) {
+    min-height:36px;max-width:100%;
+  }
+  .DiscussionPage .DiscussionPage-nav .ButtonGroup {max-width:100%}
+  .DiscussionPage .DiscussionPage-stream {width:auto;max-width:100%;min-width:0;margin-inline:0}
+  .DiscussionPage .Post-body {font-size:14px}
+}
