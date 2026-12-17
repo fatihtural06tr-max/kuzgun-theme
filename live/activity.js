@@ -10,7 +10,7 @@
   const nav=el('div','kg-a-tabs'), list=el('ul','kg-a-list'), state=el('div','kg-a-state'), more=el('a','kg-a-more','Tüm konuları görüntüle');
   state.setAttribute('role','status');state.setAttribute('aria-live','polite');
   panel.append(nav,list,state,more);
-  let current=0, seq=0, ready=false, started=false, hidden=null, pending=false, controller=null;
+  let seq=0, ready=false, started=false, hidden=null, pending=false, controller=null;
   const buttons=tabs.map((t,i)=>{const b=el('button','',t.label);b.type='button';b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>load(i));nav.append(b);return b;});
   function replaceSticky(){
     if(hidden&&!hidden.isConnected)hidden=null;
@@ -39,7 +39,7 @@
     const name=String(user.displayName||user.username||'Üye');
     const n=el('span','kg-a-avatar',name.slice(0,1).toLocaleUpperCase('tr'));
     n.setAttribute('aria-hidden','true');
-    try{const u=new URL(user.avatarUrl,location.origin);if(u.origin===location.origin&&/^https?:$/.test(u.protocol)){const im=el('img');im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.addEventListener('error',()=>{n.textContent=name.slice(0,1).toLocaleUpperCase('tr');},{once:true});im.src=u.href;n.replaceChildren(im);}}catch{}
+    try{if(typeof user.avatarUrl!=='string'||!user.avatarUrl)return n;const u=new URL(user.avatarUrl,location.origin);if(u.origin===location.origin&&/^https?:$/.test(u.protocol)){const im=el('img');im.alt='';im.loading='lazy';im.referrerPolicy='no-referrer';im.addEventListener('error',()=>{n.textContent=name.slice(0,1).toLocaleUpperCase('tr');},{once:true});im.src=u.href;n.replaceChildren(im);}}catch{}
     return n;
   }
   function render(data,tab){
@@ -54,7 +54,7 @@
     list.replaceChildren(frag);state.textContent=rows.length?'':'Henüz gösterilecek konu yok.';state.hidden=!!rows.length;
   }
   async function load(i){
-    current=i;const ticket=++seq;controller?.abort();controller=new AbortController();const signal=controller.signal;
+    const ticket=++seq;controller?.abort();controller=new AbortController();const signal=controller.signal;
     buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
     more.href='/all?sort='+tabs[i].route;
     list.replaceChildren();state.hidden=false;state.textContent='Yükleniyor…';
