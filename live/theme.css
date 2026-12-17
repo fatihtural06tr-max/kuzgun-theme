@@ -1,7 +1,7 @@
 /* KUZGUN REBORN 1.0 — Flarum 1.x
    Self-contained visual layer. Set dark mode ON, colored header OFF.
    Preserve core geometry, permission-dependent controls and extension markup.
-   No remote CSS, JavaScript, DOM replacement or fake data. */
+   Static, commit-pinned CSS only; no scripts or DOM replacement. */
 
 /* 01 — Identity and design tokens */
 :root {
@@ -52,31 +52,6 @@ body {
 .App-header .Button:not(.Button--primary) {color:#c4d2df;}
 .App-header .Search-input input {background:var(--kr-canvas);color:var(--kr-text);border:1px solid var(--kr-border);}
 .App-header .Search-input input:focus {border-color:var(--kr-accent);}
-
-/* 03 — Custom masthead, safe in normal document flow */
-.kr-masthead,.kr-masthead *,.kr-footer,.kr-footer * {box-sizing:border-box;}
-.kr-masthead {
-  background:linear-gradient(110deg,#101d2a 0%,#17191c 70%,#10283a 100%);
-  border-bottom:1px solid var(--kr-border);
-  color:var(--kr-text);
-}
-.kr-masthead-inner,.kr-nav-inner,.kr-footer-inner {
-  width:100%;max-width:1180px;margin:0 auto;padding-left:24px;padding-right:24px;
-}
-.kr-masthead-inner {display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:24px;padding-bottom:24px;}
-.kr-identity {display:inline-flex;align-items:center;gap:14px;min-width:0;color:var(--kr-text);text-decoration:none;}
-.kr-identity:hover,.kr-identity:focus {color:#fff;text-decoration:none;}
-.kr-identity img {display:block;width:72px;height:72px;object-fit:contain;flex-shrink:0;border-radius:50%;}
-.kr-identity-copy {display:flex;flex-direction:column;min-width:0;gap:3px;}
-.kr-identity-copy strong {font-size:30px;line-height:1.05;font-weight:800;letter-spacing:.12em;}
-.kr-identity-copy span {font-size:10px;line-height:1.5;font-weight:650;letter-spacing:.11em;color:#bbd1e3;}
-.kr-motto {text-align:right;border-right:2px solid #328cb9;padding-right:14px;}
-.kr-motto span {font-size:10px;color:var(--kr-accent);font-weight:650;letter-spacing:.06em;}
-.kr-motto p {font-size:14px;color:#d5e1ec;margin:5px 0 0;}
-.kr-nav {background:#0d1721;border-top:1px solid #223446;}
-.kr-nav-inner {display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;}
-.kr-nav a {display:inline-block;padding:12px 0;color:#c5d3df;font-size:12px;font-weight:600;text-decoration:none;}
-.kr-nav a:hover,.kr-nav a:focus {color:var(--kr-accent);text-decoration:underline;}
 
 /* 04 — Native sidebar and toolbar. No width, float or position overrides. */
 .IndexPage-nav .Button--primary,.DiscussionPage-nav .Button--primary {
@@ -161,282 +136,146 @@ body {
 .Button--primary {background:#3b4650;color:#fff;}
 .Button--primary:hover,.Button--primary:focus {background:#505b65;color:#fff;}
 /* Preserve the browser's keyboard focus. */
-.kr-masthead a:focus-visible,.kr-footer a:focus-visible,.Button:focus-visible,.FormControl:focus-visible {
+.Button:focus-visible,.FormControl:focus-visible {
   outline:2px solid #a0b9c6;outline-offset:3px;
 }
 
 
-/* KUZGUN LIVE 1 — isolated banner and footer; native Flarum layout unchanged */
+
+/* KUZGUN LIVE 1.7 — consolidated identity and interactions.
+   CSS-only. No external imports, no scripted events, no access-control overrides. */
 #kg-live-banner,#kg-live-banner *,#kg-live-footer,#kg-live-footer *{box-sizing:border-box;}
-#kg-live-banner{display:flex;align-items:center;gap:20px;padding:16px clamp(14px,4vw,48px);background:linear-gradient(110deg,#101214,#1c2024);color:#f0f1f2;border-bottom:1px solid #48545e;position:relative;isolation:isolate;}
-#kg-live-banner .kg-live-emblem{flex:none;display:block;}
-#kg-live-banner .kg-live-emblem img{display:block;width:75px;height:75px;object-fit:contain;border-radius:50%;box-shadow:0 0 14px rgba(92,156,184,.26);}
-#kg-live-banner .kg-live-main{flex:1;min-width:0;max-width:840px;margin:0 auto;}
-#kg-live-banner .kg-live-heading{display:flex;align-items:center;justify-content:center;gap:14px;padding-bottom:8px;border-bottom:1px solid #49525a;}
-#kg-live-banner .kg-live-heading strong{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:clamp(24px,5vw,45px);letter-spacing:.075em;line-height:1.05;}
-#kg-live-banner .kg-live-heading>span{border-left:1px solid #58626b;padding-left:12px;font-size:clamp(9px,2vw,13px);letter-spacing:.09em;font-weight:650;line-height:1.45;max-width:145px;}
-#kg-live-banner .kg-live-quotes{position:relative;min-height:2.6em;text-align:center;margin-top:7px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(12px,2.7vw,17px);line-height:1.3;color:#e1e3e5;}
-#kg-live-banner .kg-live-quotes span{position:absolute;inset:0;opacity:0;animation:kgLiveQuote 24s infinite;}
-#kg-live-banner .kg-live-quotes span:nth-child(1){animation-delay:0s;opacity:1;}
-#kg-live-banner .kg-live-quotes span:nth-child(2){animation-delay:6s;}
-#kg-live-banner .kg-live-quotes span:nth-child(3){animation-delay:12s;}
-#kg-live-banner .kg-live-quotes span:nth-child(4){animation-delay:18s;}
-@keyframes kgLiveQuote{0%,22%{opacity:1;}25%,100%{opacity:0;}}
-#kg-live-footer{margin-top:24px;background:#17191c;color:#bfc3c8;border-top:1px solid #373b40;}
-#kg-live-footer .kg-live-footer-inner{max-width:1120px;margin:0 auto;padding:26px 22px 22px;}
-#kg-live-footer .kg-live-footer-logo{display:inline-block;margin:0 0 24px;}
-#kg-live-footer .kg-live-footer-logo img{display:block;width:240px;max-width:100%;height:auto;}
-#kg-live-footer .kg-live-footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;}
-#kg-live-footer nav{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;}
-#kg-live-footer nav h3{font-size:12px;font-weight:700;letter-spacing:.09em;color:#f1f2f3;margin:0 0 8px;}
-#kg-live-footer nav a{display:block;color:#c5c9ce;text-decoration:none;font-size:13px;padding:5px 0;line-height:1.4;overflow-wrap:break-word;}
-#kg-live-footer nav a:hover{color:#fff;text-decoration:underline;}
-#kg-live-footer .kg-live-footer-bottom{border-top:1px solid #373b40;margin-top:22px;padding-top:16px;font-size:12px;line-height:1.65;}
-#kg-live-footer .kg-live-footer-bottom p{margin:0 0 9px;}
-#kg-live-footer .kg-live-footer-bottom em{color:#e4e5e7;}
-#kg-live-banner a:focus-visible,#kg-live-footer a:focus-visible{outline:2px solid #b9c4cc;outline-offset:3px;}
-@media(max-width:767px){
-#kg-live-banner{padding:11px 12px;gap:10px;}
-#kg-live-banner .kg-live-emblem img{width:58px;height:58px;}
-#kg-live-banner .kg-live-heading{gap:8px;}
-#kg-live-banner .kg-live-heading strong{font-size:clamp(21px,6.5vw,31px);letter-spacing:.045em;}
-#kg-live-banner .kg-live-heading>span{padding-left:7px;max-width:92px;font-size:9px;letter-spacing:.04em;}
-#kg-live-footer .kg-live-footer-inner{padding:22px 18px;}
-#kg-live-footer .kg-live-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;}
-#kg-live-footer .kg-live-footer-logo img{width:210px;}
-}
-@media(max-width:320px){#kg-live-banner .kg-live-heading strong{font-size:20px;}#kg-live-banner .kg-live-emblem img{width:43px;height:43px;}}
-@media(prefers-reduced-motion:reduce){#kg-live-banner .kg-live-quotes span{animation:none;opacity:0;}#kg-live-banner .kg-live-quotes span:first-child{opacity:1;}}
-
-/* LIVE 1.1 — compact heritage masthead, structured footer */
-#kg-live-banner {
-  gap:18px;padding:12px clamp(14px,3vw,40px);
-  background:linear-gradient(105deg,#101113 0%,#191c20 62%,#202327 100%);
-  border-bottom:2px solid #647681;
-}
-#kg-live-banner .kg-live-main {max-width:960px;}
-#kg-live-banner .kg-live-emblem img {width:74px;height:74px;box-shadow:0 0 0 1px #647681,0 0 12px rgba(94,157,188,.22);}
-#kg-live-banner .kg-live-heading {gap:15px;justify-content:center;padding-bottom:6px;border-color:#454a50;}
-#kg-live-banner .kg-live-heading strong {font-size:clamp(26px,4vw,43px);letter-spacing:.065em;color:#f4f3ef;}
-#kg-live-banner .kg-live-heading>span {color:#d5d7d9;font-size:12px;letter-spacing:.075em;max-width:150px;}
-#kg-live-banner .kg-live-quotes {display:grid;min-height:0;margin-top:5px;line-height:1.35;font-size:15px;}
-#kg-live-banner .kg-live-quotes span {position:static;grid-area:1/1;align-self:center;overflow-wrap:break-word;}
-#kg-live-footer {background:#17191c;border-top:2px solid #4c565e;margin-top:24px;}
-#kg-live-footer .kg-live-footer-inner {max-width:1120px;padding:24px 24px 19px;}
-#kg-live-footer .kg-live-footer-logo {display:block;width:fit-content;max-width:100%;margin:0 0 20px;}
-#kg-live-footer .kg-live-footer-logo img {width:225px;height:auto;max-width:100%;}
-#kg-live-footer .kg-live-footer-grid {padding:18px 0 6px;border-top:1px solid #34383e;gap:20px 28px;}
-#kg-live-footer nav {gap:0;}
-#kg-live-footer nav h3 {font-size:11px;letter-spacing:.085em;color:#e8e9ea;margin:0 0 8px;}
-#kg-live-footer nav a {display:block;min-height:32px;padding:7px 0;font-size:13px;color:#c6c9ce;}
-#kg-live-footer .kg-live-footer-bottom {margin-top:16px;padding-top:14px;text-align:center;color:#aeb3bb;font-size:11px;line-height:1.65;}
-#kg-live-footer .kg-live-footer-bottom em {display:block;margin-top:7px;color:#e2e3e5;}
-@media(max-width:767px){
-  #kg-live-banner {padding:9px 12px;gap:11px;}
-  #kg-live-banner .kg-live-emblem img {width:55px;height:55px;}
-  #kg-live-banner .kg-live-heading {gap:8px;padding-bottom:5px;}
-  #kg-live-banner .kg-live-heading strong {font-size:clamp(20px,6.5vw,30px);letter-spacing:.045em;}
-  #kg-live-banner .kg-live-heading>span {padding-left:7px;max-width:88px;font-size:9px;letter-spacing:.035em;}
-  #kg-live-banner .kg-live-quotes {font-size:12px;line-height:1.35;margin-top:5px;}
-  #kg-live-footer .kg-live-footer-inner {padding:20px 18px 17px;}
-  #kg-live-footer .kg-live-footer-logo {margin:0 auto 16px;}
-  #kg-live-footer .kg-live-footer-logo img {width:205px;}
-  #kg-live-footer .kg-live-footer-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;}
-  #kg-live-footer .kg-live-footer-grid nav:last-child {grid-column:1/-1;border-top:1px solid #34383e;padding-top:12px;}
-  #kg-live-footer nav a {min-height:36px;padding:8px 0;}
-}
-@media(max-width:340px){
-  #kg-live-banner {gap:8px;padding:8px 9px;}
-  #kg-live-banner .kg-live-emblem img {width:43px;height:43px;}
-  #kg-live-banner .kg-live-heading strong {font-size:20px;}
-  #kg-live-banner .kg-live-heading>span {font-size:8px;max-width:70px;}
-}
-
-
-/* LIVE CSS 1.4 — remove diagnostic; compact category hierarchy */
-#kg-live-banner{border-bottom:1px solid #515b64;}
-.CategoriesPage .TagCategoryList,.CategoriesPage .TagCategory-subTagList{padding:0!important;margin:0!important;list-style:none;min-width:0;box-sizing:border-box;}
-.CategoriesPage .TagCategoryList>.TagCategory{margin:0 0 16px!important;padding:0!important;background:transparent!important;border:0!important;}
-.CategoriesPage .TagCategory.SubCategory{margin:0!important;padding:0!important;background:transparent!important;}
-.CategoriesPage .TagCategory-content{box-sizing:border-box;width:100%;min-width:0;min-height:0!important;opacity:1!important;box-shadow:none!important;text-align:left!important;border-radius:0!important;}
-.CategoriesPage .ParentCategory>.TagCategory-content{background:#252a30!important;color:#e7eaed!important;padding:12px 14px!important;border:0!important;border-left:3px solid #75848f!important;}
-.CategoriesPage .SubCategory>.TagCategory-content{background:#191c20!important;color:#e7eaed!important;padding:12px 14px!important;border:0!important;border-bottom:1px solid #34383d!important;}
-.CategoriesPage .SubCategory>.TagCategory-content:hover{background:#23282e!important;}
-.CategoriesPage .TagCategory-alignStart,.CategoriesPage .TagCategory-alignStart-main{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-width:0!important;max-width:none!important;text-align:left!important;}
-.CategoriesPage .TagCategory-main{min-width:0!important;flex:1 1 auto!important;text-align:left!important;}
-.CategoriesPage .TagCategory-name{font-size:15px!important;line-height:1.4!important;font-weight:650!important;color:#e7eaed!important;text-align:left!important;overflow-wrap:anywhere;}
-.CategoriesPage .ParentCategory .TagCategory-name{font-size:13px!important;letter-spacing:.035em;}
-.CategoriesPage .SubCategory .TagCategory-name{font-size:15px!important;letter-spacing:0;}
-.CategoriesPage .TagCategory-description{color:#adb4bc!important;font-size:12px!important;line-height:1.45!important;text-align:left!important;margin:3px 0 0!important;overflow-wrap:break-word;}
-.CategoriesPage .TagCategory-icon{flex:0 0 28px!important;width:28px!important;min-width:28px!important;height:auto!important;margin:0!important;padding:0!important;background:transparent!important;}
-.CategoriesPage .TagCategory-icon .CategoryIcon,.CategoriesPage .TagCategory-icon .NoBackgroundCategoryIcon{color:#b9c5cf!important;font-size:19px!important;}
-.CategoriesPage .TagCategory-icon .icon-background{opacity:0!important;}
-.CategoriesPage .TagCategory-alignEnd,.CategoriesPage .TagCategory-stats,.CategoriesPage .StatWidgetList{color:#adb4bc!important;min-width:0!important;}
-.CategoriesPage .StatWidget-count{color:#e0e4e8!important;font-weight:600;}
-.CategoriesPage .StatWidget-label,.CategoriesPage .StatWidget .icon{color:#aeb6bf!important;}
-.CategoriesPage .TagCategory-lastDiscussion,.CategoriesPage .LastDiscussion,.CategoriesPage .LastDiscussion a{color:#bfc7cf!important;}
-.CategoriesPage .FofWidgets-Widget-title{background:#252a30!important;border-left:3px solid #75848f!important;color:#e7eaed!important;padding:10px 13px!important;border-radius:0!important;font-size:12px!important;font-weight:650!important;}
-.CategoriesPage .FofWidgets-Widget-content{background:#191c20!important;color:#adb4bc!important;border-radius:0!important;box-shadow:none!important;}
-.CategoriesPage .LinkRobinsHtmlWidget .FofWidgets-Widget-content>div,.CategoriesPage .LinkRobinsHtmlWidget .FofWidgets-Widget-content>div>div{background:transparent!important;color:#adb4bc!important;}
-@media(max-width:767px){
- .CategoriesPage .TagCategory-content{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:8px!important;}
- .CategoriesPage .TagCategory-alignStart,.CategoriesPage .TagCategory-alignStart-main{width:100%!important;flex:1 1 auto!important;}
- .CategoriesPage .TagCategory-alignEnd{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:6px!important;margin:0!important;padding:0 0 0 38px!important;width:auto!important;max-width:100%!important;}
- .CategoriesPage .TagCategory-stats,.CategoriesPage .StatWidgetList{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-start!important;margin:0!important;padding:0!important;}
- .CategoriesPage .StatWidgetList>.StatWidget{font-size:11px!important;min-width:0!important;padding:0 7px 0 0!important;margin:0!important;}
- .CategoriesPage .TagCategory-lastDiscussion{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;font-size:11px!important;overflow-wrap:anywhere;}
-}
-
-/* LIVE CSS 1.5 — identity and title targets */
-/* Banner: stable height, aligned emblem, continuous four-quote crossfade. */
-#kg-live-banner {
-  gap:18px;padding:12px clamp(14px,3vw,40px);
-  background:linear-gradient(110deg,#141619,#1b1e22);
-  border-bottom:1px solid #4c555e;
-}
-#kg-live-banner .kg-live-emblem img {
-  width:74px;height:74px;box-shadow:0 0 0 1px rgba(144,169,184,.38),0 0 13px rgba(90,151,184,.14);
-}
-#kg-live-banner .kg-live-main {max-width:960px;min-width:0;}
-#kg-live-banner .kg-live-heading {gap:14px;padding-bottom:7px;border-color:#444b52;}
-#kg-live-banner .kg-live-heading strong {font-size:clamp(26px,4vw,43px);letter-spacing:.065em;color:#f3f2ef;white-space:nowrap;}
-#kg-live-banner .kg-live-heading>span {color:#d0d4d8;font-weight:600;line-height:1.35;}
-#kg-live-banner .kg-live-quotes {display:grid;min-height:0;line-height:1.35;margin-top:6px;font-size:15px;}
-#kg-live-banner .kg-live-quotes span {
-  position:static;grid-area:1/1;align-self:center;min-width:0;overflow-wrap:anywhere;
-  opacity:0;animation:kgLiveCrossfade 24s linear infinite;
-}
-#kg-live-banner .kg-live-quotes span:nth-child(1){opacity:1;animation-delay:0s;}
-#kg-live-banner .kg-live-quotes span:nth-child(2){animation-delay:-18s;}
-#kg-live-banner .kg-live-quotes span:nth-child(3){animation-delay:-12s;}
-#kg-live-banner .kg-live-quotes span:nth-child(4){animation-delay:-6s;}
-@keyframes kgLiveCrossfade {
-  0%,20% {opacity:1;}
-  25%,95% {opacity:0;}
-  100% {opacity:1;}
-}
-/* Blend the existing dark logo artwork into the footer without removing its emblem. */
-#kg-live-footer {background:#17191c;border-top:1px solid #444b53;}
-#kg-live-footer .kg-live-footer-inner {padding-top:23px;padding-bottom:18px;}
-#kg-live-footer .kg-live-footer-logo {margin-bottom:17px;max-width:100%;mix-blend-mode:screen;}
-#kg-live-footer .kg-live-footer-logo img {width:245px;max-width:100%;height:auto;}
-#kg-live-footer .kg-live-footer-grid {gap:17px 26px;padding-top:15px;padding-bottom:4px;}
-#kg-live-footer nav h3 {font-size:12px;letter-spacing:.055em;}
-#kg-live-footer nav a {color:#cdd1d6;}
-#kg-live-footer .kg-live-footer-bottom {margin-top:14px;padding-top:13px;}
-/* Core Flarum 1.x mainView wraps title and metadata in one anchor.
-   Restrict pointer hit-testing to the title, retain the real native anchor,
-   keyboard activation, author avatar, controls and unread button. */
-.DiscussionListItem a.DiscussionListItem-main {pointer-events:none;cursor:default;}
-.DiscussionListItem a.DiscussionListItem-main .DiscussionListItem-title {
-  pointer-events:auto;cursor:pointer;width:fit-content;max-width:100%;margin-right:0;
-}
-.DiscussionListItem a.DiscussionListItem-main .DiscussionListItem-title:hover {
-  color:var(--kr-accent);text-decoration:underline;text-underline-offset:3px;
-}
-.DiscussionListItem a.DiscussionListItem-main:focus-visible .DiscussionListItem-title {
-  outline:2px solid var(--kr-accent);outline-offset:3px;
-}
-/* Preserve explicitly separate extension controls, where present. */
-.DiscussionListItem a.DiscussionListItem-main :is(a[href],button,[role="button"]) {pointer-events:auto;}
-@media(max-width:767px){
-  #kg-live-banner {padding:9px 12px;gap:11px;}
-  #kg-live-banner .kg-live-emblem img {width:55px;height:55px;}
-  #kg-live-banner .kg-live-heading {gap:8px;padding-bottom:5px;}
-  #kg-live-banner .kg-live-heading strong {font-size:clamp(19px,6.4vw,30px);letter-spacing:.045em;}
-  #kg-live-banner .kg-live-heading>span {font-size:9px;padding-left:7px;max-width:87px;letter-spacing:.035em;}
-  #kg-live-banner .kg-live-quotes {font-size:12px;margin-top:5px;}
-  #kg-live-footer .kg-live-footer-inner {padding:19px 18px 16px;}
-  #kg-live-footer .kg-live-footer-logo {margin:0 auto 14px;}
-  #kg-live-footer .kg-live-footer-logo img {width:220px;}
-  #kg-live-footer .kg-live-footer-grid {gap:12px 16px;}
-  #kg-live-footer nav a {min-height:32px;padding:6px 0;}
-  #kg-live-footer .kg-live-footer-grid nav:last-child {padding-top:10px;}
-}
-@media(max-width:340px){
-  #kg-live-banner {padding:8px 9px;gap:8px;}
-  #kg-live-banner .kg-live-emblem img {width:44px;height:44px;}
-  #kg-live-banner .kg-live-heading strong {font-size:20px;}
-  #kg-live-banner .kg-live-heading>span {font-size:8px;max-width:70px;}
-}
-@media(prefers-reduced-motion:reduce){
-  #kg-live-banner .kg-live-quotes span:nth-child(n){animation:none;opacity:0;}
-  #kg-live-banner .kg-live-quotes span:first-child{opacity:1;}
-}
-
-/* LIVE CSS 1.6 — visibly revised identity and source-verified category links */
-#kg-live-banner{
-  background:linear-gradient(110deg,#111315,#222529 62%,#191b1e);
-  border-bottom:1px solid #626970;
-  padding:14px clamp(14px,3vw,40px);
-}
-#kg-live-banner .kg-live-emblem img{width:78px;height:78px;box-shadow:0 0 0 1px #697881,0 0 16px rgba(96,155,185,.17);}
-#kg-live-banner .kg-live-heading{justify-content:center;align-items:baseline;gap:12px;border-bottom:1px solid #51565b;padding-bottom:6px;}
-#kg-live-banner .kg-live-heading strong{font-size:clamp(26px,4vw,43px);letter-spacing:.11em;}
-#kg-live-banner .kg-live-heading>span{font-size:11px;color:#d6d9dc;line-height:1.45;}
-#kg-live-banner .kg-live-quotes{margin-top:6px;display:grid;min-height:2.6em;align-items:center;}
-#kg-live-banner .kg-live-quotes span:nth-child(n){opacity:0;animation:kgLiveSequential16 24s linear infinite both;grid-area:1/1;position:static;align-self:center;}
+#kg-live-banner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:18px;padding:14px clamp(12px,3vw,40px);background:#171a1e;color:#f1f0ed;border-bottom:1px solid #545e66;overflow:hidden;}
+#kg-live-banner::before{content:"";position:absolute;z-index:-1;inset:-20%;pointer-events:none;background:radial-gradient(ellipse at 22% 48%,rgba(93,146,172,.17),transparent 43%),linear-gradient(110deg,transparent 25%,rgba(194,207,218,.075) 48%,transparent 71%);animation:kg17Ambient 13s ease-in-out infinite alternate;will-change:transform;}
+#kg-live-banner::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0,transparent 39px,rgba(178,194,206,.025) 40px,transparent 41px);}
+@keyframes kg17Ambient{from{transform:translateX(-9%);}to{transform:translateX(9%);}}
+#kg-live-banner .kg-live-emblem{flex:0 0 auto;display:block;}
+#kg-live-banner .kg-live-emblem img{display:block;width:76px;height:76px;object-fit:contain;border-radius:50%;box-shadow:0 0 0 1px #71828d,0 0 15px rgba(105,164,193,.23);}
+#kg-live-banner .kg-live-main{flex:1 1 auto;min-width:0;max-width:920px;}
+#kg-live-banner .kg-live-heading{display:flex;align-items:center;justify-content:center;gap:13px;padding-bottom:6px;border-bottom:1px solid #51575d;}
+#kg-live-banner .kg-live-heading strong{font-family:Georgia,"Times New Roman",serif;font-size:clamp(26px,4vw,43px);font-weight:700;letter-spacing:.08em;line-height:1.1;white-space:nowrap;}
+#kg-live-banner .kg-live-heading>span{border-left:1px solid #626b74;padding-left:11px;max-width:145px;font-size:11px;letter-spacing:.065em;line-height:1.35;font-weight:600;color:#d4d8dc;}
+#kg-live-banner .kg-live-quotes{display:grid;align-items:center;text-align:center;margin-top:5px;min-height:2.7em;font:italic 15px/1.35 Georgia,"Times New Roman",serif;color:#e4e5e7;}
+#kg-live-banner .kg-live-quotes span{grid-area:1/1;min-width:0;overflow-wrap:anywhere;opacity:0;animation:kg17Quote 24s linear infinite both;}
 #kg-live-banner .kg-live-quotes span:nth-child(1){animation-delay:0s;}
 #kg-live-banner .kg-live-quotes span:nth-child(2){animation-delay:-18s;}
 #kg-live-banner .kg-live-quotes span:nth-child(3){animation-delay:-12s;}
 #kg-live-banner .kg-live-quotes span:nth-child(4){animation-delay:-6s;}
-@keyframes kgLiveSequential16{0%,100%{opacity:0;transform:translateY(2px);}2%,22%{opacity:1;transform:translateY(0);}25%,99%{opacity:0;transform:translateY(-2px);}}
-#kg-live-footer{background:#17191c;border-top:1px solid #454b51;}
-#kg-live-footer .kg-live-footer-inner{padding:19px 24px 16px;}
-#kg-live-footer .kg-live-footer-logo{margin:0 auto 10px;mix-blend-mode:screen;}
-#kg-live-footer .kg-live-footer-logo img{width:235px;mask-image:radial-gradient(ellipse 72% 85% at center,#000 51%,transparent 100%);}
-#kg-live-footer .kg-live-footer-grid{gap:14px 24px;padding:13px 0 2px;}
-#kg-live-footer nav h3{font-size:11px;margin:0 0 5px;color:#f0f1f2;letter-spacing:.08em;}
-#kg-live-footer nav a{min-height:28px;padding:5px 0;line-height:1.4;}
-#kg-live-footer .kg-live-footer-bottom{margin-top:12px;padding-top:10px;}
+@keyframes kg17Quote{0%,100%{opacity:0;}2%,23%{opacity:1;}25%,99%{opacity:0;}}
+/* Footer: no fixed-height panels. Blend dark logo background rather than clipping emblem. */
+#kg-live-footer{isolation:isolate;margin:0;background:#17191c;border-top:1px solid #3e454c;color:#c1c6cc;}
+#kg-live-footer .kg-live-footer-inner{max-width:1120px;margin:0 auto;padding:19px 24px 14px;}
+#kg-live-footer .kg-live-footer-logo{display:block;width:fit-content;max-width:100%;margin:0 auto 9px;mix-blend-mode:screen;}
+#kg-live-footer .kg-live-footer-logo img{display:block;width:228px;max-width:100%;height:auto;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
+#kg-live-footer .kg-live-footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 24px;border-top:1px solid #34383d;padding:12px 0 0;}
+#kg-live-footer nav{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:0;}
+#kg-live-footer nav h3{font-size:11px;font-weight:700;letter-spacing:.075em;line-height:1.4;margin:0 0 5px;color:#f0f1f2;}
+#kg-live-footer nav a{display:block;color:#c8cdd2;text-decoration:none;font-size:13px;line-height:1.4;min-height:30px;padding:6px 0;overflow-wrap:anywhere;transition:color .16s ease;}
+#kg-live-footer nav a:hover,#kg-live-footer nav a:active{color:#fff;text-decoration:underline;}
+#kg-live-footer .kg-live-footer-bottom{border-top:1px solid #34383d;margin-top:10px;padding-top:10px;text-align:center;font-size:11px;line-height:1.6;color:#b4bbc2;}
 #kg-live-footer .kg-live-footer-bottom p{margin:0 0 5px;}
-#kg-live-footer .kg-live-footer-bottom em{margin-top:4px;}
-/* FoF Categories 1.x: the actual LastDiscussion-topRow is the topic title. */
-.CategoriesPage .TagCategory-content{-webkit-tap-highlight-color:transparent;}
-.CategoriesPage .TagCategory.SubCategory>.TagCategory-content,
+#kg-live-footer .kg-live-footer-bottom em{display:block;color:#e2e4e6;margin-top:4px;}
+#kg-live-banner a:focus-visible,#kg-live-footer a:focus-visible{outline:2px solid #b4c6d0;outline-offset:3px;}
+/* Category component: direct selectors from FoF Categories 1.x. */
+.CategoriesPage .TagCategoryList,.CategoriesPage .TagCategory-subTagList{padding:0!important;margin:0!important;list-style:none;min-width:0;box-sizing:border-box;}
+.CategoriesPage .TagCategoryList>.TagCategory{margin:0 0 14px!important;padding:0!important;border:0!important;background:transparent!important;}
+.CategoriesPage .TagCategory.SubCategory{margin:0!important;padding:0!important;border:0!important;background:transparent!important;}
+.CategoriesPage .TagCategory-content{box-sizing:border-box;width:100%;min-width:0;min-height:0!important;opacity:1!important;box-shadow:none!important;border-radius:0!important;text-align:left!important;-webkit-tap-highlight-color:transparent;transition:background-color .16s ease,box-shadow .16s ease;}
+.CategoriesPage .TagCategory.ParentCategory>.TagCategory-content{padding:12px 14px!important;border:0!important;border-left:3px solid #7c8a94!important;background:#252a30!important;color:#e7eaed!important;}
+/* Gradient stays in background; no overlay on text or controls. */
+.CategoriesPage .TagCategory.ParentCategory>.TagCategory-content{
+ background-image:linear-gradient(110deg,transparent 30%,rgba(152,180,198,.085) 49%,transparent 68%)!important;
+ background-size:230% 100%!important;
+ animation:kg17CategorySheen 9s ease-in-out infinite;
+}
+@keyframes kg17CategorySheen{0%,15%{background-position:100% 0;}65%,100%{background-position:-100% 0;}}
+.CategoriesPage .TagCategory.SubCategory>.TagCategory-content{padding:11px 14px!important;border:0!important;border-bottom:1px solid #34383d!important;background:#1b1e22!important;color:#e7eaed!important;}
 .CategoriesPage .TagCategory.SubCategory>.TagCategory-content.hover:hover,
-.CategoriesPage .TagCategory.SubCategory>.TagCategory-content:active,
-.CategoriesPage .TagCategory.SubCategory>.TagCategory-content:focus-within{background:#1c1f23!important;opacity:1!important;}
-.CategoriesPage .TagCategory.ParentCategory>.TagCategory-content,
+.CategoriesPage .TagCategory.SubCategory>.TagCategory-content:focus-within{background:#23282d!important;opacity:1!important;}
+.CategoriesPage .TagCategory.SubCategory>.TagCategory-content:active{background:#292e34!important;opacity:1!important;}
 .CategoriesPage .TagCategory.ParentCategory>.TagCategory-content.hover:hover,
-.CategoriesPage .TagCategory.ParentCategory>.TagCategory-content:active{background:#272b30!important;opacity:1!important;}
-.CategoriesPage .TagCategory-content:focus-visible{outline:2px solid #8e9ba5;outline-offset:-2px;}
+.CategoriesPage .TagCategory.ParentCategory>.TagCategory-content:active{background-color:#2d3339!important;opacity:1!important;}
+.CategoriesPage .TagCategory-content:focus-visible{outline:2px solid #9aabb6;outline-offset:-2px;}
+.CategoriesPage .TagCategory-alignStart,.CategoriesPage .TagCategory-alignStart-main{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important;min-width:0!important;max-width:none!important;text-align:left!important;}
+.CategoriesPage .TagCategory-main{min-width:0!important;flex:1 1 auto!important;align-items:flex-start!important;text-align:left!important;padding:0!important;}
+.CategoriesPage .TagCategory-name{font-size:15px!important;line-height:1.4!important;font-weight:650!important;color:#e7eaed!important;text-align:left!important;overflow-wrap:anywhere;}
+.CategoriesPage .ParentCategory .TagCategory-name{font-size:13px!important;letter-spacing:.035em;}
+.CategoriesPage .SubCategory .TagCategory-name{font-size:15px!important;letter-spacing:0;}
+.CategoriesPage .TagCategory-description{color:#b0b7bf!important;font-size:12px!important;line-height:1.45!important;text-align:left!important;margin:3px 0 0!important;overflow-wrap:break-word;}
+.CategoriesPage .TagCategory-icon{flex:0 0 28px!important;width:28px!important;min-width:28px!important;height:auto!important;margin:0!important;padding:0!important;background:transparent!important;}
+.CategoriesPage .TagCategory-icon .CategoryIcon,.CategoriesPage .TagCategory-icon .NoBackgroundCategoryIcon{color:#b9c5cf!important;font-size:19px!important;}
+.CategoriesPage .TagCategory-icon .icon-background{opacity:0!important;}
+.CategoriesPage .TagCategory-alignEnd,.CategoriesPage .TagCategory-stats,.CategoriesPage .StatWidgetList{color:#b0b7bf!important;min-width:0!important;}
+.CategoriesPage .StatWidget-count{color:#e0e4e8!important;font-weight:600;}
+.CategoriesPage .StatWidget-label,.CategoriesPage .StatWidget .icon{color:#aeb6bf!important;}
+.CategoriesPage .TagCategory-lastDiscussion,.CategoriesPage .LastDiscussion,.CategoriesPage .LastDiscussion a{color:#bfc7cf!important;}
 .CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-topRow{color:#dce7ef!important;font-weight:650!important;line-height:1.5;text-decoration:underline;text-underline-offset:2px;}
 .CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-bottomRow,
 .CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-bottomRow .LastDiscussion-usernameLink,
 .CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-bottomRow time{color:#adb4bc!important;}
 .CategoriesPage .TagCategory .LastDiscussion-content{min-width:0;flex-wrap:wrap;gap:3px 6px;}
-/* Pointer targets: category title opens category; latest-topic title opens discussion.
-   Native links, profile links, toggle buttons and keyboard focus remain available. */
-.CategoriesPage a.TagCategory-content{pointer-events:none;cursor:default;}
+.CategoriesPage .FofWidgets-Widget-title{background:#252a30!important;border-left:3px solid #75848f!important;color:#e7eaed!important;padding:10px 13px!important;border-radius:0!important;font-size:12px!important;font-weight:650!important;}
+.CategoriesPage .FofWidgets-Widget-content{background:#191c20!important;color:#adb4bc!important;border-radius:0!important;box-shadow:none!important;}
+.CategoriesPage .LinkRobinsHtmlWidget .FofWidgets-Widget-content>div,.CategoriesPage .LinkRobinsHtmlWidget .FofWidgets-Widget-content>div>div{background:transparent!important;color:#adb4bc!important;}
+/* Title-only hit targets. Keep native links and all independent controls.
+   No click interception scripts or fake redirects. */
+.DiscussionListItem a.DiscussionListItem-main,
+.CategoriesPage a.TagCategory-content,
+.CategoriesPage a.TagCategory-content a.LastDiscussion{pointer-events:none;cursor:default;}
+.DiscussionListItem a.DiscussionListItem-main .DiscussionListItem-title,
 .CategoriesPage a.TagCategory-content .TagCategory-name,
-.CategoriesPage a.TagCategory-content .TagCategory-toggleArrow,
-.CategoriesPage a.TagCategory-content button,
-.CategoriesPage a.TagCategory-content a[href]{pointer-events:auto;cursor:pointer;}
-.CategoriesPage a.TagCategory-content .TagCategory-name{width:fit-content;max-width:100%;}
-.CategoriesPage a.TagCategory-content a.LastDiscussion{pointer-events:none;}
-.CategoriesPage a.TagCategory-content a.LastDiscussion .LastDiscussion-topRow,
-.CategoriesPage a.TagCategory-content a.LastDiscussion a[href],
-.CategoriesPage a.TagCategory-content a.LastDiscussion .LastDiscussion-userCardContainer{pointer-events:auto;cursor:pointer;}
-.CategoriesPage a.LastDiscussion:focus-visible .LastDiscussion-topRow{outline:2px solid #a0b9c6;outline-offset:2px;}
+.CategoriesPage a.TagCategory-content a.LastDiscussion .LastDiscussion-topRow{
+ pointer-events:auto;cursor:pointer;width:fit-content;max-width:100%;transition:color .15s ease,background-color .15s ease,text-decoration-color .15s ease; -webkit-tap-highlight-color:transparent;
+}
+.DiscussionListItem a.DiscussionListItem-main :is(a[href],button,[role="button"]),
+.CategoriesPage a.TagCategory-content :is(a[href],button,[role="button"]),
+.CategoriesPage a.TagCategory-content a.LastDiscussion a[href]{pointer-events:auto;cursor:pointer;}
+/* Specific rule after independent-link reset: only latest title itself is a topic hit target. */
+.CategoriesPage a.TagCategory-content a.LastDiscussion{pointer-events:none;cursor:default;}
 .DiscussionListItem a.DiscussionListItem-main .DiscussionListItem-title{color:#e0eaf0;text-decoration:underline;text-decoration-color:#81939e;text-underline-offset:3px;}
+.DiscussionListItem a.DiscussionListItem-main .DiscussionListItem-title:hover,
+.CategoriesPage a.TagCategory-content .TagCategory-name:hover,
+.CategoriesPage a.LastDiscussion .LastDiscussion-topRow:hover{color:#fff!important;text-decoration:underline;text-underline-offset:3px;}
+.DiscussionListItem a.DiscussionListItem-main .DiscussionListItem-title:active,
+.CategoriesPage a.TagCategory-content .TagCategory-name:active,
+.CategoriesPage a.LastDiscussion .LastDiscussion-topRow:active{color:#fff!important;background-color:rgba(175,196,209,.15);text-decoration:underline;text-decoration-color:#fff;}
+.DiscussionListItem a.DiscussionListItem-main:focus-visible .DiscussionListItem-title,
+.CategoriesPage a.TagCategory-content:focus-visible .TagCategory-name,
+.CategoriesPage a.LastDiscussion:focus-visible .LastDiscussion-topRow{outline:2px solid #a0b9c6;outline-offset:2px;}
 @media(max-width:767px){
  #kg-live-banner{padding:10px 13px;gap:11px;}
- #kg-live-banner .kg-live-emblem img{width:62px;height:62px;}
- #kg-live-banner .kg-live-heading{display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:5px;}
- #kg-live-banner .kg-live-heading strong{font-size:clamp(22px,7vw,30px);letter-spacing:.12em;}
- #kg-live-banner .kg-live-heading>span{max-width:100%;font-size:9px;letter-spacing:.11em;border:0;padding:0;text-align:center;}
+ #kg-live-banner .kg-live-emblem img{width:60px;height:60px;}
+ #kg-live-banner .kg-live-heading{flex-direction:column;gap:3px;padding-bottom:5px;}
+ #kg-live-banner .kg-live-heading strong{font-size:clamp(22px,7vw,30px);letter-spacing:.10em;}
+ #kg-live-banner .kg-live-heading>span{max-width:100%;font-size:9px;letter-spacing:.10em;border:0;padding:0;text-align:center;}
  #kg-live-banner .kg-live-quotes{font-size:11px;min-height:2.7em;margin-top:4px;}
- #kg-live-footer .kg-live-footer-inner{padding:15px 17px 13px;}
- #kg-live-footer .kg-live-footer-logo{margin-bottom:9px;}
- #kg-live-footer .kg-live-footer-logo img{width:205px;}
- #kg-live-footer .kg-live-footer-grid{gap:11px 16px;}
- #kg-live-footer .kg-live-footer-grid nav:last-child{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding-top:7px;}
+ #kg-live-footer .kg-live-footer-inner{padding:13px 17px 12px;}
+ #kg-live-footer .kg-live-footer-logo img{width:202px;}
+ #kg-live-footer .kg-live-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 16px;padding-top:10px;}
+ #kg-live-footer .kg-live-footer-grid nav:last-child{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;border-top:1px solid #34383d;padding-top:5px;}
  #kg-live-footer .kg-live-footer-grid nav:last-child h3{margin:0;}
- #kg-live-footer nav a{min-height:30px;padding:6px 0;}
- .CategoriesPage .TagCategory.SubCategory>.TagCategory-content{margin:0!important;padding:10px 12px!important;}
+ #kg-live-footer nav a{min-height:32px;padding:6px 0;}
+ .CategoriesPage .TagCategory-content{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:7px!important;}
+ .CategoriesPage .TagCategory-alignStart,.CategoriesPage .TagCategory-alignStart-main{width:100%!important;flex:1 1 auto!important;}
+ .CategoriesPage .TagCategory-alignEnd{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:5px!important;margin:0!important;padding:0 0 0 38px!important;width:auto!important;max-width:100%!important;}
+ .CategoriesPage .TagCategory-stats,.CategoriesPage .StatWidgetList{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-start!important;margin:0!important;padding:0!important;}
+ .CategoriesPage .StatWidgetList>.StatWidget{font-size:11px!important;min-width:0!important;padding:0 7px 0 0!important;margin:0!important;}
+ .CategoriesPage .TagCategory-lastDiscussion{width:100%!important;min-width:0!important;margin:0!important;padding:0!important;font-size:11px!important;overflow-wrap:anywhere;}
  .CategoriesPage .TagCategory .LastDiscussion-content{flex-direction:row-reverse;justify-content:flex-end;}
  .CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-topRow{font-size:12px;}
+ .DiscussionListItem-main{padding-top:14px;padding-bottom:14px;}
+ .DiscussionListItem-title{font-size:14px;}
+ .DiscussionListItem-info{font-size:11px;}
+ .Post-body{font-size:14px;line-height:1.7;}
+ /* Core App and App-content each reserve 50px. Only compact the idle categories page.
+    Never touch min-height, drawer overlay, composer positioning or z-index. */
+ #app.App:has(.CategoriesPage):not(.drawerOpen):not(:has(.Composer:not(.hidden))){padding-bottom:12px;}
+ #app.App:has(.CategoriesPage):not(.drawerOpen):not(:has(.Composer:not(.hidden)))>.App-content{padding-bottom:12px;}
 }
-@media(max-width:340px){#kg-live-banner .kg-live-emblem img{width:50px;height:50px;}#kg-live-banner .kg-live-heading strong{font-size:22px;}}
-@media(prefers-reduced-motion:reduce){#kg-live-banner .kg-live-quotes span:nth-child(n){animation:none;opacity:0;transform:none;}#kg-live-banner .kg-live-quotes span:first-child{opacity:1;}}
+@media(max-width:340px){#kg-live-banner{gap:8px;padding:9px;}#kg-live-banner .kg-live-emblem img{width:48px;height:48px;}#kg-live-banner .kg-live-heading strong{font-size:22px;}}
+@media(prefers-reduced-motion:reduce){
+ #kg-live-banner::before,.CategoriesPage .TagCategory.ParentCategory>.TagCategory-content{animation:none;}
+ #kg-live-banner .kg-live-quotes span:nth-child(n){animation:none;opacity:0;}
+ #kg-live-banner .kg-live-quotes span:first-child{opacity:1;}
+ #kg-live-footer nav a,.CategoriesPage .TagCategory-content,.DiscussionListItem,.DiscussionListItem a.DiscussionListItem-main .DiscussionListItem-title,.CategoriesPage a.TagCategory-content .TagCategory-name,.CategoriesPage a.LastDiscussion .LastDiscussion-topRow{transition:none;}
+}
