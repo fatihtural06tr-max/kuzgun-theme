@@ -1,0 +1,11 @@
+:root {
+  --kg-base: #101112;
+  --kg-panel: #181a1c;
+  --kg-head: #222426;
+  --kg-line: #34373a;
+  --kg-ink: #ecedef;
+  --kg-muted: #b7bdc3;
+  --kg-dim: #929aa2;
+  --kg-accent: #c9d0d5;
+  --kg-sheen: 206, 219, 232;
+}
