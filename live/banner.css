@@ -1,0 +1,13 @@
+/* KUZGUN motion header — isolated from the current forum theme. */
+#kg-art-banner{position:relative;display:block;width:100%;margin:0;background:#080b0d;color:#edf0f2;box-sizing:border-box;overflow:hidden;isolation:isolate;line-height:1}
+#kg-art-banner .kg-art-stage{position:relative;width:100%;max-width:1536px;margin:0 auto;aspect-ratio:3/1;overflow:hidden}
+#kg-art-banner .kg-art-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;border:0;border-radius:0;box-shadow:none;pointer-events:none}
+#kg-art-banner .kg-art-motion{z-index:1}
+#kg-art-banner .kg-art-toggle{position:absolute;right:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:6px;min-height:36px;padding:5px 9px;background:#0b0d10e6;color:#e8eaed;border:1px solid #6c7279;border-radius:5px;font:12px/1.2 system-ui,sans-serif;cursor:pointer;box-sizing:border-box}
+#kg-art-banner .kg-art-toggle input{width:16px;height:16px;margin:0;accent-color:#b9c0c6;cursor:pointer}
+#kg-art-banner:has(.kg-art-toggle input:checked) .kg-art-motion{display:none}
+@media(max-width:480px){#kg-art-banner .kg-art-toggle{right:5px;bottom:5px;min-height:28px;padding:3px 5px;font-size:10px;gap:3px}#kg-art-banner .kg-art-toggle input{width:13px;height:13px}}
+@media(prefers-reduced-motion:reduce){#kg-art-banner .kg-art-stage .kg-art-motion,#kg-art-banner .kg-art-toggle{display:none}}
+
+@media(max-width:480px){#kg-art-banner .kg-art-toggle{min-width:30px;justify-content:center}#kg-art-banner .kg-art-toggle span{display:none}}
+
