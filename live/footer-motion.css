@@ -133,3 +133,38 @@ body:has(#kg-motion:checked) #kg-live-footer .kg-live-footer-logo img {animation
   @media (hover:hover) {#kg-live-footer nav a:hover::before {background:#f1f3f5;}}
   @media (max-width:360px) {#kg-live-footer nav a {gap:6px;} #kg-live-footer nav a::before {flex-basis:14px;width:14px;height:14px;}}
 }
+
+/* Join the category-page bottom widgets and the footer in the normal document flow. */
+#app.App:has(.CategoriesPage):not(.drawerOpen):not(:has(.Composer:not(.hidden))),
+#app.App:has(.CategoriesPage):not(.drawerOpen):not(:has(.Composer:not(.hidden))) > .App-content {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+.CategoriesPage .FofWidgets-WidgetSection:not(:has(#kg-activity)):last-child {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+.CategoriesPage .FofWidgets-WidgetSection:not(:has(#kg-activity)):last-child > .FofWidgets-Widget:last-child,
+.CategoriesPage .FofWidgets-WidgetSection:not(:has(#kg-activity)):last-child > .FofWidgets-Widget:last-child > .FofWidgets-Widget-content {
+  margin-bottom: 0 !important;
+  border-radius: 0 !important;
+}
+body:has(.CategoriesPage) #kg-live-footer {
+  margin-top: 0 !important;
+  background: linear-gradient(180deg,var(--kg-panel,#181a1c) 0%,#141618 100%);
+  border-top: 0;
+}
+#kg-live-footer nav[aria-label="Sosyal medya"] a {
+  color: var(--kg-accent,#c9d0d5);
+  font-weight: 550;
+}
+@media (max-width: 767px) {
+  body:has(.CategoriesPage) #kg-live-footer .kg-live-footer-inner {
+    padding-top: 10px;
+  }
+  #kg-live-footer nav[aria-label="Sosyal medya"] {
+    border-top: 1px solid var(--kg-line,#34373a);
+    padding-top: 5px;
+    margin-top: 2px;
+  }
+}
