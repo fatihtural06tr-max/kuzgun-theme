@@ -1,0 +1,63 @@
+/* KUZGUN — edge-to-edge category list, without category counters. */
+.CategoriesPage .TagCategory .StatWidgetList,
+.CategoriesPage .TagCategory .StatWidget {
+  display: none !important;
+}
+/* Keep the last-discussion information; remove empty statistic-only columns. */
+.CategoriesPage .TagCategory-content > .TagCategory-alignEnd:not(:has(.TagCategory-lastDiscussion)) {
+  display: none !important;
+}
+.CategoriesPage .TagCategory .TagCategory-content .TagCategory-lastDiscussion {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+.CategoriesPage .TagCategoryList > .TagCategory {
+  margin-block: 0 !important;
+}
+.CategoriesPage .TagCategoryList,
+.CategoriesPage .TagCategory-subTagList {
+  border-radius: 0 !important;
+}
+.CategoriesPage .TagCategory-content {
+  border-radius: 0 !important;
+  box-sizing: border-box;
+}
+.CategoriesPage .TagCategoryList > .TagCategory + .TagCategory {
+  border-top: 1px solid var(--kg-line, #333);
+}
+.CategoriesPage #kg-activity {
+  margin-bottom: 0;
+}
+@media (max-width: 767px) {
+  /* Same viewport-width calculation as the approved activity panel. */
+  .CategoriesPage .TagCategoryList:not(.TagCategory-subTagList) {
+    margin-inline: calc(50% - 50vw) !important;
+    width: auto !important;
+    max-width: none !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box;
+  }
+  .CategoriesPage .TagCategoryList .TagCategory,
+  .CategoriesPage .TagCategoryList .TagCategory-subTagList {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .CategoriesPage .TagCategory:not(.compactMobile) > .TagCategory-content {
+    margin-inline: 0 !important;
+    padding: 10px 12px;
+    width: 100%;
+    min-width: 0;
+    gap: 4px;
+  }
+  .CategoriesPage .TagCategory.ParentCategory:not(.compactMobile) > .TagCategory-content {
+    padding-left: 10px;
+  }
+  .CategoriesPage .TagCategory-content .TagCategory-description {
+    overflow-wrap: anywhere;
+  }
+}
