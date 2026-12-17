@@ -1,3 +1,7 @@
-# KUZGUN LIVE
-Tek seferlik kurulum. Önce eski ayarları yedekle. custom-header.html, custom-footer.html, custom-css.txt dosyalarını FreeFlarum Görünüm alanlarına tamamen değiştirerek yapıştır. Eski harici JS/CSS yükleyicilerini kaldır. Özel JS alanı varsa boş bırak. Koyu mod açık; renkli header kapalı; primary #3B4650 secondary #17191C. 
-Sonraki güncellemeler yalnızca live/theme.json üzerinden yapılır: css ve metinler. Yükleyici sayfa açılışında, 60 saniyede bir (sekme görünürken) ve sekmeye dönüldüğünde kontrol eder. GitHub Raw önbelleği, CSP ve bağlantı nedeniyle anlık garanti yoktur. Hata olursa yerel CSS/HTML veya son başarılı görünüm kalır. Repo güvenliğini koru: uzaktan CSS güvenilir repo sahiplerinden gelmelidir. Uzaktan JavaScript veya HTML çalıştırılmaz. Link hedefleri ve HTML yapısının değiştirilmesi yeni tek seferlik yükleyici gerektirebilir. Canlı FreeFlarum ve tarayıcı testi yapılmadı. Eski tema tamamen yüklenmemelidir. Hide Content eklentisi ayrı yönetilir.
+# KUZGUN 2.1 — deneme sürümü
+
+Siyah-gümüş varsayılan; siyah-yeşil alternatif. Önce deneme forumunda kullanın. Canlı panel uygulanmadı.
+
+Adayın araştırma ve tam raporları: https://github.com/fatihtural06tr-max/kuzgun-theme/tree/80d4082542e3bb46c0bd047eda6f6c8b9741ec1a/docs . Eski sürüm: 949f84dd871718bb39da7210af3411481cf1814a .
+
+Açık: Hide Content beğeni sonrası durum senkronizasyonu, çekirdek bağımlılıkları, gerçek FreeFlarum sürümü/paneli ve iç içe bağlantı semantiği. CSS bu güvenlik sınırlarını değiştirmez.
