@@ -50,3 +50,61 @@
   .DiscussionPage .DiscussionPage-stream {width:auto;max-width:100%;min-width:0;margin-inline:0}
   .DiscussionPage .Post-body {font-size:14px}
 }
+
+/* V2: Discussion Views registers the sidebar item as lastDiscussionViewers.
+   Target the item itself, not a specific HTML tag inside it. */
+.DiscussionPage .DiscussionPage-nav .item-lastDiscussionViewers,
+.DiscussionPage .DiscussionPage-nav .LastDiscussionUsers,
+.DiscussionPage .DiscussionPage-nav li:has(.LastDiscussionUsers),
+.DiscussionPage .DiscussionPage-nav li:has(.item-lastUser-content) {
+  display:none!important;
+}
+/* Keep the mobile header's post scrubber untouched. */
+@media(max-width:767px){
+  .DiscussionPage .App-titleControl .Button,
+  body:has(.DiscussionPage) .App-titleControl .Button {
+    background:transparent!important;
+    border:0!important;
+    box-shadow:none!important;
+  }
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav > ul {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:6px;
+    padding:8px 12px;
+  }
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav > ul > li:not(.item-scrubber):not(.item-controls) {
+    margin:0!important;
+    display:inline-flex;
+    align-items:center;
+    min-width:0;
+    max-width:100%;
+    vertical-align:middle;
+  }
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav > ul > li.item-controls {
+    flex:0 0 100%;
+    margin:0!important;
+  }
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav > ul > li.item-scrubber {
+    flex:0 0 100%;
+    margin:0!important;
+  }
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav .Button:not(.Button--primary):not(.Button--danger) {
+    padding-inline:9px;
+    font-size:12px;
+    min-height:36px;
+    white-space:normal;
+  }
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav .ButtonGroup {
+    display:inline-flex;
+    align-items:stretch;
+  }
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav .Dropdown-menu .Button {
+    width:100%;
+    text-align:left;
+  }
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav li.kg-viewer-hidden {
+    display:none!important;
+  }
+}
