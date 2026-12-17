@@ -145,3 +145,62 @@ html.kg-post-tools-ready .DiscussionPage .DiscussionPage-nav > ul > li:not(.item
   .DiscussionPage .CommentPost .Post-header > ul > li.item-kgRanks {grid-column:1/-1;grid-row:auto;justify-self:start}
   .DiscussionPage .kg-post-ranks {width:130px;align-items:flex-start}
 }
+
+/* V4: one continuous author / message layout, compact original rank artwork. */
+.DiscussionPage .CommentPost .Post-header > ul {
+  display:flex;flex-direction:column;align-items:stretch;gap:0;
+  padding:0;margin:0;list-style:none;
+}
+.DiscussionPage .CommentPost .Post-header > ul > li {
+  display:block;min-width:0;margin:0;max-width:100%;
+}
+.DiscussionPage .CommentPost .Post-header > ul > li.item-user {
+  order:0;min-height:24px;
+}
+.DiscussionPage .CommentPost .Post-header > ul > li.item-kgRanks {
+  order:1;align-self:stretch;padding:3px 0 4px;
+}
+.DiscussionPage .CommentPost .Post-header > ul > li.item-meta {
+  order:2;padding:6px 0 0;margin-top:6px;
+  border-top:1px solid var(--kg-line,#34373a);
+  font-size:11px;line-height:1.5;color:var(--kg-muted,#b7bdc3);
+}
+.DiscussionPage .CommentPost .Post-header > ul > li:not(.item-user):not(.item-kgRanks):not(.item-meta) {order:3}
+.DiscussionPage .CommentPost .Post-header {
+  margin-bottom:12px;
+}
+.DiscussionPage .kg-post-ranks {
+  display:flex;flex-direction:column;align-items:flex-start;
+  width:fit-content;max-width:100%;gap:3px;
+}
+.DiscussionPage .kg-post-ranks img {
+  display:block;width:auto;height:auto;max-width:min(128px,100%);
+  max-height:28px;object-fit:contain;object-position:left center;
+}
+.DiscussionPage .kg-post-rank-text {
+  width:auto;max-width:100%;padding:2px 6px;font-size:10px;
+}
+.DiscussionPage .CommentPost .PostUser-badges:not(:has(.Badge:not(.Badge--group--1))) {display:none}
+.DiscussionPage .CommentPost .Post-body {line-height:1.7}
+.DiscussionPage .CommentPost .Post-actions > ul {
+  gap:0 3px;justify-content:flex-end;
+}
+@media(max-width:767px){
+  .DiscussionPage .CommentPost .Post-header > ul > li.item-user {min-height:38px}
+  .DiscussionPage .CommentPost .PostUser-name a {
+    display:inline-flex;align-items:center;gap:0;
+    max-width:100%;flex-wrap:wrap;min-height:38px;
+  }
+  .DiscussionPage .CommentPost .PostUser-name .PostUser-avatar {
+    width:38px;height:38px;line-height:38px;
+    font-size:21px;margin-right:9px;flex:0 0 38px;
+  }
+  .DiscussionPage .CommentPost .PostUser-name .username {
+    font-size:15px;font-weight:700;overflow-wrap:anywhere;
+  }
+  .DiscussionPage .CommentPost .Post-header > ul > li.item-kgRanks {padding-left:47px}
+  .DiscussionPage .CommentPost .Post-header > ul > li.item-meta {padding-left:0}
+  .DiscussionPage .CommentPost .Post-actions .kg-post-share {
+    font-size:12px;padding-inline:6px;
+  }
+}
