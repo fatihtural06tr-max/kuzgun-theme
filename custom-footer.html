@@ -1,23 +1,49 @@
-<!-- KUZGUN REBORN / standalone footer -->
-<footer class="kr-footer">
-  <div class="kr-footer-inner">
-    <div class="kr-footer-top">
-      <div class="kr-footer-identity">
-        <a class="kr-identity" href="/">
-          <img src="https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@e84578071ccfc25618e45f6a6976a38ecb37338d/assets/optimized/logos/emblem.webp" width="48" height="48" alt="" loading="lazy" referrerpolicy="no-referrer">
-          <span class="kr-identity-copy"><strong>KUZGUN</strong><span>TÜRK SİBER TEŞKİLATI</span></span>
-        </a>
-        <p>Siber güvenlik, teknik araştırma ve bilgi paylaşımı için bağımsız topluluk.</p>
-      </div>
-      <nav class="kr-footer-links" aria-label="Forum alt menüsü">
-        <h2>FORUM</h2>
-        <a href="/">Ana Sayfa</a><a href="/all">Tüm Konular</a><a href="/tags">Kategoriler</a>
-      </nav>
-      <nav class="kr-footer-links" aria-label="Sosyal medya">
-        <h2>BAĞLANTILAR</h2>
-        <a href="https://www.instagram.com/siberkuzgun/" target="_blank" rel="noopener noreferrer">Instagram</a>
-      </nav>
+<footer id="kg-live-footer">
+  <div class="kg-live-footer-inner">
+    <a href="/" class="kg-live-footer-logo"><img src="https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@e84578071ccfc25618e45f6a6976a38ecb37338d/assets/optimized/logos/banner.webp" width="240" alt="KUZGUN Türk Siber Teşkilatı" loading="lazy" referrerpolicy="no-referrer"></a>
+    <div class="kg-live-footer-grid">
+      <nav aria-label="Forum"><h3 data-kg="heading0">FORUM</h3><a href="/" data-kg="link0">Ana Sayfa</a><a href="/tags" data-kg="link1">Kategoriler</a><a href="/all" data-kg="link2">Tüm Konular</a></nav>
+      <nav aria-label="Hızlı erişim"><h3 data-kg="heading1">HIZLI ERİŞİM</h3><a href="/all?sort=latest" data-kg="link3">Yeni Mesajlar</a><a href="/all?sort=newest" data-kg="link4">Yeni Konular</a><a href="#kg-live-banner" data-kg="link5">Yukarı Dön</a></nav>
+      <nav aria-label="Sosyal medya"><h3 data-kg="heading2">SOSYAL MEDYA</h3><a href="https://www.instagram.com/siberkuzgun/" target="_blank" rel="noopener noreferrer" data-kg="link6">Instagram</a></nav>
     </div>
-    <div class="kr-footer-bottom"><span>© 2026 KUZGUN</span><span>Türk milleti var olsun.</span></div>
+    <div class="kg-live-footer-bottom"><p data-kg="notice">Üyeler yayımladıkları içeriklerden sorumludur. Yönetimin kanuni yükümlülükleri saklıdır.</p><p data-kg="copyright">© 2026 KUZGUN | Tüm hakları saklıdır.</p><em data-kg="motto">Türk milleti var olsun.</em></div>
   </div>
 </footer>
+<script>
+(function(){
+  "use strict";
+  if(window.__kgLiveInstalled)return;
+  window.__kgLiveInstalled=true;
+  var endpoint="https://raw.githubusercontent.com/fatihtural06tr-max/kuzgun-theme/kuzgun-live/live/theme.json";
+  var active="";
+  function setText(root,key,value,max){
+    if(typeof value!=="string"||value.length>max)return;
+    var el=root.querySelector('[data-kg="'+key+'"]');if(el)el.textContent=value;
+  }
+  async function refresh(){
+    if(document.hidden)return;
+    try{
+      var response=await fetch(endpoint,{cache:"no-cache",credentials:"omit",referrerPolicy:"no-referrer"});
+      if(!response.ok)throw Error("HTTP "+response.status);
+      var raw=await response.text();
+      if(raw.length>80000||raw===active)return;
+      var d=JSON.parse(raw);
+      if(d.version!==1||typeof d.css!=="string"||d.css.length>60000)throw Error("Invalid theme");
+      var b=document.getElementById("kg-live-banner"),f=document.getElementById("kg-live-footer");
+      if(!b||!f)return;
+      var style=document.getElementById("kg-live-style");
+      if(!style){style=document.createElement("style");style.id="kg-live-style";document.head.appendChild(style);}
+      style.textContent=d.css;
+      setText(b,"title",d.title,60);setText(b,"subtitle",d.subtitle,100);
+      if(Array.isArray(d.quotes))d.quotes.slice(0,4).forEach(function(v,i){setText(b,"quote"+i,v,150);});
+      if(Array.isArray(d.footerHeadings))d.footerHeadings.slice(0,3).forEach(function(v,i){setText(f,"heading"+i,v,60);});
+      if(Array.isArray(d.footerLabels))d.footerLabels.slice(0,7).forEach(function(v,i){setText(f,"link"+i,v,60);});
+      ["notice","copyright","motto"].forEach(function(k){setText(f,k,d[k],500);});
+      active=raw;
+    }catch(e){console.warn("KUZGUN theme: fallback retained",e.message);}
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",refresh,{once:true});else refresh();
+  setInterval(refresh,60000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)refresh();});
+})();
+</script>
