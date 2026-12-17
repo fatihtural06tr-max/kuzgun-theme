@@ -363,3 +363,80 @@ body {
   #kg-live-banner .kg-live-quotes span:nth-child(n){animation:none;opacity:0;}
   #kg-live-banner .kg-live-quotes span:first-child{opacity:1;}
 }
+
+/* LIVE CSS 1.6 — visibly revised identity and source-verified category links */
+#kg-live-banner{
+  background:linear-gradient(110deg,#111315,#222529 62%,#191b1e);
+  border-bottom:1px solid #626970;
+  padding:14px clamp(14px,3vw,40px);
+}
+#kg-live-banner .kg-live-emblem img{width:78px;height:78px;box-shadow:0 0 0 1px #697881,0 0 16px rgba(96,155,185,.17);}
+#kg-live-banner .kg-live-heading{justify-content:center;align-items:baseline;gap:12px;border-bottom:1px solid #51565b;padding-bottom:6px;}
+#kg-live-banner .kg-live-heading strong{font-size:clamp(26px,4vw,43px);letter-spacing:.11em;}
+#kg-live-banner .kg-live-heading>span{font-size:11px;color:#d6d9dc;line-height:1.45;}
+#kg-live-banner .kg-live-quotes{margin-top:6px;display:grid;min-height:2.6em;align-items:center;}
+#kg-live-banner .kg-live-quotes span:nth-child(n){opacity:0;animation:kgLiveSequential16 24s linear infinite both;grid-area:1/1;position:static;align-self:center;}
+#kg-live-banner .kg-live-quotes span:nth-child(1){animation-delay:0s;}
+#kg-live-banner .kg-live-quotes span:nth-child(2){animation-delay:-18s;}
+#kg-live-banner .kg-live-quotes span:nth-child(3){animation-delay:-12s;}
+#kg-live-banner .kg-live-quotes span:nth-child(4){animation-delay:-6s;}
+@keyframes kgLiveSequential16{0%,100%{opacity:0;transform:translateY(2px);}2%,22%{opacity:1;transform:translateY(0);}25%,99%{opacity:0;transform:translateY(-2px);}}
+#kg-live-footer{background:#17191c;border-top:1px solid #454b51;}
+#kg-live-footer .kg-live-footer-inner{padding:19px 24px 16px;}
+#kg-live-footer .kg-live-footer-logo{margin:0 auto 10px;mix-blend-mode:screen;}
+#kg-live-footer .kg-live-footer-logo img{width:235px;mask-image:radial-gradient(ellipse 72% 85% at center,#000 51%,transparent 100%);}
+#kg-live-footer .kg-live-footer-grid{gap:14px 24px;padding:13px 0 2px;}
+#kg-live-footer nav h3{font-size:11px;margin:0 0 5px;color:#f0f1f2;letter-spacing:.08em;}
+#kg-live-footer nav a{min-height:28px;padding:5px 0;line-height:1.4;}
+#kg-live-footer .kg-live-footer-bottom{margin-top:12px;padding-top:10px;}
+#kg-live-footer .kg-live-footer-bottom p{margin:0 0 5px;}
+#kg-live-footer .kg-live-footer-bottom em{margin-top:4px;}
+/* FoF Categories 1.x: the actual LastDiscussion-topRow is the topic title. */
+.CategoriesPage .TagCategory-content{-webkit-tap-highlight-color:transparent;}
+.CategoriesPage .TagCategory.SubCategory>.TagCategory-content,
+.CategoriesPage .TagCategory.SubCategory>.TagCategory-content.hover:hover,
+.CategoriesPage .TagCategory.SubCategory>.TagCategory-content:active,
+.CategoriesPage .TagCategory.SubCategory>.TagCategory-content:focus-within{background:#1c1f23!important;opacity:1!important;}
+.CategoriesPage .TagCategory.ParentCategory>.TagCategory-content,
+.CategoriesPage .TagCategory.ParentCategory>.TagCategory-content.hover:hover,
+.CategoriesPage .TagCategory.ParentCategory>.TagCategory-content:active{background:#272b30!important;opacity:1!important;}
+.CategoriesPage .TagCategory-content:focus-visible{outline:2px solid #8e9ba5;outline-offset:-2px;}
+.CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-topRow{color:#dce7ef!important;font-weight:650!important;line-height:1.5;text-decoration:underline;text-underline-offset:2px;}
+.CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-bottomRow,
+.CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-bottomRow .LastDiscussion-usernameLink,
+.CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-bottomRow time{color:#adb4bc!important;}
+.CategoriesPage .TagCategory .LastDiscussion-content{min-width:0;flex-wrap:wrap;gap:3px 6px;}
+/* Pointer targets: category title opens category; latest-topic title opens discussion.
+   Native links, profile links, toggle buttons and keyboard focus remain available. */
+.CategoriesPage a.TagCategory-content{pointer-events:none;cursor:default;}
+.CategoriesPage a.TagCategory-content .TagCategory-name,
+.CategoriesPage a.TagCategory-content .TagCategory-toggleArrow,
+.CategoriesPage a.TagCategory-content button,
+.CategoriesPage a.TagCategory-content a[href]{pointer-events:auto;cursor:pointer;}
+.CategoriesPage a.TagCategory-content .TagCategory-name{width:fit-content;max-width:100%;}
+.CategoriesPage a.TagCategory-content a.LastDiscussion{pointer-events:none;}
+.CategoriesPage a.TagCategory-content a.LastDiscussion .LastDiscussion-topRow,
+.CategoriesPage a.TagCategory-content a.LastDiscussion a[href],
+.CategoriesPage a.TagCategory-content a.LastDiscussion .LastDiscussion-userCardContainer{pointer-events:auto;cursor:pointer;}
+.CategoriesPage a.LastDiscussion:focus-visible .LastDiscussion-topRow{outline:2px solid #a0b9c6;outline-offset:2px;}
+.DiscussionListItem a.DiscussionListItem-main .DiscussionListItem-title{color:#e0eaf0;text-decoration:underline;text-decoration-color:#81939e;text-underline-offset:3px;}
+@media(max-width:767px){
+ #kg-live-banner{padding:10px 13px;gap:11px;}
+ #kg-live-banner .kg-live-emblem img{width:62px;height:62px;}
+ #kg-live-banner .kg-live-heading{display:flex;flex-direction:column;align-items:center;gap:3px;padding-bottom:5px;}
+ #kg-live-banner .kg-live-heading strong{font-size:clamp(22px,7vw,30px);letter-spacing:.12em;}
+ #kg-live-banner .kg-live-heading>span{max-width:100%;font-size:9px;letter-spacing:.11em;border:0;padding:0;text-align:center;}
+ #kg-live-banner .kg-live-quotes{font-size:11px;min-height:2.7em;margin-top:4px;}
+ #kg-live-footer .kg-live-footer-inner{padding:15px 17px 13px;}
+ #kg-live-footer .kg-live-footer-logo{margin-bottom:9px;}
+ #kg-live-footer .kg-live-footer-logo img{width:205px;}
+ #kg-live-footer .kg-live-footer-grid{gap:11px 16px;}
+ #kg-live-footer .kg-live-footer-grid nav:last-child{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding-top:7px;}
+ #kg-live-footer .kg-live-footer-grid nav:last-child h3{margin:0;}
+ #kg-live-footer nav a{min-height:30px;padding:6px 0;}
+ .CategoriesPage .TagCategory.SubCategory>.TagCategory-content{margin:0!important;padding:10px 12px!important;}
+ .CategoriesPage .TagCategory .LastDiscussion-content{flex-direction:row-reverse;justify-content:flex-end;}
+ .CategoriesPage .TagCategory .LastDiscussion .LastDiscussion-topRow{font-size:12px;}
+}
+@media(max-width:340px){#kg-live-banner .kg-live-emblem img{width:50px;height:50px;}#kg-live-banner .kg-live-heading strong{font-size:22px;}}
+@media(prefers-reduced-motion:reduce){#kg-live-banner .kg-live-quotes span:nth-child(n){animation:none;opacity:0;transform:none;}#kg-live-banner .kg-live-quotes span:first-child{opacity:1;}}
