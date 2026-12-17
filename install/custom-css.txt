@@ -1,1 +1,0 @@
-/* KUZGUN 5.2: CSS is delivered by the version-pinned external stylesheet. */
