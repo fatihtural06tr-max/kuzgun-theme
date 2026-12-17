@@ -1,0 +1,2847 @@
+[
+ {
+  "url": "https://xenforo.com/community/",
+  "date": "2026-12-17T03:33:11.629304+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://xenforo.com/community/",
+  "id": "XF-01",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "XenForo community",
+  "1366": [
+   [
+    "p-nav",
+    37,
+    "15px",
+    "rgb(163, 212, 245)",
+    "rgb(15, 87, 138)"
+   ],
+   [
+    "node node--id2 node--depth2 node--forum node--unread",
+    61,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    319,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "15px",
+    "rgb(163, 212, 245)",
+    "rgb(15, 87, 138)"
+   ],
+   [
+    "node node--id2 node--depth2 node--forum node--unread",
+    104,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    718,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "XF-01-1366",
+   "XF-01-390",
+   "XF-01-end"
+  ]
+ },
+ {
+  "url": "https://discuss.flarum.org/",
+  "date": "2026-12-17T03:33:15.756277+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://discuss.flarum.org/",
+  "id": "FL-02",
+  "platform": "FL",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "Flarum Community",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem",
+    64,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    21,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    430,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem",
+    80,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    36,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "FL-02-1366",
+   "FL-02-390",
+   "FL-02-end"
+  ]
+ },
+ {
+  "url": "https://forums.macrumors.com/",
+  "date": "2026-12-17T03:33:23.226539+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://forums.macrumors.com/",
+  "id": "XF-03",
+  "platform": "XF",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "Apple, Mac, iPhone Discussion | MacRumors Forums",
+  "1366": [
+   [
+    "p-nav",
+    52,
+    "14px",
+    "rgb(255, 255, 255)",
+    "rgb(20, 41, 66)"
+   ],
+   [
+    "structItem structItem--thread js-trendingThreadItem js-inlineModContainer js-threadListItem-2496644",
+    69,
+    "14px",
+    "rgb(33, 33, 33)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    16,
+    "14px",
+    "rgb(33, 33, 33)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    821,
+    "13px",
+    "rgb(93, 101, 111)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    61,
+    "14px",
+    "rgb(255, 255, 255)",
+    "rgb(20, 41, 66)"
+   ],
+   [
+    "structItem structItem--thread js-trendingThreadItem js-inlineModContainer js-threadListItem-2496644",
+    75,
+    "14px",
+    "rgb(33, 33, 33)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    16,
+    "14px",
+    "rgb(33, 33, 33)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    918,
+    "13px",
+    "rgb(93, 101, 111)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "XF-03-1366",
+   "XF-03-390",
+   "XF-03-end"
+  ]
+ },
+ {
+  "url": "https://www.cyclechat.net/",
+  "date": "2026-12-17T03:33:27.712267+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.cyclechat.net/",
+  "id": "XF-04",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "CycleChat Cycling Forum - Bike Forums & Cycling Community",
+  "1366": [
+   [
+    "p-nav",
+    37,
+    "15px",
+    "rgb(255, 255, 255)",
+    "rgb(24, 88, 134)"
+   ],
+   [
+    "node node--id4 node--depth2 node--forum node--unread",
+    54,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    24,
+    "18px",
+    "rgb(0, 105, 165)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    132,
+    "13px",
+    "rgb(237, 246, 253)",
+    "rgb(15, 54, 82)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    50,
+    "15px",
+    "rgb(255, 108, 0)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "node node--id4 node--depth2 node--forum node--unread",
+    84,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    24,
+    "18px",
+    "rgb(0, 105, 165)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    176,
+    "13px",
+    "rgb(237, 246, 253)",
+    "rgb(15, 54, 82)"
+   ]
+  ],
+  "frames": [
+   "XF-04-1366",
+   "XF-04-390",
+   "XF-04-end"
+  ]
+ },
+ {
+  "url": "https://www.turkhackteam.org/",
+  "date": "2026-12-17T03:33:38.509557+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.turkhackteam.org/",
+  "id": "XF-05",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "TurkHackTeam",
+  "1366": [
+   [
+    "p-nav",
+    74,
+    "15px",
+    "rgb(255, 255, 255)",
+    "rgba(12, 15, 23, 0.98)"
+   ],
+   [
+    "node node--id72 node--depth2 node--forum node--read",
+    125,
+    "15px",
+    "rgb(191, 191, 191)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    21,
+    "15px",
+    "rgb(241, 245, 249)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    401,
+    "13px",
+    "rgb(255, 255, 255)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    52,
+    "15px",
+    "rgb(255, 255, 255)",
+    "rgba(12, 15, 23, 0.98)"
+   ],
+   [
+    "node node--id72 node--depth2 node--forum node--read",
+    144,
+    "15px",
+    "rgb(191, 191, 191)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    21,
+    "15px",
+    "rgb(241, 245, 249)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    943,
+    "13px",
+    "rgb(255, 255, 255)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "XF-05-1366",
+   "XF-05-390",
+   "XF-05-end"
+  ]
+ },
+ {
+  "url": "https://turkhacks.com/",
+  "date": "2026-12-17T03:33:45.953596+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.turkhacks.com/",
+  "id": "XF-06",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "Turkhacks ~ Siber Güvenlik Forumu - Hack Forum - Hacker Platform",
+  "1366": [
+   [
+    "p-nav",
+    33,
+    "14px",
+    "rgb(153, 170, 182)",
+    "rgb(0, 0, 0)"
+   ],
+   [
+    "maxxv1 node node--id7 node--depth2 node--forum node--unread",
+    81,
+    "14px",
+    "rgb(153, 170, 182)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "16px",
+    "rgb(0, 192, 0)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    154,
+    "12px",
+    "rgb(153, 170, 182)",
+    "rgb(0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    48,
+    "14px",
+    "rgb(153, 170, 182)",
+    "rgb(0, 0, 0)"
+   ],
+   [
+    "maxxv1 node node--id7 node--depth2 node--forum node--unread",
+    91,
+    "14px",
+    "rgb(153, 170, 182)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "16px",
+    "rgb(0, 192, 0)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    214,
+    "12px",
+    "rgb(153, 170, 182)",
+    "rgb(0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "XF-06-1366",
+   "XF-06-390",
+   "XF-06-end"
+  ]
+ },
+ {
+  "url": "https://forum.donanimarsivi.com/",
+  "date": "2026-12-17T03:33:51.167712+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://forum.donanimarsivi.com/",
+  "id": "XF-07",
+  "platform": "XF",
+  "dates": [
+   "2026-12-31",
+   "2026-12-31",
+   "2026-12-31"
+  ],
+  "name": "Donanım Arşivi Forum",
+  "1366": [
+   [
+    "p-nav",
+    56,
+    "14px",
+    "rgb(255, 255, 255)",
+    "rgba(0, 0, 0, 0.2)"
+   ],
+   [
+    "node node--id92 node--depth1 node--forum node--unread",
+    73,
+    "14px",
+    "rgb(219, 221, 225)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    17,
+    "15px",
+    "rgb(252, 252, 253)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    112,
+    "12px",
+    "rgba(184, 188, 199, 0.8)",
+    "rgb(45, 49, 57)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    44,
+    "14px",
+    "rgb(255, 255, 255)",
+    "rgba(0, 0, 0, 0.4)"
+   ],
+   [
+    "node node--id92 node--depth1 node--forum node--unread",
+    100,
+    "14px",
+    "rgb(219, 221, 225)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    17,
+    "15px",
+    "rgb(252, 252, 253)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    280,
+    "12px",
+    "rgba(184, 188, 199, 0.8)",
+    "rgb(45, 49, 57)"
+   ]
+  ],
+  "frames": [
+   "XF-07-1366",
+   "XF-07-390",
+   "XF-07-end"
+  ]
+ },
+ {
+  "url": "https://bookcircle.orellfuessli.ch/",
+  "date": "2026-12-17T03:34:35.341587+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://bookcircle.orellfuessli.ch/",
+  "id": "FL-57",
+  "platform": "FL",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "Book Circle Community",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    90,
+    "13px",
+    "rgb(0, 0, 0)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem ReviewItem",
+    306,
+    "13px",
+    "rgb(115, 171, 136)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    41,
+    "20px",
+    "rgb(0, 0, 0)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    421,
+    "13px",
+    "rgb(0, 0, 0)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem ReviewItem",
+    285,
+    "13px",
+    "rgb(115, 171, 136)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    39,
+    "20px",
+    "rgb(0, 0, 0)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "frames": []
+ },
+ {
+  "url": "https://forum.freeflarum.com/",
+  "date": "2026-12-17T03:34:35.844167+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://forum.stiltzquin.com/",
+  "id": "FL-08",
+  "platform": "FL",
+  "dates": [
+   "2026-11-23",
+   "2026-11-23",
+   "2026-11-23"
+  ],
+  "name": "Odds & Sods",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   null,
+   null,
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    204,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null,
+   null,
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "FL-08-1366",
+   "FL-08-390"
+  ]
+ },
+ {
+  "url": "https://flarum.it/",
+  "date": "2026-12-17T03:34:43.416371+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "http://www.flarum.it/",
+  "id": "FL-10",
+  "platform": "FL",
+  "dates": [
+   "2026-12-10",
+   "2026-11-19",
+   "2026-11-11"
+  ],
+  "name": "Flarum Italia",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    104,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    21,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    322,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    156,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    18,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "FL-10-1366",
+   "FL-10-390",
+   "FL-10-end"
+  ]
+ },
+ {
+  "url": "https://community.sunrise.ch/",
+  "date": "2026-12-17T03:34:43.360627+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://community.sunrise.ch/",
+  "id": "FL-59",
+  "platform": "FL",
+  "dates": [
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "Sunrise Community",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    105,
+    "13px",
+    "rgb(61, 57, 53)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem",
+    126,
+    "13px",
+    "rgb(61, 57, 53)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    62,
+    "16px",
+    "rgb(61, 57, 53)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    629,
+    "13px",
+    "rgb(61, 57, 53)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem",
+    128,
+    "13px",
+    "rgb(61, 57, 53)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    36,
+    "14px",
+    "rgb(61, 57, 53)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "frames": [
+   "FL-59-1366",
+   "FL-59-390",
+   "FL-59-end"
+  ]
+ },
+ {
+  "url": "https://community.victorinox.com/",
+  "date": "2026-12-17T03:34:58.522164+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://community.victorinox.com/",
+  "id": "FL-61",
+  "platform": "FL",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "Victorinox Community",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    72,
+    "15px",
+    "rgb(52, 52, 52)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem",
+    168,
+    "15px",
+    "rgb(52, 52, 52)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    21,
+    "15px",
+    "rgb(52, 52, 52)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    408,
+    "15px",
+    "rgb(52, 52, 52)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem",
+    243,
+    "15px",
+    "rgb(52, 52, 52)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    41,
+    "15px",
+    "rgb(52, 52, 52)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "frames": []
+ },
+ {
+  "url": "https://esotericsoftware.com/forum/",
+  "date": "2026-12-17T03:35:09.315300+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://tr.esotericsoftware.com/forum/",
+  "id": "FL-62",
+  "platform": "FL",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "Spine Forum",
+  "1366": [
+   [
+    "App-header",
+    52,
+    "16px",
+    "rgb(28, 32, 34)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    104,
+    "16px",
+    "rgb(28, 32, 34)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    21,
+    "16px",
+    "rgb(28, 32, 34)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "390": [
+   [
+    "App-header",
+    52,
+    "16px",
+    "rgb(28, 32, 34)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    158,
+    "16px",
+    "rgb(28, 32, 34)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    36,
+    "14px",
+    "rgb(28, 32, 34)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "frames": [
+   "FL-62-1366",
+   "FL-62-390",
+   "FL-62-end"
+  ]
+ },
+ {
+  "url": "https://forum.osticket.com/",
+  "date": "2026-12-17T03:35:14.919088+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://forum.osticket.com/",
+  "id": "FL-63",
+  "platform": "FL",
+  "dates": [
+   "2026-12-17",
+   "2026-12-16",
+   "2026-12-14"
+  ],
+  "name": "osTicket Forum",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    104,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    21,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    475,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    138,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    18,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "frames": [
+   "FL-63-1366",
+   "FL-63-390",
+   "FL-63-end"
+  ]
+ },
+ {
+  "url": "https://kagifeedback.org/",
+  "date": "2026-12-17T03:35:19.243515+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://kagifeedback.org/",
+  "id": "FL-64",
+  "platform": "FL",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-16"
+  ],
+  "name": "Kagi Feedback",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(250, 250, 250)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    114,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    21,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    371,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    85,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    18,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "frames": [
+   "FL-64-1366",
+   "FL-64-390",
+   "FL-64-end"
+  ]
+ },
+ {
+  "url": "https://flarum.es/",
+  "date": "2026-12-17T03:35:24.219280+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://flarum.es/",
+  "id": "FL-16",
+  "platform": "FL",
+  "dates": [
+   "2026-10-13",
+   "2026-10-06",
+   "2026-06-02"
+  ],
+  "name": "Flarum en Español",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(36, 41, 47)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    130,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem-title",
+    47,
+    "18px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    286,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(36, 41, 47)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    190,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem-title",
+    36,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "FL-16-1366",
+   "FL-16-390",
+   "FL-16-end"
+  ]
+ },
+ {
+  "url": "https://nothing.community/",
+  "date": "2026-12-17T03:35:25.018171+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://nothing.community/",
+  "id": "FL-65",
+  "platform": "FL",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "Nothing Community",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "16px",
+    "rgb(255, 255, 255)",
+    "rgb(0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    149,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem-title",
+    42,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    415,
+    "16px",
+    "rgb(255, 255, 255)",
+    "rgb(0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    80,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    36,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "FL-65-1366",
+   "FL-65-390",
+   "FL-65-end"
+  ]
+ },
+ {
+  "url": "https://orionfeedback.org/",
+  "date": "2026-12-17T03:35:31.010037+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://orionfeedback.org/",
+  "id": "FL-67",
+  "platform": "FL",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "Orion Public Issue Tracker",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(250, 250, 250)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    132,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    21,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    443,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    85,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    18,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "frames": [
+   "FL-67-1366",
+   "FL-67-390",
+   "FL-67-end"
+  ]
+ },
+ {
+  "url": "https://community.alz.ch/",
+  "date": "2026-12-17T03:35:36.534973+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://community.alz.ch/",
+  "id": "FL-68",
+  "platform": "FL",
+  "dates": [],
+  "name": "alzpeer Community",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    180,
+    "18px",
+    "rgb(49, 49, 49)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem",
+    369,
+    "18px",
+    "rgb(65, 72, 100)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem-title",
+    29,
+    "25px",
+    "rgb(232, 91, 145)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    844,
+    "18px",
+    "rgb(49, 49, 49)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem",
+    423,
+    "18px",
+    "rgb(65, 72, 100)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem-title",
+    29,
+    "18px",
+    "rgb(232, 91, 145)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "frames": [
+   "FL-68-1366",
+   "FL-68-390",
+   "FL-68-end"
+  ]
+ },
+ {
+  "url": "https://xenforo.com/community/forums/announcements/",
+  "date": "2026-12-17T03:35:42.826864+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://xenforo.com/community/forums/announcements/",
+  "id": "XF-119",
+  "platform": "XF",
+  "dates": [
+   "2026-11-28",
+   "2026-11-28",
+   "2026-11-28"
+  ],
+  "name": "Announcements | XenForo community",
+  "1366": [
+   [
+    "p-nav",
+    37,
+    "15px",
+    "rgb(163, 212, 245)",
+    "rgb(15, 87, 138)"
+   ],
+   [
+    "structItem structItem--thread js-inlineModContainer js-threadListItem-241611",
+    61,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    319,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "15px",
+    "rgb(163, 212, 245)",
+    "rgb(15, 87, 138)"
+   ],
+   [
+    "structItem structItem--thread js-inlineModContainer js-threadListItem-241611",
+    104,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    43,
+    "17px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    659,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "XF-119-1366",
+   "XF-119-390"
+  ]
+ },
+ {
+  "url": "https://xenforo.com/community/threads/performance-improvements-in-xenforo-2-3-14.241463/",
+  "date": "2026-12-17T03:35:47.016075+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://xenforo.com/community/threads/performance-improvements-in-xenforo-2-3-14.241463/",
+  "id": "XF-120",
+  "platform": "XF",
+  "dates": [
+   "2026-12-11",
+   "2026-12-05",
+   "2026-12-02"
+  ],
+  "name": "XF 2.3 - Performance improvements in XenForo 2.3.14 | XenForo communit",
+  "1366": [
+   [
+    "p-nav",
+    37,
+    "15px",
+    "rgb(163, 212, 245)",
+    "rgb(15, 87, 138)"
+   ],
+   [
+    "structItem structItem--thread js-inlineModContainer js-threadListItem-241679",
+    61,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    319,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "15px",
+    "rgb(163, 212, 245)",
+    "rgb(15, 87, 138)"
+   ],
+   [
+    "structItem structItem--thread js-inlineModContainer js-threadListItem-241679",
+    104,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    43,
+    "17px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    718,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "XF-120-1366",
+   "XF-120-390"
+  ]
+ },
+ {
+  "url": "https://typo3.net/",
+  "date": "2026-12-17T03:35:45.045506+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.typo3.net/",
+  "id": "FL-70",
+  "platform": "FL",
+  "dates": [
+   "2026-11-13",
+   "2026-11-09",
+   "2026-11-07"
+  ],
+  "name": "Deutschsprachiges TYPO3-Forum: Hilfe zu TypoScript, Extensions und Flu",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    104,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    21,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    126,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    250,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem DiscussionListItem--sticky",
+    156,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    18,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    210,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "FL-70-1366",
+   "FL-70-390",
+   "FL-70-end"
+  ]
+ },
+ {
+  "url": "https://discuss.flarum.org/t/showcase",
+  "date": "2026-12-17T03:35:51.230006+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://discuss.flarum.org/t/showcase",
+  "id": "FL-122",
+  "platform": "FL",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-15"
+  ],
+  "name": "Showcase - Flarum Community",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem",
+    85,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    42,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    430,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem",
+    115,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    55,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "FL-122-1366",
+   "FL-122-390"
+  ]
+ },
+ {
+  "url": "https://discuss.flarum.org/d/40026-flarum-20-is-released-go-upgrade-your-forum",
+  "date": "2026-12-17T03:35:56.760736+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://discuss.flarum.org/d/40026-flarum-20-is-released-go-upgrade-your-forum",
+  "id": "FL-123",
+  "platform": "FL",
+  "dates": [
+   "2026-10-09",
+   "2026-10-09",
+   "2026-10-09"
+  ],
+  "name": "Flarum 2.0 is released. Go upgrade your forum. - Flarum Community",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "PostStream-item",
+    9433,
+    "15px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "Post-body",
+    9298,
+    "15px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    430,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "PostStream-item",
+    14092,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "Post-body",
+    13905,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "FL-123-1366",
+   "FL-123-390"
+  ]
+ },
+ {
+  "url": "https://support.freeflarum.com/",
+  "date": "2026-12-17T03:36:02.028710+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://support.freeflarum.com/",
+  "id": "FL-124",
+  "platform": "FL",
+  "dates": [
+   "2026-12-16",
+   "2026-12-15",
+   "2026-12-14"
+  ],
+  "name": "FreeFlarum Support",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(255, 255, 255)",
+    "rgb(255, 115, 0)"
+   ],
+   null,
+   null,
+   null
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    217,
+    "13px",
+    "rgb(255, 255, 255)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null,
+   null,
+   null
+  ],
+  "frames": [
+   "FL-124-1366",
+   "FL-124-390"
+  ]
+ },
+ {
+  "url": "https://www.b4x.com/android/forum/",
+  "date": "2026-12-17T03:36:10.659657+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.b4x.com/android/forum/",
+  "id": "XF-75",
+  "platform": "XF",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "B4X Programming Forum",
+  "1366": [
+   [
+    "p-nav",
+    37,
+    "15px",
+    "rgb(182, 221, 247)",
+    "rgb(17, 98, 156)"
+   ],
+   [
+    "node node--id26 node--depth2 node--forum node--unread",
+    62,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    70,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgb(11, 64, 101)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "15px",
+    "rgb(182, 221, 247)",
+    "rgb(17, 98, 156)"
+   ],
+   [
+    "node node--id26 node--depth2 node--forum node--unread",
+    86,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    116,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgb(11, 64, 101)"
+   ]
+  ],
+  "frames": [
+   "XF-75-1366",
+   "XF-75-390",
+   "XF-75-end"
+  ]
+ },
+ {
+  "url": "https://9hz.xyz/",
+  "date": "2026-12-17T03:36:16.478347+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://9hz.xyz/",
+  "id": "FL-127",
+  "platform": "FL",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "9号站",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem NimingFeed-cardItem",
+    297,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "NimingFeed-fullContent Post-body",
+    212,
+    "14.5px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    243,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem NimingFeed-cardItem",
+    444,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "NimingFeed-fullContent Post-body",
+    359,
+    "14.5px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   null
+  ],
+  "frames": [
+   "FL-127-1366",
+   "FL-127-390",
+   "FL-127-end"
+  ]
+ },
+ {
+  "url": "https://www.diynot.com/diy/",
+  "date": "2026-12-17T03:36:35.743148+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.diynot.com/diy/",
+  "id": "XF-78",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "DIYnot Forums",
+  "1366": [
+   [
+    "p-nav",
+    37,
+    "15px",
+    "rgb(184, 207, 245)",
+    "rgb(31, 62, 112)"
+   ],
+   [
+    "node node--id6 node--depth2 node--forum node--read",
+    98,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(82, 126, 197)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    60,
+    "13px",
+    "rgb(237, 246, 253)",
+    "rgb(50, 100, 180)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "15px",
+    "rgb(184, 207, 245)",
+    "rgb(50, 100, 180)"
+   ],
+   [
+    "node node--id6 node--depth2 node--forum node--read",
+    86,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(82, 126, 197)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    88,
+    "13px",
+    "rgb(237, 246, 253)",
+    "rgb(50, 100, 180)"
+   ]
+  ],
+  "frames": [
+   "XF-78-1366",
+   "XF-78-390",
+   "XF-78-end"
+  ]
+ },
+ {
+  "url": "https://www.namepros.com/",
+  "date": "2026-12-17T03:36:46.746764+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.namepros.com/",
+  "id": "XF-79",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "NamePros",
+  "1366": [
+   [
+    "p-nav",
+    37,
+    "15px",
+    "color(srgb 0.6433 0.84001 0.9817)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "node node--id439 node--depth2 node--aggregate",
+    67,
+    "15px",
+    "rgb(29, 40, 48)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    23,
+    "17px",
+    "rgb(10, 111, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    87,
+    "13px",
+    "rgb(231, 244, 254)",
+    "rgb(4, 44, 73)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    50,
+    "15px",
+    "color(srgb 0.6433 0.84001 0.9817)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "node node--id439 node--depth2 node--aggregate",
+    101,
+    "15px",
+    "rgb(29, 40, 48)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    23,
+    "17px",
+    "rgb(10, 111, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    156,
+    "13px",
+    "rgb(231, 244, 254)",
+    "rgb(4, 44, 73)"
+   ]
+  ],
+  "frames": [
+   "XF-79-1366",
+   "XF-79-390",
+   "XF-79-end"
+  ]
+ },
+ {
+  "url": "https://www.talkphotography.co.uk/",
+  "date": "2026-12-17T03:36:47.334594+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.talkphotography.co.uk/",
+  "id": "XF-179",
+  "platform": "XF",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "Talk Photography",
+  "1366": [
+   [
+    "p-nav",
+    34,
+    "14px",
+    "rgb(163, 212, 245)",
+    "rgb(15, 87, 138)"
+   ],
+   [
+    "structItem structItem--thread js-inlineModContainer js-threadListItem-772141",
+    56,
+    "14px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    22,
+    "16px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    81,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgb(11, 64, 101)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "14px",
+    "rgb(163, 212, 245)",
+    "rgb(15, 87, 138)"
+   ],
+   [
+    "structItem structItem--thread js-inlineModContainer js-threadListItem-772141",
+    75,
+    "14px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    22,
+    "16px",
+    "rgb(20, 116, 184)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    108,
+    "13px",
+    "rgb(232, 244, 252)",
+    "rgb(11, 64, 101)"
+   ]
+  ],
+  "frames": [
+   "XF-179-1366",
+   "XF-179-390",
+   "XF-179-end"
+  ]
+ },
+ {
+  "url": "https://www.talkbass.com/",
+  "date": "2026-12-17T03:36:52.451712+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.talkbass.com/",
+  "id": "XF-181",
+  "platform": "XF",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "TalkBass.com",
+  "1366": [
+   [
+    "p-nav",
+    60,
+    "14px",
+    "rgb(255, 255, 255)",
+    "rgb(30, 54, 105)"
+   ],
+   [
+    "structItem structItem--ad is-ad-type-for_sale   js-inlineModContainer js-adListItem-1689965",
+    224,
+    "14px",
+    "rgb(50, 50, 50)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(50, 50, 50)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    619,
+    "14px",
+    "rgb(117, 117, 117)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    60,
+    "14px",
+    "rgb(255, 255, 255)",
+    "rgb(30, 54, 105)"
+   ],
+   [
+    "structItem structItem--ad is-ad-type-for_sale   js-inlineModContainer js-adListItem-1689965",
+    253,
+    "14px",
+    "rgb(50, 50, 50)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    39,
+    "16px",
+    "rgb(50, 50, 50)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    1128,
+    "14px",
+    "rgb(117, 117, 117)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": []
+ },
+ {
+  "url": "https://www.pokecommunity.com/",
+  "date": "2026-12-17T03:36:59.670056+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.pokecommunity.com/",
+  "id": "XF-182",
+  "platform": "XF",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "PokéCommunity Forums",
+  "1366": [
+   [
+    "p-nav",
+    37,
+    "15px",
+    "rgb(137, 208, 230)",
+    "rgb(38, 73, 130)"
+   ],
+   [
+    "node node--id3 node--depth2 node--forum node--unread",
+    87,
+    "15px",
+    "rgb(34, 40, 42)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    27,
+    "20px",
+    "rgb(64, 111, 186)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    242,
+    "13px",
+    "rgb(204, 249, 255)",
+    "rgb(29, 56, 99)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "15px",
+    "rgb(137, 208, 230)",
+    "rgb(38, 73, 130)"
+   ],
+   [
+    "node node--id3 node--depth2 node--forum node--unread",
+    102,
+    "15px",
+    "rgb(34, 40, 42)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    23,
+    "17px",
+    "rgb(64, 111, 186)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    483,
+    "13px",
+    "rgb(204, 249, 255)",
+    "rgb(29, 56, 99)"
+   ]
+  ],
+  "frames": []
+ },
+ {
+  "url": "https://forum.proxmox.com/",
+  "date": "2026-12-17T03:37:05.812799+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://forum.proxmox.com/",
+  "id": "XF-83",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "Proxmox Support Forum",
+  "1366": [
+   [
+    "p-nav",
+    50,
+    "14px",
+    "rgb(249, 250, 250)",
+    "rgb(229, 112, 0)"
+   ],
+   [
+    "node node--id7 node--depth2 node--forum node--unread",
+    90,
+    "14px",
+    "rgb(20, 22, 24)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    20,
+    "15px",
+    "rgb(20, 22, 24)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    524,
+    "13px",
+    "rgb(83, 91, 99)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    50,
+    "14px",
+    "rgb(249, 250, 250)",
+    "rgb(229, 112, 0)"
+   ],
+   [
+    "node node--id7 node--depth2 node--forum node--unread",
+    121,
+    "14px",
+    "rgb(20, 22, 24)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    20,
+    "15px",
+    "rgb(20, 22, 24)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    1154,
+    "13px",
+    "rgb(83, 91, 99)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "XF-83-1366",
+   "XF-83-390",
+   "XF-83-end"
+  ]
+ },
+ {
+  "url": "https://www.smogon.com/forums/",
+  "date": "2026-12-17T03:37:09.024271+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://www.smogon.com/forums/",
+  "id": "XF-183",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "Smogon Forums",
+  "1366": [
+   [
+    "p-nav",
+    37,
+    "15px",
+    "rgb(255, 255, 255)",
+    "rgb(99, 99, 176)"
+   ],
+   [
+    "node node--id383 node--depth2 node--unread",
+    64,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(9, 74, 186)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    79,
+    "13px",
+    "rgb(255, 255, 255)",
+    "rgb(99, 99, 176)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "15px",
+    "rgb(255, 255, 255)",
+    "rgb(99, 99, 176)"
+   ],
+   [
+    "node node--id383 node--depth2 node--unread",
+    104,
+    "15px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "17px",
+    "rgb(9, 74, 186)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    97,
+    "13px",
+    "rgb(255, 255, 255)",
+    "rgb(99, 99, 176)"
+   ]
+  ],
+  "frames": [
+   "XF-183-1366",
+   "XF-183-390",
+   "XF-183-end"
+  ]
+ },
+ {
+  "url": "https://forums.freebsd.org/",
+  "date": "2026-12-17T03:37:12.323141+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://forums.freebsd.org/",
+  "id": "XF-85",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "The FreeBSD Forums",
+  "1366": [
+   [
+    "p-nav",
+    38,
+    "16px",
+    "rgb(255, 245, 245)",
+    "rgb(174, 34, 30)"
+   ],
+   [
+    "node node--id49 node--depth2 node--forum node--read",
+    68,
+    "16px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    43,
+    "17px",
+    "rgb(102, 0, 0)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    85,
+    "13px",
+    "rgb(252, 239, 238)",
+    "rgb(140, 28, 24)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "16px",
+    "rgb(255, 245, 245)",
+    "rgb(174, 34, 30)"
+   ],
+   [
+    "node node--id49 node--depth2 node--forum node--read",
+    128,
+    "16px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    43,
+    "17px",
+    "rgb(102, 0, 0)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    162,
+    "13px",
+    "rgb(252, 239, 238)",
+    "rgb(140, 28, 24)"
+   ]
+  ],
+  "frames": [
+   "XF-85-1366",
+   "XF-85-390",
+   "XF-85-end"
+  ]
+ },
+ {
+  "url": "https://xenforo.gen.tr/",
+  "date": "2026-12-17T03:37:20.944031+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://xenforo.gen.tr/",
+  "id": "XF-186",
+  "platform": "XF",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-16"
+  ],
+  "name": "XenGenTr - Türkiye'nin XenForo Türkçe destek topluluğu",
+  "1366": [
+   [
+    "p-nav xgtResponsive:desktop",
+    0,
+    "14px",
+    "rgb(37, 54, 65)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "node _node__arkaplan xgtSv13-forum-blok node--id76 node--depth1 node--forum node--read",
+    101,
+    "14px",
+    "rgb(37, 54, 65)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "15px",
+    "rgb(16, 8, 4)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    738,
+    "13px",
+    "rgb(37, 54, 65)",
+    "rgb(239, 242, 245)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav xgtResponsive:desktop",
+    58,
+    "14px",
+    "rgb(255, 255, 255)",
+    "rgb(8, 38, 69)"
+   ],
+   [
+    "node _node__arkaplan xgtSv13-forum-blok node--id76 node--depth1 node--forum node--read",
+    68,
+    "14px",
+    "rgb(37, 54, 65)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    19,
+    "15px",
+    "rgb(16, 8, 4)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    1547,
+    "13px",
+    "rgb(37, 54, 65)",
+    "rgb(239, 242, 245)"
+   ]
+  ],
+  "frames": [
+   "XF-186-1366",
+   "XF-186-390",
+   "XF-186-end"
+  ]
+ },
+ {
+  "url": "https://forum.turkmmo.com/",
+  "date": "2026-12-17T03:37:28.339164+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://forum.turkmmo.com/",
+  "id": "XF-187",
+  "platform": "XF",
+  "dates": [
+   "2026-12-17",
+   "2026-12-17",
+   "2026-12-17"
+  ],
+  "name": "Oyun Forumu | Turkmmo",
+  "1366": [
+   [
+    "p-nav",
+    34,
+    "13px",
+    "rgb(255, 255, 255)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "structItem structItem--thread js-inlineModContainer js-threadListItem-3963585",
+    75,
+    "13px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    36,
+    "14px",
+    "rgb(199, 83, 0)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    102,
+    "12px",
+    "rgb(255, 255, 255)",
+    "rgb(20, 20, 20)"
+   ]
+  ],
+  "390": [
+   [
+    "p-nav",
+    45,
+    "13px",
+    "rgb(255, 255, 255)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "structItem structItem--thread js-inlineModContainer js-threadListItem-3963585",
+    93,
+    "13px",
+    "rgb(20, 20, 20)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "",
+    36,
+    "14px",
+    "rgb(199, 83, 0)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "p-footer",
+    163,
+    "12px",
+    "rgb(255, 255, 255)",
+    "rgb(20, 20, 20)"
+   ]
+  ],
+  "frames": [
+   "XF-187-1366",
+   "XF-187-390",
+   "XF-187-end"
+  ]
+ },
+ {
+  "url": "https://discuss.flarum.org/t/support",
+  "date": "2026-12-17T03:38:36.337557+00:00",
+  "browser": "156.0.8078.79",
+  "status": 200,
+  "final": "https://discuss.flarum.org/t/support",
+  "id": "FL-188",
+  "platform": "FL",
+  "dates": [
+   "2026-12-16",
+   "2026-12-16",
+   "2026-12-14"
+  ],
+  "name": "Support - Flarum Community",
+  "1366": [
+   [
+    "App-header navbar-fixed-top",
+    52,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgb(255, 255, 255)"
+   ],
+   [
+    "DiscussionListItem",
+    64,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    21,
+    "16px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "390": [
+   [
+    "App-header navbar-fixed-top",
+    430,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem",
+    96,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "DiscussionListItem-title",
+    36,
+    "14px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ],
+   [
+    "App-footer",
+    0,
+    "13px",
+    "rgb(17, 17, 17)",
+    "rgba(0, 0, 0, 0)"
+   ]
+  ],
+  "frames": [
+   "FL-188-1366",
+   "FL-188-390"
+  ]
+ }
+]
