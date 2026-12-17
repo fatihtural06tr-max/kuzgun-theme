@@ -108,3 +108,40 @@
     display:none!important;
   }
 }
+
+/* V3: post identity and action strip. Native permissions and data stay intact. */
+.DiscussionPage .DiscussionPage-nav .item-lastDiscussionViewers,
+.DiscussionPage .DiscussionPage-nav .LastDiscussionUsers {display:none!important}
+.DiscussionPage .DiscussionPage-nav > ul > li:not(.item-controls):not(.item-scrubber):has(.fa-star),
+.DiscussionPage .DiscussionPage-nav > ul > li:not(.item-controls):not(.item-scrubber):has(.fa-bookmark),
+.DiscussionPage .DiscussionPage-nav > ul > li:not(.item-controls):not(.item-scrubber):has(.fa-star-half-alt) {display:none!important}
+html.kg-post-tools-ready .DiscussionPage .DiscussionPage-nav > ul > li:not(.item-controls):not(.item-scrubber):has(.fa-share-alt),
+html.kg-post-tools-ready .DiscussionPage .DiscussionPage-nav > ul > li:not(.item-controls):not(.item-scrubber):has(.fa-share),
+html.kg-post-tools-ready .DiscussionPage .DiscussionPage-nav > ul > li:not(.item-controls):not(.item-scrubber):has(.fa-share-nodes) {display:none!important}
+.DiscussionPage .CommentPost .Post-header > ul > li:not(.item-user):not(.item-meta):not(.item-toggle):has(.fa-bookmark) {display:none!important}
+.DiscussionPage .CommentPost .PostUser-badges .item-group1,
+.DiscussionPage .CommentPost .PostUser-badges .Badge--group--1 {display:none!important}
+.DiscussionPage .CommentPost .Post-header > ul {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:4px 12px}
+.DiscussionPage .CommentPost .Post-header > ul > li {margin:0;min-width:0}
+.DiscussionPage .CommentPost .Post-header > ul > li.item-user {grid-column:1}
+.DiscussionPage .CommentPost .Post-header > ul > li.item-meta {grid-column:1;grid-row:2;font-size:11px}
+.DiscussionPage .CommentPost .Post-header > ul > li.item-kgRanks {grid-column:2;grid-row:1 / span 2;justify-self:end}
+.DiscussionPage .kg-post-ranks {display:flex;flex-direction:column;align-items:flex-end;gap:4px;width:clamp(100px,33vw,150px);max-width:100%}
+.DiscussionPage .kg-post-ranks img {display:block;width:100%;height:auto;max-height:40px;object-fit:contain}
+.DiscussionPage .kg-post-rank-text {font-size:10px;line-height:1.4;font-weight:700;letter-spacing:.04em;text-align:center;color:var(--kg-ink,#ecedef);border:1px solid var(--kg-line,#34373a);padding:3px 6px;width:100%}
+.DiscussionPage .CommentPost .Post-actions > ul {display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:0 3px}
+.DiscussionPage .CommentPost .Post-actions > ul > li {margin:0}
+.DiscussionPage .CommentPost .Post-actions > ul > li.item-kgShare {order:99}
+.DiscussionPage .CommentPost .Post-actions .kg-post-share {color:var(--kg-accent,#c9d0d5);min-height:36px;padding-inline:8px}
+.DiscussionPage .CommentPost .Post-actions .kg-post-share:focus-visible {outline:2px solid currentColor;outline-offset:-2px}
+@media(max-width:767px){
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav > ul {padding:0;gap:0}
+  .DiscussionPage .DiscussionPage-discussion .DiscussionPage-nav:not(:has(> ul > li:not(.item-controls):not(.item-scrubber):not(.item-lastDiscussionViewers):not(:has(.fa-star,.fa-bookmark,.fa-star-half-alt,.fa-share,.fa-share-alt,.fa-share-nodes)))) {border-bottom:0}
+  .DiscussionPage .CommentPost .Post-header > ul > li.item-meta {padding-left:39px}
+  .DiscussionPage .CommentPost .PostUser-name a {display:inline-flex;align-items:center;flex-wrap:wrap;max-width:100%}
+  .DiscussionPage .CommentPost .PostUser-name .username {overflow-wrap:anywhere;min-width:0}
+}
+@media(max-width:350px){
+  .DiscussionPage .CommentPost .Post-header > ul > li.item-kgRanks {grid-column:1/-1;grid-row:auto;justify-self:start}
+  .DiscussionPage .kg-post-ranks {width:130px;align-items:flex-start}
+}
