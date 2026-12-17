@@ -1,0 +1,35 @@
+{"user": "guest", "test": "HTML", "result": "PASS"}
+{"user": "guest", "test": "DOM", "result": "PASS"}
+{"user": "guest", "test": "state", "result": "PASS"}
+{"user": "guest", "test": "text", "result": "PASS"}
+{"user": "guest", "test": "post", "result": "PASS", "status": 200}
+{"user": "guest", "test": "restricted", "result": "PASS", "status": 404}
+{"user": "guest", "test": "missing csrf", "result": "PASS", "status": 400}
+{"user": "Deniz", "test": "HTML", "result": "PASS"}
+{"user": "Deniz", "test": "DOM", "result": "PASS"}
+{"user": "Deniz", "test": "state", "result": "PASS"}
+{"user": "Deniz", "test": "text", "result": "PASS"}
+{"user": "Deniz", "test": "post", "result": "PASS", "status": 200}
+{"user": "Deniz", "test": "restricted", "result": "PASS", "status": 404}
+{"user": "Deniz", "test": "missing csrf", "result": "PASS", "status": 400}
+{"user": "Deniz", "test": "logout", "result": "PASS"}
+{"user": "Bora", "test": "HTML", "result": "PASS"}
+{"user": "Bora", "test": "DOM", "result": "PASS"}
+{"user": "Bora", "test": "state", "result": "PASS"}
+{"user": "Bora", "test": "text", "result": "PASS"}
+{"user": "Bora", "test": "post", "result": "PASS", "status": 200}
+{"user": "Bora", "test": "restricted", "result": "PASS", "status": 404}
+{"user": "Bora", "test": "missing csrf", "result": "PASS", "status": 400}
+{"user": "Bora", "test": "immediate True", "result": "FAIL"}
+{"user": "Bora", "test": "like True", "result": "PASS"}
+{"user": "Bora", "test": "immediate False", "result": "FAIL"}
+{"user": "Bora", "test": "like False", "result": "PASS"}
+{"user": "Bora", "test": "logout", "result": "PASS"}
+{"user": "Ekin", "test": "HTML", "result": "PASS"}
+{"user": "Ekin", "test": "DOM", "result": "PASS"}
+{"user": "Ekin", "test": "state", "result": "PASS"}
+{"user": "Ekin", "test": "text", "result": "PASS"}
+{"user": "Ekin", "test": "post", "result": "PASS", "status": 200}
+{"user": "Ekin", "test": "restricted", "result": "PASS", "status": 404}
+{"user": "Ekin", "test": "missing csrf", "result": "PASS", "status": 400}
+{"user": "Ekin", "test": "logout", "result": "PASS"}

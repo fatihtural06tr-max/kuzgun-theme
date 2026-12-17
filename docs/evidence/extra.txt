@@ -1,0 +1,6 @@
+["css", "PASS"]
+["drawer", "PASS"]
+["login", "PASS"]
+{'elapsed': 2330.100000000093, 'p95': 22.9000000001397, 'heap': 14468609}
+["landscape", "PASS"]
+zoom [844, 844]

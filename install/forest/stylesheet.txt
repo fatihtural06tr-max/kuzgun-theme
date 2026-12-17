@@ -1,0 +1,1 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fatihtural06tr-max/kuzgun-theme@695708b5c5067e35a52724b39fc3e0ac4ed2f2ef/live/forest.css" integrity="sha384-sdxNmzJZ00gvm+ZI7We6cklg3YQ1ayzHBLOLc4A5iawhel643URNl9p+sCBZnT2H" crossorigin="anonymous" referrerpolicy="no-referrer">

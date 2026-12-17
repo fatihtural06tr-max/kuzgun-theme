@@ -1,0 +1,5 @@
+identification ['']
+session 1
+swipe http://127.0.0.1:9138/all 1
+menu [['DiscussionListItem-stats-item DiscussionListItem-count Button--ua-reset', 19], ['Dropdown-toggle Button Button--icon Button--flat Slidable-underneath Slidable-underneath--right', 0], ['hasIcon', 390], ['hasIcon', 390], ['hasIcon', 390], ['hasIcon', 390], ['hasIcon', 390]]
+composer 1 True
